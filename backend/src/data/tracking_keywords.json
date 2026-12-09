@@ -1,0 +1,1641 @@
+{
+  "_meta": {
+    "purpose": "Grievance tracking keywords (Grievances → Tracking Keywords) for JSP Political Watch. Researched 2026-12-08 from Oct–Dec 2026 Andhra Pradesh news; see each row's evidence. This is the RESERVE list: only src/data/active_keywords.json is seeded; move a term there (or add it in the UI) to switch it on.",
+    "fields": "direction: anti_govt | pro_govt | anti_opposition | pro_opposition | issue. The client (JSP / Pawan Kalyan) is a partner in the ruling coalition, so anti_govt covers attacks on Pawan Kalyan and JSP (target pawan-kalyan / jsp / konidela-nagababu) as well as on the coalition government and its TDP leaders (target state_government / tdp / n-chandrababu-naidu / nara-lokesh / svsn-varma); pro_govt with a JSP target is pro-client. Opposition = ysrcp / ys-jagan-mohan-reddy / inc / ys-sharmila / vanga-geetha. Stance is still decided per post by the pipeline — direction documents why the term is tracked. language: te (Telugu script), te-roman (romanised Telugu), en, hi.",
+    "targets": "Every target is a politicalEntities.js roster key (checked 2026-12-08) or \"issue\": pawan-kalyan, jsp, konidela-nagababu, pendem-dorababu, n-chandrababu-naidu, nara-lokesh, tdp, svsn-varma, state_government, ys-jagan-mohan-reddy, ysrcp, vanga-geetha, ys-sharmila, inc, and the scheme-* keys already in the roster (scheme-super-six, scheme-talliki-vandanam, scheme-annadata-sukhibhava, scheme-deepam, scheme-stree-shakti, scheme-ntr-bharosa, scheme-anna-canteens, scheme-mega-dsc, scheme-palle-panduga, scheme-amaravati, scheme-polavaram). Aadabidda Nidhi and the unemployment allowance are filed under scheme-super-six (undelivered Super Six items); Adavi Thalli Bata and Amarajeevi Jaladhara under pawan-kalyan (his departments).",
+    "unverified": "Rows whose evidence says \"spelling assumed, check hits\" were not seen in a source in that exact Telugu form. Hashtag evidence is thin: X could not be read directly on 2026-12-08.",
+    "review": "Check per-keyword hit counts after the first runs; deactivate low-yield terms from the UI."
+  },
+  "keywords": [
+    {
+      "keyword": "Jana Sena job scam",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "jsp",
+      "topic": "jobs-fraud case",
+      "evidence": "Rs 7-cr fake govt appointment letters issued in the names of PK's office staff; 2 FIRs at Mangalagiri Rural (The South First, 13 Nov 2026); YSRCP demands CBI/ED probe (ANI/Asianet, 19 Nov 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Janasena jobs fraud",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "jsp",
+      "topic": "jobs-fraud case",
+      "evidence": "Variant phrasing (Great Andhra, 18 Nov 2026: \"Job fraud case lands Jana Sena in trouble\")",
+      "priority": "medium"
+    },
+    {
+      "keyword": "జనసేన ఉద్యోగాల మోసం",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_govt",
+      "target": "jsp",
+      "topic": "jobs-fraud case",
+      "evidence": "Telugu form of the Nov 2026 jobs-fraud story; spelling assumed, check hits",
+      "priority": "high"
+    },
+    {
+      "keyword": "ఉద్యోగాల పేరుతో మోసం",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_govt",
+      "target": "jsp",
+      "topic": "jobs-fraud case",
+      "evidence": "Standard Telugu headline idiom for job frauds (\"cheating in the name of jobs\"); catches the JSP case and others",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Dharani Krishna",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "jobs-fraud case",
+      "evidence": "Accused in the JSP-office jobs fraud (Bodapati Dharani Krishna), The South First 13 Nov 2026",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Forest department 780 posts",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "pawan-kalyan",
+      "topic": "jobs-fraud case",
+      "evidence": "YSRCP links suspended recruitment for 780 Forest Dept posts (PK's department) to the jobs fraud, Nov 2026",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Arava Sridhar",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "jsp",
+      "topic": "JSP MLA controversy",
+      "evidence": "Railway Kodur JSP MLA: sexual-exploitation allegation (Deccan Herald, Jan 2026), FIR 3 Feb; women confront him in Chitvel for campaigning for TDP candidates (Deccan Chronicle, 24 Nov 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "అరవ శ్రీధర్",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_govt",
+      "target": "jsp",
+      "topic": "JSP MLA controversy",
+      "evidence": "Telugu form of the Railway Kodur MLA name",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ప్యాకేజీ స్టార్",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_govt",
+      "target": "pawan-kalyan",
+      "topic": "package star jibe",
+      "evidence": "Long-running YSRCP jibe; \"package\" seen in Telugu headlines (m9); reused by Telangana Congress MLA Anirudh Reddy in mid-2026 (Telugu360)",
+      "priority": "high"
+    },
+    {
+      "keyword": "package star",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "pawan-kalyan",
+      "topic": "package star jibe",
+      "evidence": "English form; mostly 2022–23 YSRCP use, revived by Telangana Congress mid-2026 (Telugu360)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "దత్తపుత్రుడు",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_govt",
+      "target": "pawan-kalyan",
+      "topic": "adopted son jibe",
+      "evidence": "Jagan's \"Dattaputrudu\" (Naidu's adopted son) jibe at PK; Telugu form seen in m9; Sharmila flipped it on Jagan",
+      "priority": "high"
+    },
+    {
+      "keyword": "dattaputrudu",
+      "kind": "keyword",
+      "language": "te-roman",
+      "direction": "anti_govt",
+      "target": "pawan-kalyan",
+      "topic": "adopted son jibe",
+      "evidence": "Romanised form of the same jibe",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Pithapuram Peethadhipathi",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "pawan-kalyan",
+      "topic": "Pithapuram jibe",
+      "evidence": "YSRCP spokesperson Shyamala's \"PPP\" jibe over Dalit issues and Sanatana claims (ap7am; date likely 2025)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Pawan Kalyan side character",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "pawan-kalyan",
+      "topic": "side character jibe",
+      "evidence": "Jagan calls PK a \"side character\" (Gulte, ~1 Jul 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "political contractor Pawan",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "pawan-kalyan",
+      "topic": "political contractor jibe",
+      "evidence": "Margani Bharat (YSRCP): PK a \"political contractor\" for Naidu and Lokesh (ANI/Asianet, 21 Dec 2025)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Pawan Kalyan cabinet meetings",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "pawan-kalyan",
+      "topic": "part-time minister critique",
+      "evidence": "Opinion: PK attended 4 of 14 cabinet meetings (The South First, 4 Sep 2026) — the current form of the old \"part-time politician\" line",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Pawan Kalyan deeksha",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "pawan-kalyan",
+      "topic": "Sanatana / deeksha",
+      "evidence": "126-day Shanmukha deeksha (Gulte, ~30 Nov 2026); YSRCP calls his Sanatana stance \"political deeksha\"; supporters celebrate it — both sides",
+      "priority": "medium"
+    },
+    {
+      "keyword": "పవన్ దీక్ష",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "issue",
+      "target": "pawan-kalyan",
+      "topic": "Sanatana / deeksha",
+      "evidence": "Telugu form; both sides",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Pawan Kalyan divorce",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "pawan-kalyan",
+      "topic": "personal-life trolling",
+      "evidence": "Separation announced 10 Nov 2026 set off a YSRCP–JSP online war; YSRCP told cadre to stay silent (The South First, 10 Nov 2026). Abuse watch only",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Pawan Kalyan three marriages",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "pawan-kalyan",
+      "topic": "personal-life trolling",
+      "evidence": "Standing YSRCP troll theme, revived after the Nov 2026 separation news. Abuse watch only",
+      "priority": "medium"
+    },
+    {
+      "keyword": "BJP means Babu Jagan Pawan",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "pawan-kalyan",
+      "topic": "Left attack",
+      "evidence": "Left parties' jibe during \"Modi Go Back\" protest, Vijayawada (The South First, 4 Dec 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Pulivendula Janasena activist",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "tdp",
+      "topic": "coalition friction",
+      "evidence": "JSP activist died during sarpanch nomination scrutiny in Pulivendula; JSP named TDP's B.Tech Ravi; PK ordered a probe (Telangana Today, 22 Nov 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "TDP Janasena rift",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "coalition friction",
+      "evidence": "Seat-sharing disputes in Kakinada (Deccan Chronicle, 21 Nov and 5 Dec 2026); Vijayawada/Vizianagaram ticket clashes (Hans India, 18 Oct 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Janasena rebels",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "jsp",
+      "topic": "coalition friction",
+      "evidence": "10 of 36 Pithapuram wards to rebels/independents incl. 4 JSP rebels (Gulte, Great Andhra, 4 Nov 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "జనసేన రెబల్",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_govt",
+      "target": "jsp",
+      "topic": "coalition friction",
+      "evidence": "Telugu form of the rebel story; spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "seats for TDP votes from Jana Sena",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "tdp",
+      "topic": "coalition friction",
+      "evidence": "JSP cadre complaint during Oct 2026 seat-sharing (Hans India, 18 Oct 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Kattappa Janasena",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "jsp",
+      "topic": "jobs-fraud case",
+      "evidence": "YSRCP talks of \"Kattappas\" (traitors) inside JSP in the jobs-fraud attack (Nov 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Bolisetty Satyanarayana",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "jsp",
+      "topic": "coalition friction",
+      "evidence": "Ex-JSP figure accused of stoking TDP–JSP rift on X (Gulte, Oct 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Palle Panduga",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "scheme-palle-panduga",
+      "topic": "rural roads",
+      "evidence": "Palle Panduga 3.0 — Rs 11,085 cr works launched 29 Sep 2026, Nellore district (Telangana Today); 2.0 launched 26 Nov 2025 at Razole (Swarajya)",
+      "priority": "high"
+    },
+    {
+      "keyword": "పల్లె పండుగ",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "pro_govt",
+      "target": "scheme-palle-panduga",
+      "topic": "rural roads",
+      "evidence": "Telugu name of PK's rural-works festival",
+      "priority": "high"
+    },
+    {
+      "keyword": "Palle Panduga 3.0",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "scheme-palle-panduga",
+      "topic": "rural roads",
+      "evidence": "Phase 3.0 launched 29 Sep 2026",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Adavi Thalli Bata",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "pawan-kalyan",
+      "topic": "tribal roads",
+      "evidence": "Adavi Thalli Baata 2.0 — Rs 2,052 cr, 1,976 km tribal roads, launched 11 Oct 2026 at Kakavada (GKToday); tribal protests over delayed works (Deccan Chronicle)",
+      "priority": "high"
+    },
+    {
+      "keyword": "అడవి తల్లి బాట",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "pro_govt",
+      "target": "pawan-kalyan",
+      "topic": "tribal roads",
+      "evidence": "Telugu name; spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Amarajeevi Jaladhara",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "pawan-kalyan",
+      "topic": "rural drinking water",
+      "evidence": "Jal Jeevan Mission 2.0 — Rs 30,156 cr works launched by Naidu and PK, 5 Oct 2026, Proddatur (The South First, ThePrint)",
+      "priority": "high"
+    },
+    {
+      "keyword": "అమరజీవి జలధార",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "pro_govt",
+      "target": "pawan-kalyan",
+      "topic": "rural drinking water",
+      "evidence": "Telugu name; spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Jal Jeevan Mission Andhra",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "pawan-kalyan",
+      "topic": "rural drinking water",
+      "evidence": "AP–Centre MoU 24 Mar 2026, target Dec 2028; both praise and tap-water complaints",
+      "priority": "medium"
+    },
+    {
+      "keyword": "VB-G RAM G Andhra",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "rural employment",
+      "evidence": "VB-G RAM G Act replaced MGNREGA 1 Jul 2026; national launch 2 Jul 2026 at Railway Koduru with PK (GKToday); YSRCP/tribal workers protest; state cost-share burden (Deccan Herald)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ఉపాధి హామీ",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "rural employment",
+      "evidence": "Telugu for the rural employment guarantee (wage delays a recurring YSRCP attack on PK's department, Sakshi Post 2025)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "జనసైనికులు",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "pro_govt",
+      "target": "jsp",
+      "topic": "JSP cadre",
+      "evidence": "PK on Janasainiks' sacrifices and \"alliance dharma\", 11 Oct 2026 (Telangana Today)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Janasainiks",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "jsp",
+      "topic": "JSP cadre",
+      "evidence": "English form",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Veera Mahilalu",
+      "kind": "keyword",
+      "language": "te-roman",
+      "direction": "pro_govt",
+      "target": "jsp",
+      "topic": "JSP cadre",
+      "evidence": "JSP women cadre (\"Veera Mahilas\") named by PK, 11 Oct 2026",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Jana Sena strike rate",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "jsp",
+      "topic": "local body polls",
+      "evidence": "JSP \"100% strike rate\" in municipal polls (Telangana Today, 4 Nov 2026); 721 sarpanch posts (3 Dec 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "alliance dharma",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "jsp",
+      "topic": "coalition",
+      "evidence": "PK's \"alliance dharma\" line to cadre, Oct 2026",
+      "priority": "medium"
+    },
+    {
+      "keyword": "kumki elephants",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "pawan-kalyan",
+      "topic": "wildlife",
+      "evidence": "PK opened Guchimi kumki camp, Parvathipuram Manyam, 29 Jul 2026 (Deccan Chronicle); claims 70% fewer deaths (Aug 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "కుంకీ ఏనుగులు",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "pro_govt",
+      "target": "pawan-kalyan",
+      "topic": "wildlife",
+      "evidence": "Telugu form; spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Deputy CMO fake WhatsApp",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "pawan-kalyan",
+      "topic": "impersonation",
+      "evidence": "Fake \"Deputy CMO\" WhatsApp channel; FIR ordered 22 Oct 2026 (Telangana Today)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "AP Green Nagababu",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "konidela-nagababu",
+      "topic": "JSP leaders",
+      "evidence": "Nagababu made chairman of AP Green with cabinet rank, GO 17 Aug 2026 (Deccan Chronicle)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Super Six flop",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "Super Six delivery",
+      "evidence": "Jagan/Ambati \"Super Six – Super Flop\" (Sept 2025); still used Oct 2026 (Hans India, 10 Oct 2026); Sharmila too (Deccan Herald)",
+      "priority": "high"
+    },
+    {
+      "keyword": "సూపర్ సిక్స్ ఫ్లాప్",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "Super Six delivery",
+      "evidence": "Andhra Jyothy headline \"సూపర్ సిక్స్... అట్టర్ ఫ్లాప్\" in Google News Telugu, 21 Nov 2026",
+      "priority": "high"
+    },
+    {
+      "keyword": "Super Six super flop",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "Super Six delivery",
+      "evidence": "Full form of the YSRCP/Congress slogan",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Babu Surety Mosam Guarantee",
+      "kind": "keyword",
+      "language": "te-roman",
+      "direction": "anti_govt",
+      "target": "n-chandrababu-naidu",
+      "topic": "Super Six delivery",
+      "evidence": "YSRCP campaign parodying TDP's 2024 \"Babu Surety\" (Deccan Chronicle, mid-2025)",
+      "priority": "high"
+    },
+    {
+      "keyword": "మోసం గ్యారెంటీ",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_govt",
+      "target": "n-chandrababu-naidu",
+      "topic": "Super Six delivery",
+      "evidence": "Telugu tail of \"Babu Surety – Mosam Guarantee\"; Telugu form not seen in a source, check hits",
+      "priority": "high"
+    },
+    {
+      "keyword": "Aadabidda Nidhi",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "scheme-super-six",
+      "topic": "Super Six delivery",
+      "evidence": "Rs 1,500/month to women — no launch GO found; YSRCP: missing from third budget (Lokmat Times, Mar 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ఆడబిడ్డ నిధి",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_govt",
+      "target": "scheme-super-six",
+      "topic": "Super Six delivery",
+      "evidence": "Telugu name of the undelivered promise",
+      "priority": "high"
+    },
+    {
+      "keyword": "నిరుద్యోగ భృతి",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_govt",
+      "target": "scheme-super-six",
+      "topic": "Super Six delivery",
+      "evidence": "Rs 3,000/month unemployment allowance not launched as of Nov 2026; YSRCP protests (Careers360)",
+      "priority": "high"
+    },
+    {
+      "keyword": "unemployment allowance Andhra",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "scheme-super-six",
+      "topic": "Super Six delivery",
+      "evidence": "English form; Naidu said \"soon\" in Jul 2025 (Siasat)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Talliki Vandanam not received",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "scheme-talliki-vandanam",
+      "topic": "Super Six delivery",
+      "evidence": "Exclusions (300-unit power rule) reported by Deccan Chronicle 2025; Phase-II for 3.29 lakh more students, GO 10 Oct 2026",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Annadata Sukhibhava not credited",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "scheme-annadata-sukhibhava",
+      "topic": "Super Six delivery",
+      "evidence": "2nd 2026-27 instalment 30 Oct 2026 left 17,828 deposits pending (GKToday); Sharmila says list was cut (Deccan Herald)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Red Book",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "nara-lokesh",
+      "topic": "Red Book / vendetta",
+      "evidence": "YSRCP's \"Red Book Constitution\" frame vs Lokesh; Telangana Congress's Jagga Reddy on \"Red Book politics\" after Amanchi arrest (The South First, 2 Dec 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "రెడ్ బుక్",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_govt",
+      "target": "nara-lokesh",
+      "topic": "Red Book / vendetta",
+      "evidence": "Telugu form (both sides use it — Lokesh defends the Red Book)",
+      "priority": "high"
+    },
+    {
+      "keyword": "రెడ్ బుక్ రాజ్యాంగం",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_govt",
+      "target": "nara-lokesh",
+      "topic": "Red Book / vendetta",
+      "evidence": "YSRCP phrase \"Red Book constitution\" (Deccan Chronicle, 2025)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Nara mark election",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "n-chandrababu-naidu",
+      "topic": "local body polls rigging",
+      "evidence": "Jagan's \"Nara-mark election fraud\" charge on the panchayat polls (The South First, 3 Dec 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "assault on democracy Andhra",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "local body polls rigging",
+      "evidence": "Jagan: \"statewide assault on democracy\" (socialnews.xyz, 29 Nov 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Amaravati secretariat cost",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "n-chandrababu-naidu",
+      "topic": "Amaravati cost row",
+      "evidence": "Jagan alleges ~Rs 29,000–30,000/sq ft; govt fact-check says ~Rs 17,339 (The South First, 28–29 Nov 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "double PhD in looting",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "n-chandrababu-naidu",
+      "topic": "Amaravati cost row",
+      "evidence": "Ambati Rambabu on Naidu, Amaravati row (The South First, 29 Nov 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Mega DSC scam",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "nara-lokesh",
+      "topic": "DSC recruitment",
+      "evidence": "YSRCP demands CBI probe, Lokesh resignation (protests 28 Jul 2026); blocked-handles row (Telangana Today, 29 Nov 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "డీఎస్సీ స్కాం",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_govt",
+      "target": "nara-lokesh",
+      "topic": "DSC recruitment",
+      "evidence": "Telugu form; spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "credit chori",
+      "kind": "keyword",
+      "language": "te-roman",
+      "direction": "anti_govt",
+      "target": "n-chandrababu-naidu",
+      "topic": "credit theft",
+      "evidence": "Jagan, 22 Jan 2026 (land resurvey); reused as \"credit theft\" by Lakshmi Parvathi (Hans India, 10 Oct 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Two Years of Backstabbing",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "tdp",
+      "topic": "betrayal campaign",
+      "evidence": "YSRCP campaign launched 4 Jun 2026 (Asianet)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Vennupotu Dinam",
+      "kind": "keyword",
+      "language": "te-roman",
+      "direction": "anti_govt",
+      "target": "tdp",
+      "topic": "betrayal campaign",
+      "evidence": "YSRCP \"Betrayal Day\", 4 Jun 2025 (anniversary of results)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "వెన్నుపోటు దినం",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_govt",
+      "target": "tdp",
+      "topic": "betrayal campaign",
+      "evidence": "Telugu form",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Vision 2050 distraction",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "n-chandrababu-naidu",
+      "topic": "cost of living",
+      "evidence": "Dharmana (YSRCP): Vision 2050 distracts from price rise (Telangana Today, 15 Nov 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "AP drought mandals",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "state_government",
+      "topic": "drought",
+      "evidence": "388 mandals in 21 districts declared drought-hit, early Oct 2026; YSRCP questioned delay (The News Minute)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Cyclone Arnab",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "cyclone relief",
+      "evidence": "Landfall near Kakinada/Yanam 28 Oct 2026, hit Pithapuram/Uppada; PK reviewed damage (Hans India, 30 Oct 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Cyclone Murasu",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "cyclone relief",
+      "evidence": "Landfall near Ongole 3 Nov 2026 (Al Jazeera)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "తుఫాన్ నష్టం",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "cyclone relief",
+      "evidence": "Telugu \"cyclone damage\"; relief complaints and praise",
+      "priority": "medium"
+    },
+    {
+      "keyword": "పంట నష్టం",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "cyclone relief",
+      "evidence": "Telugu \"crop loss\" (80,000 ha – 3.5 lakh ha estimates after Oct–Nov 2026 cyclones)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "#HitlerChandrababu",
+      "kind": "hashtag",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "n-chandrababu-naidu",
+      "topic": "YSRCP hashtag",
+      "evidence": "YSRCP Facebook post with the tag led to its media secretary's arrest (The News Minute, 15 Apr 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Super Six",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "scheme-super-six",
+      "topic": "Super Six delivery",
+      "evidence": "Coalition's flagship promises; both sides use the name",
+      "priority": "high"
+    },
+    {
+      "keyword": "సూపర్ సిక్స్",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "pro_govt",
+      "target": "scheme-super-six",
+      "topic": "Super Six delivery",
+      "evidence": "Google News Telugu returns 94/94 Telugu items (8 Dec 2026); both sides",
+      "priority": "high"
+    },
+    {
+      "keyword": "Super Six Super Hit",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "scheme-super-six",
+      "topic": "Super Six delivery",
+      "evidence": "Coalition's \"Super Six Super Hit\" rally (10 Sep 2025)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Talliki Vandanam",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "scheme-talliki-vandanam",
+      "topic": "Super Six schemes",
+      "evidence": "Rs 15,000/student; 2026-27 payments from 22 Jul 2026, Rs 10,120 cr (GKToday)",
+      "priority": "high"
+    },
+    {
+      "keyword": "తల్లికి వందనం",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "pro_govt",
+      "target": "scheme-talliki-vandanam",
+      "topic": "Super Six schemes",
+      "evidence": "Telugu name",
+      "priority": "high"
+    },
+    {
+      "keyword": "Annadata Sukhibhava",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "scheme-annadata-sukhibhava",
+      "topic": "Super Six schemes",
+      "evidence": "Rs 20,000/farmer incl. PM-Kisan; instalments 20 Jun and 30 Oct 2026 (newsonair, GKToday)",
+      "priority": "high"
+    },
+    {
+      "keyword": "అన్నదాత సుఖీభవ",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "pro_govt",
+      "target": "scheme-annadata-sukhibhava",
+      "topic": "Super Six schemes",
+      "evidence": "Telugu name",
+      "priority": "high"
+    },
+    {
+      "keyword": "Stree Shakti",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "scheme-stree-shakti",
+      "topic": "Super Six schemes",
+      "evidence": "Free APSRTC bus travel for women since 15 Aug 2025; 100 crore trips by ~5 Oct 2026 (Deccan Chronicle); overcrowding complaints (Hans India)",
+      "priority": "high"
+    },
+    {
+      "keyword": "స్త్రీ శక్తి",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "pro_govt",
+      "target": "scheme-stree-shakti",
+      "topic": "Super Six schemes",
+      "evidence": "Telugu name",
+      "priority": "high"
+    },
+    {
+      "keyword": "ఉచిత బస్సు",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "issue",
+      "target": "scheme-stree-shakti",
+      "topic": "Super Six schemes",
+      "evidence": "Telugu \"free bus\" — praise and overcrowding complaints",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Deepam 2",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "scheme-deepam",
+      "topic": "Super Six schemes",
+      "evidence": "Three free LPG cylinders/yr since 1 Nov 2024 (Deccan Chronicle); 2026 release figures not found",
+      "priority": "medium"
+    },
+    {
+      "keyword": "దీపం 2",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "pro_govt",
+      "target": "scheme-deepam",
+      "topic": "Super Six schemes",
+      "evidence": "Telugu name",
+      "priority": "medium"
+    },
+    {
+      "keyword": "NTR Bharosa pension",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "scheme-ntr-bharosa",
+      "topic": "pensions",
+      "evidence": "Rs 4,000/month (G.O.Ms.43, 13 Jun 2024); paid on the 1st with door delivery",
+      "priority": "high"
+    },
+    {
+      "keyword": "ఎన్టీఆర్ భరోసా పింఛన్",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "pro_govt",
+      "target": "scheme-ntr-bharosa",
+      "topic": "pensions",
+      "evidence": "Telugu name",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Anna Canteen",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "scheme-anna-canteens",
+      "topic": "Anna Canteens",
+      "evidence": "269 canteens after 62 rural ones opened, Apr 2026 (Deccan Chronicle)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "అన్న క్యాంటీన్",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "pro_govt",
+      "target": "scheme-anna-canteens",
+      "topic": "Anna Canteens",
+      "evidence": "Telugu name",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Mega DSC",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "scheme-mega-dsc",
+      "topic": "DSC recruitment",
+      "evidence": "15,941 appointment orders Sep 2025 (NewsMeter); DSC 2026 notified ~13 Oct 2026 (Careers360); YSRCP \"scam\" charge",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Nethanna Sevalo",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "state_government",
+      "topic": "welfare",
+      "evidence": "Rs 25,000 to 71,536 handloom families, 7 Aug 2026, Chirala (Deccan Chronicle)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Auto Drivers Sevalo",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "state_government",
+      "topic": "welfare",
+      "evidence": "Rs 15,000/yr to ~2.9 lakh drivers, launched 4 Oct 2025 (NewsMeter)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "P4 Zero Poverty",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "n-chandrababu-naidu",
+      "topic": "welfare",
+      "evidence": "P4 / Bangaru Kutumbam–Margadarsi mentoring (Devdiscourse, Mar 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "triple engine sarkar",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "state_government",
+      "topic": "coalition",
+      "evidence": "Naidu: AP to get \"triple-engine sarkar\" after local polls (Telangana Today, 12 Oct 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "NDA local body sweep",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "state_government",
+      "topic": "local body polls",
+      "evidence": "NDA won 94 of 100 urban bodies (4 Nov 2026) and 9,146 of 13,132 sarpanch posts (3 Dec 2026), Telangana Today",
+      "priority": "high"
+    },
+    {
+      "keyword": "Goddali party",
+      "kind": "keyword",
+      "language": "te-roman",
+      "direction": "anti_opposition",
+      "target": "ysrcp",
+      "topic": "axe party jibe",
+      "evidence": "TDP's main brand for YSRCP (Mahanadu May 2026; Naidu after poll sweep, Hans India 9 Nov 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "గొడ్డలి పార్టీ",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_opposition",
+      "target": "ysrcp",
+      "topic": "axe party jibe",
+      "evidence": "Telugu form (\"axe party\", alluding to the Viveka murder)",
+      "priority": "high"
+    },
+    {
+      "keyword": "Rappa Rappa",
+      "kind": "keyword",
+      "language": "te-roman",
+      "direction": "anti_opposition",
+      "target": "ysrcp",
+      "topic": "Rappa Rappa politics",
+      "evidence": "Pushpa-2 line YSRCP cadre used in 2025; Naidu: people rejected \"Rappa Rappa politics\" (Hans India, 9 Nov 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "రప్పా రప్పా",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_opposition",
+      "target": "ysrcp",
+      "topic": "Rappa Rappa politics",
+      "evidence": "Telugu form",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Kamsa Mama",
+      "kind": "keyword",
+      "language": "te-roman",
+      "direction": "anti_opposition",
+      "target": "ys-jagan-mohan-reddy",
+      "topic": "Naidu jibes",
+      "evidence": "Naidu's \"Kamsa Mama\", \"failed CM, failed son, failed brother\" (The South First, 24 Oct 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "hit and run politics Jagan",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "ys-jagan-mohan-reddy",
+      "topic": "Naidu jibes",
+      "evidence": "Naidu, 24 Oct 2026 (The South First)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Jagan Bengaluru",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "ys-jagan-mohan-reddy",
+      "topic": "part-time Jagan",
+      "evidence": "Jagan mocked for \"100 Bengaluru trips\" and his Yelahanka palace (Gulte, 25 Nov 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Yelahanka palace",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "ys-jagan-mohan-reddy",
+      "topic": "part-time Jagan",
+      "evidence": "Same mockery (Gulte, 25 Nov 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Jagan London",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "ys-jagan-mohan-reddy",
+      "topic": "part-time Jagan",
+      "evidence": "Jagan in London during the 7 Dec 2026 special session (The News Minute); \"Sai Reddy raps Jagan for fleeing to London\" (Great Andhra, 8 Dec 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "YSRCP assembly boycott",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "ysrcp",
+      "topic": "assembly boycott",
+      "evidence": "YSRCP's 11 MLAs boycotted the 7 Dec 2026 special session (The News Minute)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "AP liquor scam",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "ysrcp",
+      "topic": "liquor scam",
+      "evidence": "SIT chargesheets Jul/Aug 2025; Mithun Reddy bailed 29 Sep 2025 — older but persistent coalition frame",
+      "priority": "medium"
+    },
+    {
+      "keyword": "లిక్కర్ స్కాం",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_opposition",
+      "target": "ysrcp",
+      "topic": "liquor scam",
+      "evidence": "Telugu form",
+      "priority": "medium"
+    },
+    {
+      "keyword": "సైకో జగన్",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_opposition",
+      "target": "ys-jagan-mohan-reddy",
+      "topic": "psycho jibe",
+      "evidence": "TDP staple since 2023 (Gulte, May 2026; Balakrishna in Assembly Sept 2025); no late-2026 instance found — check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Raja Reddy constitution",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "ysrcp",
+      "topic": "Red Book counter",
+      "evidence": "Lokesh's counter to \"Red Book\" (Deccan Chronicle, 2025) — older",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Tirupati laddu",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_opposition",
+      "target": "ysrcp",
+      "topic": "laddu adulteration",
+      "evidence": "SC refused to move the trial out of AP, 5 Nov 2026 (Telangana Today); YSRCP uses the \"no animal fat\" chargesheet to demand apologies from Naidu and PK — both sides",
+      "priority": "high"
+    },
+    {
+      "keyword": "తిరుమల లడ్డూ",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "laddu adulteration",
+      "evidence": "Telugu form; both sides",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Amanchi Krishna Mohan",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "inc",
+      "topic": "opposition arrests",
+      "evidence": "Congress ex-MLA arrested 30 Nov 2026 after panchayat-poll clashes, Bapatla (The South First, 2 Dec 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "YS Sharmila",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "ys-sharmila",
+      "topic": "Congress",
+      "evidence": "APCC president; \"Super Six super flop\", farmers' aid list cut (Deccan Herald)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Jagan local body elections rigging",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_opposition",
+      "target": "ysrcp",
+      "topic": "local body polls rigging",
+      "evidence": "YSRCP rigging charge after the Nov–Dec 2026 polls (The South First, 3 Dec 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "#JaganannaConnects",
+      "kind": "hashtag",
+      "language": "en",
+      "direction": "pro_opposition",
+      "target": "ysrcp",
+      "topic": "YSRCP outreach",
+      "evidence": "YSRCP (@JaganannaCNCTS) tag on its 10 Nov 2026 note to cadre (The South First)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "MAVIGUN",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_opposition",
+      "target": "ysrcp",
+      "topic": "capital fight",
+      "evidence": "YSRCP's \"MAVIGUN vs Amaravati\" framing for 2029 (Telangana Today, Jul 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Modi Go Back Vijayawada",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_opposition",
+      "target": "issue",
+      "topic": "Left protest",
+      "evidence": "Left \"Modi Go Back\" protest on special category status and delimitation (The South First, 4 Dec 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "special category status",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "special status",
+      "evidence": "Raised again by the Left during Modi's Tirupati visit, 4 Dec 2026",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Pithapuram",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "pawan-kalyan",
+      "topic": "Pithapuram",
+      "evidence": "PK's seat (Kakinada district; mandals Pithapuram, Gollaprolu, U. Kothapalli)",
+      "priority": "high"
+    },
+    {
+      "keyword": "పిఠాపురం",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "issue",
+      "target": "pawan-kalyan",
+      "topic": "Pithapuram",
+      "evidence": "Google News Telugu returns 100/100 Telugu items (8 Dec 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "SVSN Varma",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "anti_govt",
+      "target": "svsn-varma",
+      "topic": "Pithapuram friction",
+      "evidence": "TDP ex-MLA; CM-photo clash at PADA event (Hans India, 22 Apr 2026); removed as TDP in-charge ~7 May 2026 (Deccan Chronicle); warned PK on irrigation water (28 Jul 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "వర్మ పిఠాపురం",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "anti_govt",
+      "target": "svsn-varma",
+      "topic": "Pithapuram friction",
+      "evidence": "Telugu form; spelling assumed, check hits",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Pendem Dorababu",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "pendem-dorababu",
+      "topic": "Pithapuram friction",
+      "evidence": "Ex-MLA now in JSP; Varma accused his people of \"looting\" Pithapuram (Hans India, 22 Apr 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Pithapuram municipality",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "jsp",
+      "topic": "Pithapuram polls",
+      "evidence": "JSP's Danam Lazar Babu chairperson; vice-chair row and alleged attack by JSP workers (NewsMeter, 24 Nov 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Pithapuram Area Development Authority",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_govt",
+      "target": "pawan-kalyan",
+      "topic": "Pithapuram development",
+      "evidence": "PADA works in PK's seat (Hans India, Apr 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Uppada erosion",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "pawan-kalyan",
+      "topic": "Uppada coast",
+      "evidence": "PK ordered a permanent fix — ~Rs 323 cr IIT-Madras-surveyed wall — after Cyclone Arnab (UNI, 30 Oct 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "ఉప్పాడ",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "issue",
+      "target": "pawan-kalyan",
+      "topic": "Uppada coast",
+      "evidence": "Telugu form (Uppada, U. Kothapalli mandal)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Yeleru canal Pithapuram",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "pawan-kalyan",
+      "topic": "Pithapuram irrigation",
+      "evidence": "Yeleru / Pithapuram Branch Canal water shortage (Deccan Chronicle, 28 Jul 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Vanga Geetha",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "pro_opposition",
+      "target": "vanga-geetha",
+      "topic": "Pithapuram opposition",
+      "evidence": "YSRCP ex-MP and 2024 Pithapuram rival, back targeting PK (2025–26)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Kakinada Rural Janasena",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "jsp",
+      "topic": "Kakinada friction",
+      "evidence": "Pilli Anantha Lakshmi (TDP) vs JSP MLA Pantham Nanaji over KMC seats (Deccan Chronicle, 21 Nov 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Gollaprolu",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "Pithapuram",
+      "evidence": "Pithapuram constituency mandal",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Amaravati",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "scheme-amaravati",
+      "topic": "Amaravati",
+      "evidence": "Capital works; land pooling phase 2 from 7 Jan 2026 (The South First); cost row Nov 2026",
+      "priority": "high"
+    },
+    {
+      "keyword": "అమరావతి",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "issue",
+      "target": "scheme-amaravati",
+      "topic": "Amaravati",
+      "evidence": "Telugu form",
+      "priority": "high"
+    },
+    {
+      "keyword": "Amaravati land pooling",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "scheme-amaravati",
+      "topic": "Amaravati",
+      "evidence": "Phase 2 launched 7 Jan 2026; YSRCP \"sheer insanity\" (The South First)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Polavaram",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "scheme-polavaram",
+      "topic": "Polavaram",
+      "evidence": "Project and Polavaram–Nallamala Sagar link; SC disposed Telangana petition (Jul 2026); Telangana leaders object (30 Nov 2026)",
+      "priority": "high"
+    },
+    {
+      "keyword": "పోలవరం",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "issue",
+      "target": "scheme-polavaram",
+      "topic": "Polavaram",
+      "evidence": "Telugu form (also the new district and a JSP seat)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Banakacherla",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "scheme-polavaram",
+      "topic": "Polavaram",
+      "evidence": "Renamed Polavaram–Nallamala Sagar link; mostly a Telangana-side argument now (Telangana Today)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Vizag steel plant",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "Vizag steel",
+      "evidence": "Privatisation slogan still used by Congress/Left in Dec 2026; no new event found since 2025",
+      "priority": "medium"
+    },
+    {
+      "keyword": "విశాఖ ఉక్కు",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "Vizag steel",
+      "evidence": "Telugu slogan form (\"Visakha Ukku – Andhrula Hakku\")",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Google AI hub Visakhapatnam",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "investment",
+      "evidence": "Google–Adani AI hub at Tarluvada; land allegations, CPI(M) protest 23 Apr 2026 (Arab News, 7 Jun 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "BC reservation AP",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "BC reservation",
+      "evidence": "HC quashed 34% BC quota in local bodies, 1 Oct 2026; SC dismissed state appeal (The South First)",
+      "priority": "high"
+    },
+    {
+      "keyword": "బీసీ రిజర్వేషన్",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "BC reservation",
+      "evidence": "Telugu form",
+      "priority": "medium"
+    },
+    {
+      "keyword": "AP local body elections",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "local body polls",
+      "evidence": "Municipal (results ~3–4 Nov), ZPTC/MPTC (8 Nov), panchayat polls 26 Nov–2 Dec 2026 (Telangana Today)",
+      "priority": "high"
+    },
+    {
+      "keyword": "సర్పంచ్ ఎన్నికలు",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "local body polls",
+      "evidence": "Telugu \"sarpanch elections\"",
+      "priority": "high"
+    },
+    {
+      "keyword": "స్థానిక సంస్థల ఎన్నికలు",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "local body polls",
+      "evidence": "Telugu \"local body elections\"",
+      "priority": "medium"
+    },
+    {
+      "keyword": "delimitation women reservation Andhra",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "issue",
+      "topic": "delimitation",
+      "evidence": "Assembly ratified the 132nd Amendment (delimitation + 33% women) on 7 Dec 2026; PK: quota \"will strengthen democracy\" (NIE, 8 Dec 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "Nipah Andhra",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "public health",
+      "evidence": "Nipah deaths in Telangana; AP on alert (ABP Desam, Google News Telugu, 8 Dec 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "elephant attack Andhra",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "pawan-kalyan",
+      "topic": "wildlife",
+      "evidence": "Human–elephant conflict in PK's Forests department; two calves killed by a train in Anantapur, 29 Oct 2026 (Telangana Today)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "ఏనుగుల దాడి",
+      "kind": "keyword",
+      "language": "te",
+      "direction": "issue",
+      "target": "pawan-kalyan",
+      "topic": "wildlife",
+      "evidence": "Telugu \"elephant attack\"",
+      "priority": "medium"
+    },
+    {
+      "keyword": "tiger Explorer NTR district",
+      "kind": "keyword",
+      "language": "en",
+      "direction": "issue",
+      "target": "pawan-kalyan",
+      "topic": "wildlife",
+      "evidence": "Tiger straying into NTR/Palnadu districts, Dec 2026 (Google News Telugu: \"ఎన్టీఆర్ జిల్లాలో మళ్లీ పెద్దపులి జాడ\", 8 Dec 2026)",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@PawanKalyan",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "pawan-kalyan",
+      "topic": "handles",
+      "evidence": "Verified via api.fxtwitter.com 8 Dec 2026: 6.13M followers",
+      "priority": "high"
+    },
+    {
+      "keyword": "@JanaSenaParty",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "jsp",
+      "topic": "handles",
+      "evidence": "Verified 8 Dec 2026: 2.65M followers",
+      "priority": "high"
+    },
+    {
+      "keyword": "@APDeputyCMO",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "pawan-kalyan",
+      "topic": "handles",
+      "evidence": "Verified 8 Dec 2026: Deputy CMO, Andhra Pradesh (164K)",
+      "priority": "high"
+    },
+    {
+      "keyword": "@ncbn",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "n-chandrababu-naidu",
+      "topic": "handles",
+      "evidence": "Verified 8 Dec 2026: 5.15M followers",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@AndhraPradeshCM",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "state_government",
+      "topic": "handles",
+      "evidence": "Verified 8 Dec 2026: CMO Andhra Pradesh, government badge",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@naralokesh",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "nara-lokesh",
+      "topic": "handles",
+      "evidence": "Verified 8 Dec 2026",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@ysjagan",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "ys-jagan-mohan-reddy",
+      "topic": "handles",
+      "evidence": "Verified 8 Dec 2026: 2.80M followers",
+      "priority": "medium"
+    },
+    {
+      "keyword": "@YSRCParty",
+      "kind": "handle",
+      "language": "en",
+      "direction": "issue",
+      "target": "ysrcp",
+      "topic": "handles",
+      "evidence": "Verified 8 Dec 2026",
+      "priority": "medium"
+    }
+  ]
+}

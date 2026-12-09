@@ -1,0 +1,304 @@
+{
+  "_meta": {
+    "purpose": "Voice classification only (cmDashboardController.classifyVoice): who an account IS when its posts arrive through keyword or mention search. NOT seeded as monitored sources, so it costs no API quota. side: ours = JSP's own voice, opposition = rival's voice (YSRCP/INC, incl. YSRCP-owned Sakshi), neutral = news/institution/coalition-partner account (never counted as public opinion). camp \"ally\" marks coalition (TDP/BJP) accounts kept neutral; note flags outlets with a known lean (Eenadu/ETV/ABN/TV5/Mahaa/Telugu360 TDP-leaning; Great Andhra YSRCP-leaning). Also overrides state_leader_handles `government` entries (all owned by default) to neutral, since the AP government is TDP-led.",
+    "updated": "2026-12-08"
+  },
+  "accounts": [
+    {
+      "platform": "x",
+      "identifier": "@TV9Telugu",
+      "display_name": "TV9 Telugu",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCPXTXMecYqnRKNdqdVOGSFg",
+      "display_name": "TV9 Telugu Live",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@NtvTeluguLive",
+      "display_name": "NTV Telugu",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@NTVJustIn",
+      "display_name": "NTV Breaking News",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCtzYV2L-m8ew93mZb3qhf5w",
+      "display_name": "NTV Telugu",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@abntelugutv",
+      "display_name": "ABN Andhra Jyothy",
+      "category": "news",
+      "side": "neutral",
+      "note": "TDP-leaning outlet; neutral for voice, but expect pro-coalition framing."
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UC_2irx_BQR7RsBKmUV9fePQ",
+      "display_name": "ABN Telugu",
+      "category": "news",
+      "side": "neutral",
+      "note": "TDP-leaning outlet; neutral for voice, but expect pro-coalition framing."
+    },
+    {
+      "platform": "x",
+      "identifier": "@tv5newsnow",
+      "display_name": "TV5 News",
+      "category": "news",
+      "side": "neutral",
+      "note": "TDP-leaning outlet; neutral for voice, but expect pro-coalition framing."
+    },
+    {
+      "platform": "x",
+      "identifier": "@eenadulivenews",
+      "display_name": "Eenadu",
+      "category": "news",
+      "side": "neutral",
+      "note": "Ramoji group; TDP-friendly. TDP-leaning outlet; neutral for voice, but expect pro-coalition framing."
+    },
+    {
+      "platform": "x",
+      "identifier": "@etvandhraprades",
+      "display_name": "ETV Andhra Pradesh",
+      "category": "news",
+      "side": "neutral",
+      "note": "Ramoji group; TDP-friendly. TDP-leaning outlet; neutral for voice, but expect pro-coalition framing."
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCJi8M0hRKjz8SLPvJKEVTOg",
+      "display_name": "ETV Andhra Pradesh",
+      "category": "news",
+      "side": "neutral",
+      "note": "Ramoji group; TDP-friendly."
+    },
+    {
+      "platform": "x",
+      "identifier": "@SakshiNews",
+      "display_name": "Sakshi",
+      "category": "news",
+      "side": "opposition",
+      "note": "Owned by the Jagan family (YSRCP); runs anti-government lines, e.g. \"నారీ శక్తిపై నారా వంచన!\" (Dec 2026). Treated as opposition voice."
+    },
+    {
+      "platform": "x",
+      "identifier": "@sakshitvdigital",
+      "display_name": "Sakshi TV Digital",
+      "category": "news",
+      "side": "opposition",
+      "note": "Sakshi group (YSRCP-owned)."
+    },
+    {
+      "platform": "x",
+      "identifier": "@SakshiPost",
+      "display_name": "Sakshi Post",
+      "category": "news",
+      "side": "opposition",
+      "note": "Sakshi group English portal (YSRCP-owned)."
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCZ9m4KOh8Ei60428xeGYDCQ",
+      "display_name": "Sakshi TV",
+      "category": "news",
+      "side": "opposition",
+      "note": "Sakshi group (YSRCP-owned)."
+    },
+    {
+      "platform": "x",
+      "identifier": "@greatandhranews",
+      "display_name": "Great Andhra",
+      "category": "news",
+      "side": "neutral",
+      "note": "YSRCP-leaning portal; neutral for voice, but expect anti-coalition framing."
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCoarMz-cpxAnBy8tszp35wA",
+      "display_name": "Great Andhra",
+      "category": "news",
+      "side": "neutral",
+      "note": "YSRCP-leaning."
+    },
+    {
+      "platform": "x",
+      "identifier": "@Telugu360",
+      "display_name": "Telugu360",
+      "category": "news",
+      "side": "neutral",
+      "note": "TDP-leaning outlet; neutral for voice, but expect pro-coalition framing."
+    },
+    {
+      "platform": "x",
+      "identifier": "@GulteOfficial",
+      "display_name": "Gulte",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCfymZbh17_3T_UhgjkQ9fRQ",
+      "display_name": "10TV News Telugu",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@MahaaOfficial",
+      "display_name": "Mahaa News",
+      "category": "news",
+      "side": "neutral",
+      "note": "TDP-leaning outlet; neutral for voice, but expect pro-coalition framing."
+    },
+    {
+      "platform": "facebook",
+      "identifier": "https://www.facebook.com/Mahaanews",
+      "display_name": "Mahaa News",
+      "category": "news",
+      "side": "neutral",
+      "note": "TDP-leaning outlet; neutral for voice, but expect pro-coalition framing."
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCtKBXgXU0ibJrtFK2KHIo1Q",
+      "display_name": "Mahaa News",
+      "category": "news",
+      "side": "neutral",
+      "note": "TDP-leaning outlet; neutral for voice, but expect pro-coalition framing."
+    },
+    {
+      "platform": "x",
+      "identifier": "@bigtvtelugu",
+      "display_name": "BIG TV Telugu",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@prime9news",
+      "display_name": "Prime9 News",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@RTVnewsnetwork",
+      "display_name": "RTV News",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCE5RIa7b_JIK0a31Uaq4xRw",
+      "display_name": "RTV News Network",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@TeluguScribe",
+      "display_name": "Telugu Scribe",
+      "category": "news",
+      "side": "neutral",
+      "note": "Anti-Congress/BRS-leaning in Telangana coverage."
+    },
+    {
+      "platform": "x",
+      "identifier": "@V6News",
+      "display_name": "V6 News",
+      "category": "news",
+      "side": "neutral",
+      "note": "Telangana-focused."
+    },
+    {
+      "platform": "x",
+      "identifier": "@NewsMeter_In",
+      "display_name": "NewsMeter",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@DeccanChronicle",
+      "display_name": "Deccan Chronicle",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@xpressandhra",
+      "display_name": "New Indian Express (Andhra Pradesh)",
+      "category": "news",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@the_hindu",
+      "display_name": "The Hindu",
+      "category": "news",
+      "side": "neutral",
+      "note": "National account; no verified AP-specific handle found."
+    },
+    {
+      "platform": "x",
+      "identifier": "@IPR_AP",
+      "display_name": "I&PR Andhra Pradesh",
+      "category": "government",
+      "side": "neutral",
+      "camp": "ally",
+      "note": "Coalition-government publicity dept (TDP minister). Not JSP own voice."
+    },
+    {
+      "platform": "x",
+      "identifier": "@dgpapofficial",
+      "display_name": "DGP Andhra Pradesh",
+      "category": "government",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@governorap",
+      "display_name": "Lok Bhavan, Andhra Pradesh (Governor)",
+      "category": "government",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@CEOAndhra",
+      "display_name": "Chief Electoral Officer, Andhra Pradesh",
+      "category": "government",
+      "side": "neutral"
+    },
+    {
+      "platform": "x",
+      "identifier": "@PMOIndia",
+      "display_name": "PMO India",
+      "category": "government",
+      "side": "neutral",
+      "camp": "ally",
+      "note": "National ally government (BJP)."
+    },
+    {
+      "platform": "youtube",
+      "identifier": "UCMhjNnGJL3xQCRq2hVfnjsw",
+      "display_name": "JSP Shatagni (YouTube)",
+      "category": "party",
+      "side": "ours"
+    }
+  ]
+}

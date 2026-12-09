@@ -1,0 +1,3550 @@
+{
+  "_meta": {
+    "purpose": "Andhra Pradesh roster for JSP Political Watch (client: Jana Sena Party / Pawan Kalyan). Staging file for politicalData.js and politicalEntities.js CURATED_ALIASES.",
+    "researched": "2026-12-08",
+    "side_model": "ours = JSP; ally = TDP, BJP (NDA coalition partners); opposition = YSRCP, INC (and PRP); neutral = non-political. CPI, CPM, BSP are minor (no seats) and not listed.",
+    "handles": "handles = platform/handle/status copied from backend/src/data/state_leader_handles.json (the source of truth, with evidence). For MPs/RS members with curated_id, handles live under the curated id.",
+    "aliases": "aliases are matched as-is; telugu_aliases are Telugu script (ZWNJ stripped). ambiguous_aliases are NOT safe for automatic matching (e.g. \"PK\" = Prashant Kishor; \"Pawan\" = Pawan Khera).",
+    "assembly": "NDA 164 of 175 (TDP 135, JSP 21, BJP 8); YSRCP 11. Council (58): YSRCP 33, TDP 12, JSP 2, BJP 1, IND 5, vacant 5 (Wikipedia, 2026)."
+  },
+  "cabinet": [
+    {
+      "id": "n-chandrababu-naidu",
+      "name": "N. Chandrababu Naidu",
+      "shortName": "Chandrababu Naidu",
+      "aliases": [
+        "Chandrababu Naidu",
+        "Nara Chandrababu Naidu",
+        "N Chandrababu Naidu",
+        "N. Chandrababu Naidu",
+        "Chandrababu",
+        "CBN",
+        "NCBN",
+        "CM Naidu",
+        "CM Chandrababu",
+        "CM Chandrababu Naidu",
+        "AP CM",
+        "Andhra CM",
+        "Andhra Pradesh CM",
+        "Chief Minister Naidu",
+        "Chief Minister Chandrababu Naidu",
+        "Naidu government",
+        "Babu garu",
+        "Chandra Babu Naidu"
+      ],
+      "role": "Chief Minister (since 12 Jun 2024); TDP National President",
+      "portfolios": [
+        "General Administration",
+        "Law & Order",
+        "Public Enterprises",
+        "All departments not allocated to any minister"
+      ],
+      "constituency": "Kuppam",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "చంద్రబాబు నాయుడు",
+        "నారా చంద్రబాబు నాయుడు",
+        "నారా చంద్రబాబునాయుడు",
+        "చంద్రబాబునాయుడు",
+        "చంద్రబాబు",
+        "సీఎం చంద్రబాబు",
+        "ముఖ్యమంత్రి చంద్రబాబు",
+        "ముఖ్యమంత్రి చంద్రబాబు నాయుడు",
+        "సీబీఎన్"
+      ],
+      "ambiguous_aliases": [
+        "Naidu (also Ram Mohan Naidu, Atchannaidu, Nimmala Rama Naidu)",
+        "Babu (generic Telugu honorific; బాబు)"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "ncbn",
+          "status": "CONFIRMED"
+        },
+        {
+          "platform": "x",
+          "handle": "AndhraPradeshCM",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "pawan-kalyan",
+      "name": "Konidela Pawan Kalyan",
+      "shortName": "Pawan Kalyan",
+      "aliases": [
+        "Pawan Kalyan",
+        "Konidela Pawan Kalyan",
+        "Konidala Pawan Kalyan",
+        "K. Pawan Kalyan",
+        "Pavan Kalyan",
+        "PawanKalyan",
+        "PSPK",
+        "Power Star",
+        "Powerstar",
+        "Power Star Pawan Kalyan",
+        "Senani",
+        "Janasenani",
+        "JanaSenani",
+        "Deputy CM Pawan Kalyan",
+        "Deputy Chief Minister Pawan Kalyan",
+        "DCM Pawan Kalyan",
+        "Deputy CM Pawan",
+        "AP Deputy CM",
+        "Andhra Deputy CM",
+        "Pawan Kalyan garu",
+        "JSP chief",
+        "JSP chief Pawan Kalyan",
+        "Jana Sena chief",
+        "JanaSena chief",
+        "Janasena chief",
+        "Jana Sena president",
+        "Pithapuram MLA"
+      ],
+      "role": "Deputy Chief Minister (since 12 Jun 2024; the only Deputy CM); JSP founder-president; JSP floor leader",
+      "portfolios": [
+        "Panchayat Raj",
+        "Rural Development & Rural Water Supply",
+        "Environment",
+        "Forests",
+        "Science & Technology"
+      ],
+      "constituency": "Pithapuram",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "పవన్ కళ్యాణ్",
+        "పవన్ కల్యాణ్",
+        "కొణిదెల పవన్ కళ్యాణ్",
+        "కొణిదల పవన్ కళ్యాణ్",
+        "పవర్ స్టార్",
+        "పవర్స్టార్",
+        "సేనాని",
+        "జనసేనాని",
+        "డిప్యూటీ సీఎం పవన్ కళ్యాణ్",
+        "డిప్యూటీ సీఎం పవన్",
+        "ఉప ముఖ్యమంత్రి పవన్ కళ్యాణ్",
+        "ఉపముఖ్యమంత్రి పవన్ కళ్యాణ్",
+        "ఉప ముఖ్యమంత్రి పవన్ కల్యాణ్",
+        "జనసేన అధినేత పవన్ కళ్యాణ్",
+        "పవన్ కళ్యాణ్ గారు"
+      ],
+      "ambiguous_aliases": [
+        "PK (also Prashant Kishor; YSRCP uses #ScamsterPK)",
+        "Pawan (also Pawan Khera, INC; director Pawan Sadineni)",
+        "పవన్",
+        "పీకే",
+        "Deputy CM (generic; other states)"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "PawanKalyan",
+          "status": "CONFIRMED"
+        },
+        {
+          "platform": "x",
+          "handle": "APDeputyCMO",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "satya-kumar-yadav",
+      "name": "Satya Kumar Yadav",
+      "shortName": "Satya Kumar Yadav",
+      "aliases": [
+        "Satya Kumar Yadav",
+        "Satyakumar Yadav",
+        "Y. Satya Kumar",
+        "Satya Kumar",
+        "Health Minister Satya Kumar"
+      ],
+      "role": "Cabinet Minister (BJP's only minister)",
+      "portfolios": [
+        "Health",
+        "Family Welfare & Medical Education"
+      ],
+      "constituency": "Dharmavaram",
+      "party": "BJP",
+      "side": "ally",
+      "telugu_aliases": [
+        "సత్య కుమార్ యాదవ్",
+        "సత్యకుమార్ యాదవ్",
+        "మంత్రి సత్యకుమార్"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "satyakumar_y",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "k-atchannaidu",
+      "name": "Kinjarapu Atchannaidu",
+      "shortName": "Atchannaidu",
+      "aliases": [
+        "Atchannaidu",
+        "K. Atchannaidu",
+        "K Atchannaidu",
+        "Kinjarapu Atchannaidu",
+        "Atchen Naidu",
+        "Atchennaidu",
+        "Achennaidu",
+        "Kinjarapu Atchennaidu",
+        "Agriculture Minister Atchannaidu"
+      ],
+      "role": "Cabinet Minister; former TDP state president",
+      "portfolios": [
+        "Agriculture",
+        "Co-operation",
+        "Marketing",
+        "Animal Husbandry",
+        "Dairy Development & Fisheries"
+      ],
+      "constituency": "Tekkali",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "అచ్చెన్నాయుడు",
+        "కింజరాపు అచ్చెన్నాయుడు",
+        "మంత్రి అచ్చెన్నాయుడు"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "katchannaidu",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "kollu-ravindra",
+      "name": "Kollu Ravindra",
+      "shortName": "Kollu Ravindra",
+      "aliases": [
+        "Kollu Ravindra",
+        "Excise Minister Kollu Ravindra"
+      ],
+      "role": "Cabinet Minister",
+      "portfolios": [
+        "Mines & Geology",
+        "Excise"
+      ],
+      "constituency": "Machilipatnam",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "కొల్లు రవీంద్ర",
+        "మంత్రి కొల్లు రవీంద్ర"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "KolluROfficial",
+          "status": "CONFIRMED"
+        },
+        {
+          "platform": "instagram",
+          "handle": "kollu_ravindra",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "nadendla-manohar",
+      "name": "Nadendla Manohar",
+      "shortName": "Nadendla Manohar",
+      "aliases": [
+        "Nadendla Manohar",
+        "Manohar Nadendla",
+        "Nadendla",
+        "Civil Supplies Minister Nadendla Manohar",
+        "JSP PAC chairman"
+      ],
+      "role": "Cabinet Minister; Chairman, JSP Political Affairs Committee (PAC); JSP deputy floor leader; former Speaker of united AP",
+      "portfolios": [
+        "Food & Civil Supplies",
+        "Consumer Affairs"
+      ],
+      "constituency": "Tenali",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "నాదెండ్ల మనోహర్",
+        "మంత్రి నాదెండ్ల మనోహర్",
+        "మంత్రి నాదెండ్ల"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "mnadendla",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "ponguru-narayana",
+      "name": "Ponguru Narayana",
+      "shortName": "P Narayana",
+      "aliases": [
+        "Ponguru Narayana",
+        "P. Narayana",
+        "P Narayana",
+        "Dr Ponguru Narayana",
+        "Minister Narayana",
+        "Municipal Minister Narayana"
+      ],
+      "role": "Cabinet Minister",
+      "portfolios": [
+        "Municipal Administration & Urban Development"
+      ],
+      "constituency": "Nellore City",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "పొంగూరు నారాయణ",
+        "మంత్రి నారాయణ",
+        "మంత్రి పొంగూరు నారాయణ"
+      ],
+      "ambiguous_aliases": [
+        "Narayana (common name; Narayana educational institutions)"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "Dr_NarayanaP",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "vangalapudi-anitha",
+      "name": "Vangalapudi Anitha",
+      "shortName": "Vangalapudi Anitha",
+      "aliases": [
+        "Vangalapudi Anitha",
+        "V. Anitha",
+        "Anitha Vangalapudi",
+        "Home Minister Anitha",
+        "Home Minister Vangalapudi Anitha"
+      ],
+      "role": "Cabinet Minister (Home); TDP Politburo member; president, Telugu Mahila (AP)",
+      "portfolios": [
+        "Home Affairs",
+        "Disaster Management"
+      ],
+      "constituency": "Payakaraopet",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "వంగలపూడి అనిత",
+        "హోంమంత్రి అనిత",
+        "హోం మంత్రి వంగలపూడి అనిత"
+      ],
+      "ambiguous_aliases": [
+        "Anitha (common first name)"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "Anitha_TDP",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "nara-lokesh",
+      "name": "Nara Lokesh",
+      "shortName": "Nara Lokesh",
+      "aliases": [
+        "Nara Lokesh",
+        "Lokesh",
+        "Lokesh Nara",
+        "N. Lokesh",
+        "Minister Lokesh",
+        "IT Minister Lokesh",
+        "Education Minister Lokesh",
+        "TDP working president",
+        "Lokesh Babu",
+        "China Babu",
+        "Chinna Babu"
+      ],
+      "role": "Cabinet Minister; TDP National Working President (since Apr 2026); son of CM Naidu",
+      "portfolios": [
+        "Human Resources Development (School & Higher Education)",
+        "Information Technology",
+        "Electronics & Communications",
+        "Real Time Governance"
+      ],
+      "constituency": "Mangalagiri",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "నారా లోకేష్",
+        "నారా లోకేశ్",
+        "లోకేష్",
+        "లోకేశ్",
+        "మంత్రి లోకేష్",
+        "మంత్రి నారా లోకేష్",
+        "చినబాబు",
+        "చిన్నబాబు"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "naralokesh",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "nimmala-rama-naidu",
+      "name": "Nimmala Rama Naidu",
+      "shortName": "Nimmala Rama Naidu",
+      "aliases": [
+        "Nimmala Rama Naidu",
+        "Nimmala Ramanaidu",
+        "Nimmala",
+        "Water Resources Minister Nimmala"
+      ],
+      "role": "Cabinet Minister",
+      "portfolios": [
+        "Water Resources Development"
+      ],
+      "constituency": "Palakollu",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "నిమ్మల రామానాయుడు",
+        "మంత్రి నిమ్మల",
+        "మంత్రి నిమ్మల రామానాయుడు"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "RamanaiduTDP",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "nmd-farooq",
+      "name": "Nasyam Mohammed Farooq",
+      "shortName": "NMD Farooq",
+      "aliases": [
+        "NMD Farooq",
+        "N. M. D. Farooq",
+        "NMD Farook",
+        "Nasyam Mohammed Farooq",
+        "Minister Farooq",
+        "Minority Welfare Minister Farooq"
+      ],
+      "role": "Cabinet Minister; former Council Chairman",
+      "portfolios": [
+        "Law & Justice",
+        "Minority Welfare"
+      ],
+      "constituency": "Nandyal",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "ఎన్ఎండీ ఫరూక్",
+        "ఫరూక్",
+        "నాస్యం మహమ్మద్ ఫరూఖ్",
+        "మంత్రి ఫరూక్"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "anam-ramanarayana-reddy",
+      "name": "Anam Ramanarayana Reddy",
+      "shortName": "Anam Ramanarayana Reddy",
+      "aliases": [
+        "Anam Ramanarayana Reddy",
+        "Anam Ram Narayana Reddy",
+        "Anam",
+        "Endowments Minister Anam"
+      ],
+      "role": "Cabinet Minister",
+      "portfolios": [
+        "Endowments"
+      ],
+      "constituency": "Atmakur",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "ఆనం రామనారాయణరెడ్డి",
+        "ఆనం రామనారాయణ రెడ్డి",
+        "మంత్రి ఆనం"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "payyavula-keshav",
+      "name": "Payyavula Keshav",
+      "shortName": "Payyavula Keshav",
+      "aliases": [
+        "Payyavula Keshav",
+        "Payyavula Kesav",
+        "Finance Minister Payyavula",
+        "Finance Minister Keshav"
+      ],
+      "role": "Cabinet Minister (Finance)",
+      "portfolios": [
+        "Finance",
+        "Planning",
+        "Commercial Taxes",
+        "Legislative Affairs"
+      ],
+      "constituency": "Uravakonda",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "పయ్యావుల కేశవ్",
+        "ఆర్థిక మంత్రి పయ్యావుల",
+        "మంత్రి పయ్యావుల కేశవ్"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "PayyavulaOffl",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "anagani-satya-prasad",
+      "name": "Anagani Satya Prasad",
+      "shortName": "Anagani Satya Prasad",
+      "aliases": [
+        "Anagani Satya Prasad",
+        "Anagani",
+        "Revenue Minister Anagani"
+      ],
+      "role": "Cabinet Minister; TDP Politburo member",
+      "portfolios": [
+        "Revenue",
+        "Registration & Stamps"
+      ],
+      "constituency": "Repalle",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "అనగాని సత్యప్రసాద్",
+        "మంత్రి అనగాని"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "SatyaAnagani",
+          "status": "LIKELY"
+        },
+        {
+          "platform": "x",
+          "handle": "OfficeOfAnagani",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "kolusu-parthasarathy",
+      "name": "Kolusu Parthasarathy",
+      "shortName": "Kolusu Parthasarathy",
+      "aliases": [
+        "Kolusu Parthasarathy",
+        "K. Parthasarathy",
+        "Kolusu Partha Sarathy",
+        "Housing Minister Parthasarathy"
+      ],
+      "role": "Cabinet Minister",
+      "portfolios": [
+        "Housing",
+        "Information & Public Relations"
+      ],
+      "constituency": "Nuzvid",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "కొలుసు పార్థసారథి",
+        "మంత్రి పార్థసారథి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "kpsarathyTDP",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "dola-bala-veeranjaneya-swamy",
+      "name": "Dola Sree Bala Veeranjaneya Swamy",
+      "shortName": "Dola Bala Veeranjaneya Swamy",
+      "aliases": [
+        "Dola Bala Veeranjaneya Swamy",
+        "Dola Sree Bala Veeranjaneya Swamy",
+        "DBV Swamy",
+        "Dola Swamy",
+        "Dr Dola Swamy"
+      ],
+      "role": "Cabinet Minister",
+      "portfolios": [
+        "Social Welfare",
+        "Disabled & Senior Citizen Welfare",
+        "Sachivalayam & Village Volunteer (Swarna Gramam & Swarna Ward)"
+      ],
+      "constituency": "Kondapi",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "డోలా శ్రీబాల వీరాంజనేయ స్వామి",
+        "డోలా బాల వీరాంజనేయ స్వామి",
+        "మంత్రి డోలా"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "Drswamydola",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "gottipati-ravi-kumar",
+      "name": "Gottipati Ravi Kumar",
+      "shortName": "Gottipati Ravi Kumar",
+      "aliases": [
+        "Gottipati Ravi Kumar",
+        "Gottipati Ravikumar",
+        "Gottipati",
+        "Energy Minister Gottipati"
+      ],
+      "role": "Cabinet Minister",
+      "portfolios": [
+        "Energy"
+      ],
+      "constituency": "Addanki",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "గొట్టిపాటి రవికుమార్",
+        "మంత్రి గొట్టిపాటి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "ravi_gottipati",
+          "status": "CONFIRMED"
+        },
+        {
+          "platform": "x",
+          "handle": "GottipatiOfc",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "kandula-durgesh",
+      "name": "Kandula Durgesh",
+      "shortName": "Kandula Durgesh",
+      "aliases": [
+        "Kandula Durgesh",
+        "Durgesh",
+        "Tourism Minister Durgesh",
+        "Minister Kandula Durgesh"
+      ],
+      "role": "Cabinet Minister; JSP East Godavari district president",
+      "portfolios": [
+        "Tourism",
+        "Culture",
+        "Cinematography"
+      ],
+      "constituency": "Nidadavole",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "కందుల దుర్గేష్",
+        "కందుల దుర్గేశ్",
+        "మంత్రి కందుల దుర్గేష్",
+        "మంత్రి దుర్గేష్"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "kanduladurgesh",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "gummadi-sandhya-rani",
+      "name": "Gummadi Sandhya Rani",
+      "shortName": "Gummadi Sandhya Rani",
+      "aliases": [
+        "Gummadi Sandhya Rani",
+        "Gummidi Sandhya Rani",
+        "Sandhya Rani",
+        "Minister Sandhya Rani"
+      ],
+      "role": "Cabinet Minister; TDP Politburo member",
+      "portfolios": [
+        "Women & Child Welfare",
+        "Tribal Welfare"
+      ],
+      "constituency": "Salur",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "గుమ్మిడి సంధ్యారాణి",
+        "గుమ్మడి సంధ్యారాణి",
+        "మంత్రి సంధ్యారాణి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "GSandhyarani_",
+          "status": "LIKELY"
+        },
+        {
+          "platform": "instagram",
+          "handle": "gummidi_sandhyarani",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "bc-janardhan-reddy",
+      "name": "B. C. Janardhan Reddy",
+      "shortName": "BC Janardhan Reddy",
+      "aliases": [
+        "BC Janardhan Reddy",
+        "B. C. Janardhan Reddy",
+        "B.C. Janardhan Reddy",
+        "R&B Minister Janardhan Reddy"
+      ],
+      "role": "Cabinet Minister",
+      "portfolios": [
+        "Roads & Buildings",
+        "Infrastructure & Investments"
+      ],
+      "constituency": "Banaganapalle",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "బీసీ జనార్దన్ రెడ్డి",
+        "బి.సి.జనార్దన్ రెడ్డి",
+        "మంత్రి బీసీ జనార్దన్ రెడ్డి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "bcjrofficial",
+          "status": "LIKELY"
+        },
+        {
+          "platform": "x",
+          "handle": "bcj_reddy",
+          "status": "LIKELY"
+        },
+        {
+          "platform": "facebook",
+          "handle": "BCJanardhanReddy",
+          "status": "LIKELY"
+        },
+        {
+          "platform": "instagram",
+          "handle": "bc.janardhan_reddy_official",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "tg-bharath",
+      "name": "T. G. Bharath",
+      "shortName": "TG Bharath",
+      "aliases": [
+        "TG Bharath",
+        "T. G. Bharath",
+        "T.G. Bharath",
+        "TG Bharat",
+        "Industries Minister TG Bharath"
+      ],
+      "role": "Cabinet Minister",
+      "portfolios": [
+        "Industries & Commerce",
+        "Food Processing"
+      ],
+      "constituency": "Kurnool",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "టీజీ భరత్",
+        "టి.జి.భరత్",
+        "మంత్రి టీజీ భరత్"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "tgbharath",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "s-savitha",
+      "name": "S. Savitha",
+      "shortName": "S Savitha",
+      "aliases": [
+        "S Savitha",
+        "S. Savitha",
+        "Savitha",
+        "Sanjeevareddygari Savitha",
+        "Minister Savitha"
+      ],
+      "role": "Cabinet Minister",
+      "portfolios": [
+        "Backward Classes Welfare",
+        "Economically Weaker Sections Welfare",
+        "Handlooms & Textiles"
+      ],
+      "constituency": "Penukonda",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "ఎస్. సవిత",
+        "సవిత",
+        "మంత్రి సవిత"
+      ],
+      "ambiguous_aliases": [
+        "Savitha (common first name)"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "MinisterSavitha",
+          "status": "LIKELY"
+        },
+        {
+          "platform": "x",
+          "handle": "SavithammaTDP",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "vasamsetti-subhash",
+      "name": "Vasamsetti Subhash",
+      "shortName": "Vasamsetti Subhash",
+      "aliases": [
+        "Vasamsetti Subhash",
+        "Vasamsetti Subash",
+        "Labour Minister Subhash"
+      ],
+      "role": "Cabinet Minister",
+      "portfolios": [
+        "Labour",
+        "Factories",
+        "Boilers & Insurance Medical Services"
+      ],
+      "constituency": "Ramachandrapuram",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "వాసంశెట్టి సుభాష్",
+        "మంత్రి వాసంశెట్టి సుభాష్"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "ministersubashv",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "kondapalli-srinivas",
+      "name": "Kondapalli Srinivas",
+      "shortName": "Kondapalli Srinivas",
+      "aliases": [
+        "Kondapalli Srinivas",
+        "MSME Minister Kondapalli"
+      ],
+      "role": "Cabinet Minister",
+      "portfolios": [
+        "Micro, Small & Medium Enterprises",
+        "Society for Elimination of Rural Poverty (SERP)",
+        "NRI Empowerment & Relations"
+      ],
+      "constituency": "Gajapathinagaram",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "కొండపల్లి శ్రీనివాస్",
+        "మంత్రి కొండపల్లి శ్రీనివాస్"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "SKondapalliOffl",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "id": "mandipalli-ramprasad-reddy",
+      "name": "Mandipalli Ramprasad Reddy",
+      "shortName": "Mandipalli Ramprasad Reddy",
+      "aliases": [
+        "Mandipalli Ramprasad Reddy",
+        "Mandipalli Ram Prasad Reddy",
+        "Transport Minister Ramprasad Reddy"
+      ],
+      "role": "Cabinet Minister",
+      "portfolios": [
+        "Transport",
+        "Youth & Sports"
+      ],
+      "constituency": "Rayachoti",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "మండిపల్లి రాంప్రసాద్ రెడ్డి",
+        "మంత్రి మండిపల్లి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "RamuduM_RCT",
+          "status": "LIKELY"
+        },
+        {
+          "platform": "x",
+          "handle": "ramprasadreddy_",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    }
+  ],
+  "presiding_officers": [
+    {
+      "id": "ayyanna-patrudu",
+      "name": "Chintakayala Ayyanna Patrudu",
+      "shortName": "Speaker Ayyanna Patrudu",
+      "aliases": [
+        "Ayyanna Patrudu",
+        "C. Ayyanna Patrudu",
+        "Chintakayala Ayyanna Patrudu",
+        "Speaker Ayyanna Patrudu",
+        "AP Speaker",
+        "Speaker Ayyanna"
+      ],
+      "role": "Speaker, AP Legislative Assembly (since Jun 2024); TDP Politburo member",
+      "constituency": "Narsipatnam",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "అయ్యన్న పాత్రుడు",
+        "చింతకాయల అయ్యన్న పాత్రుడు",
+        "స్పీకర్ అయ్యన్న పాత్రుడు",
+        "స్పీకర్ అయ్యన్న"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "AyyannaPatruduC",
+          "status": "CONFIRMED"
+        }
+      ],
+      "note": "Rejected Jagan's Leader-of-Opposition claim (YSRCP has 11 of 175 seats, below the 10% norm).",
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "raghu-rama-krishna-raju",
+      "name": "Kanumuru Raghu Rama Krishna Raju",
+      "shortName": "Raghu Rama Krishna Raju",
+      "aliases": [
+        "Raghu Rama Krishna Raju",
+        "K. Raghu Rama Krishna Raju",
+        "Raghurama Krishnam Raju",
+        "Raghu Rama",
+        "RRR",
+        "Deputy Speaker RRR",
+        "Deputy Speaker Raghu Rama Krishna Raju"
+      ],
+      "role": "Deputy Speaker, AP Legislative Assembly (since Nov 2024); former YSRCP MP turned Jagan critic",
+      "constituency": "Undi",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "రఘురామ కృష్ణ రాజు",
+        "రఘురామకృష్ణరాజు",
+        "రఘురామ",
+        "ఆర్ఆర్ఆర్",
+        "డిప్యూటీ స్పీకర్ రఘురామ"
+      ],
+      "ambiguous_aliases": [
+        "RRR (also the film RRR)"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "KRaghuRaju",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "koyye-moshenu-raju",
+      "name": "Koyye Moshenu Raju",
+      "shortName": "Moshenu Raju",
+      "aliases": [
+        "Koyye Moshenu Raju",
+        "Moshenu Raju",
+        "Council Chairman Moshenu Raju",
+        "Chairman Moshenu Raju"
+      ],
+      "role": "Chairman, AP Legislative Council (since 19 Nov 2021)",
+      "constituency": "",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "కొయ్యే మోషేన్రాజు",
+        "కొయ్యే మోషేన్ రాజు",
+        "మోషేన్ రాజు",
+        "మండలి చైర్మన్ మోషేన్ రాజు"
+      ],
+      "handles": [],
+      "note": "YSRCP holds the Council (33 of 58) — the Council Chairman is NOT a coalition member.",
+      "source": "https://en.wikipedia.org/wiki/Andhra_Pradesh_Legislative_Council"
+    },
+    {
+      "id": "tumati-madhava-rao",
+      "name": "Tumati Madhava Rao",
+      "shortName": "Tumati Madhava Rao",
+      "aliases": [
+        "Tumati Madhava Rao",
+        "Council Deputy Chairman Madhava Rao"
+      ],
+      "role": "Deputy Chairman, AP Legislative Council (elected 19 Aug 2026 per Wikipedia; not independently confirmed)",
+      "constituency": "",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "తూమాటి మాధవరావు"
+      ],
+      "handles": [],
+      "status": "UNVERIFIED",
+      "source": "https://en.wikipedia.org/wiki/Andhra_Pradesh_Legislative_Council"
+    }
+  ],
+  "jsp_org": [
+    {
+      "id": "konidela-nagababu",
+      "name": "Konidela Nagendra Babu",
+      "shortName": "Nagababu",
+      "aliases": [
+        "Nagababu",
+        "Naga Babu",
+        "Konidela Nagababu",
+        "Konidela Naga Babu",
+        "K. Nagababu",
+        "Nagendra Babu",
+        "Konidela Nagendra Rao",
+        "MLC Nagababu",
+        "AP GREEN chairman Nagababu"
+      ],
+      "role": "MLC (since 30 Mar 2025); JSP General Secretary; Chairman, AP-GREEN executive committee with Cabinet rank (GO of 17 Aug 2026); NOT a minister; elder brother of Pawan Kalyan",
+      "constituency": "",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "నాగబాబు",
+        "కొణిదెల నాగబాబు",
+        "నాగేంద్రబాబు",
+        "కొణిదెల నాగేంద్రబాబు",
+        "ఎమ్మెల్సీ నాగబాబు"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "NagaBabuOffl",
+          "status": "CONFIRMED"
+        },
+        {
+          "platform": "facebook",
+          "handle": "NagaBabuOfficial",
+          "status": "LIKELY"
+        }
+      ],
+      "note": "Announced for induction into the ministry in Dec 2024 but never sworn in; the Aug 2026 AP-GREEN post (Cabinet rank) is widely read as the substitute (m9.news, 9 Nov 2026).",
+      "source": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/konidela-nagababu-appointed-ap-society-for-greening-reforestation-for-ecological-enrichment-chairperson-1979779"
+    },
+    {
+      "id": "ram-talluri",
+      "name": "Ram Talluri",
+      "shortName": "Ram Talluri",
+      "aliases": [
+        "Ram Talluri",
+        "Talluri Ram",
+        "JSP general secretary Ram Talluri"
+      ],
+      "role": "JSP General Secretary (organisation; took charge Oct 2025); film producer; also leads JSP Telangana outreach",
+      "constituency": "",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "రామ్ తాళ్లూరి",
+        "తాళ్లూరి రామ్"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "itsRamTalluri",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://www.m9.news/politics/ram-talluri-appointed-janasena-general-secretary/"
+    },
+    {
+      "id": "pidugu-hari-prasad",
+      "name": "Pidugu Hari Prasad",
+      "shortName": "P Hari Prasad",
+      "aliases": [
+        "P. Hari Prasad",
+        "Pidugu Hari Prasad",
+        "Hari Prasad MLC"
+      ],
+      "role": "MLC (since Jul 2024; JSP's first MLC); Political Secretary to the JSP president",
+      "constituency": "",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "పిడుగు హరిప్రసాద్",
+        "హరిప్రసాద్"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/Janasena_Party"
+    },
+    {
+      "id": "lingamaneni-ramesh",
+      "name": "Lingamaneni Ramesh",
+      "shortName": "Lingamaneni Ramesh",
+      "aliases": [
+        "Lingamaneni Ramesh",
+        "Lingamaneni",
+        "MP Lingamaneni Ramesh"
+      ],
+      "role": "Rajya Sabha MP (elected unopposed Jun 2026; JSP's first RS member); JSP RS leader; industrialist (Lingamaneni Estates)",
+      "constituency": "",
+      "house": "parliament",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "లింగమనేని రమేష్",
+        "లింగమనేని"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "MPLingamaneni",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://newsonair.gov.in/andhra-pradesh-jsp-names-lingamaneni-ramesh-as-rajya-sabha-candidate/"
+    },
+    {
+      "id": "vallabhaneni-balashowry",
+      "name": "Vallabhaneni Balashowry",
+      "shortName": "Balashowry",
+      "aliases": [
+        "Vallabhaneni Balashowry",
+        "Balashowry",
+        "Balashowry Vallabhaneni",
+        "V. Balashowry",
+        "MP Balashowry"
+      ],
+      "role": "MP, Machilipatnam (Lok Sabha); JSP Lok Sabha leader; chair, Standing Committee on Subordinate Legislation",
+      "constituency": "Machilipatnam",
+      "house": "parliament",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "వల్లభనేని బాలశౌరి",
+        "బాలశౌరి",
+        "ఎంపీ బాలశౌరి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "VBalashowry",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "tangella-uday-srinivas",
+      "name": "Tangella Uday Srinivas",
+      "shortName": "Uday Srinivas",
+      "aliases": [
+        "Tangella Uday Srinivas",
+        "Uday Srinivas Tangella",
+        "Uday Srinivas",
+        "Tangella Uday",
+        "Kakinada MP Uday"
+      ],
+      "role": "MP, Kakinada (Lok Sabha)",
+      "constituency": "Kakinada",
+      "house": "parliament",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "తంగెళ్ళ ఉదయ్ శ్రీనివాస్",
+        "ఉదయ్ శ్రీనివాస్",
+        "ఎంపీ ఉదయ్"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "tangella_uday",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "balineni-srinivasa-reddy",
+      "name": "Balineni Srinivasa Reddy",
+      "shortName": "Balineni Srinivasa Reddy",
+      "aliases": [
+        "Balineni Srinivasa Reddy",
+        "Balineni",
+        "Balineni Vasu"
+      ],
+      "role": "Former minister (YSRCP); joined JSP Sep 2024; Ongole leader",
+      "constituency": "",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "బాలినేని శ్రీనివాసరెడ్డి",
+        "బాలినేని",
+        "బాలినేని వాసు"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "balineni_vasu",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://thesouthfirst.com/andhrapradesh/tdp-and-jana-sena-grow-wary-as-ysrcp-cadres-and-leaders-jump-ship/"
+    },
+    {
+      "id": "samineni-udaya-bhanu",
+      "name": "Samineni Udaya Bhanu",
+      "shortName": "Samineni Udaya Bhanu",
+      "aliases": [
+        "Samineni Udaya Bhanu",
+        "Udaya Bhanu"
+      ],
+      "role": "Former Jaggayyapeta MLA (YSRCP); joined JSP 2024",
+      "constituency": "",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "సామినేని ఉదయభాను"
+      ],
+      "handles": [],
+      "source": "https://thesouthfirst.com/andhrapradesh/tdp-and-jana-sena-grow-wary-as-ysrcp-cadres-and-leaders-jump-ship/"
+    },
+    {
+      "id": "kilari-venkata-rosaiah",
+      "name": "Kilari Venkata Rosaiah",
+      "shortName": "Kilari Rosaiah",
+      "aliases": [
+        "Kilari Venkata Rosaiah",
+        "Kilari Rosaiah"
+      ],
+      "role": "Former Ponnur MLA (YSRCP); joined JSP 2024",
+      "constituency": "",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "కిలారి రోశయ్య",
+        "కిలారి వెంకట రోశయ్య"
+      ],
+      "handles": [],
+      "source": "https://thesouthfirst.com/andhrapradesh/tdp-and-jana-sena-grow-wary-as-ysrcp-cadres-and-leaders-jump-ship/"
+    },
+    {
+      "id": "pendem-dorababu",
+      "name": "Pendem Dorababu",
+      "shortName": "Pendem Dorababu",
+      "aliases": [
+        "Pendem Dorababu",
+        "Dorababu"
+      ],
+      "role": "Former Pithapuram MLA (YSRCP, 2019); joined JSP; rival of TDP's SVSN Varma in Pithapuram",
+      "constituency": "",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "పెండెం దొరబాబు",
+        "దొరబాబు"
+      ],
+      "handles": [],
+      "source": "https://www.deccanchronicle.com/amp/southern-states/andhra-pradesh/naidu-takes-serious-note-of-varma-dorababu-clashes-in-pithapuram-1952173"
+    },
+    {
+      "id": "mla-palakonda",
+      "name": "Nimmaka Jaya Krishna",
+      "shortName": "Nimmaka Jaya Krishna",
+      "aliases": [
+        "Nimmaka Jaya Krishna"
+      ],
+      "role": "MLA",
+      "constituency": "Palakonda",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "నిమ్మక జయకృష్ణ"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "mla-nellimarla",
+      "name": "Lokam Naga Madhavi",
+      "shortName": "Lokam Naga Madhavi",
+      "aliases": [
+        "Lokam Naga Madhavi"
+      ],
+      "role": "MLA; JSP chief whip in the Assembly (Jul 2024)",
+      "constituency": "Nellimarla",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "లోకం నాగ మాధవి"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "mla-visakhapatnam-south",
+      "name": "Vamsi Krishna Srinivasa Yadav",
+      "shortName": "Vamsi Krishna Srinivasa Yadav",
+      "aliases": [
+        "Vamsi Krishna Srinivasa Yadav"
+      ],
+      "role": "MLA; JSP legislature party secretary",
+      "constituency": "Visakhapatnam South",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "వంశీకృష్ణ శ్రీనివాస్ యాదవ్"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "mla-anakapalli",
+      "name": "Konathala Ramakrishna",
+      "shortName": "Konathala Ramakrishna",
+      "aliases": [
+        "Konathala Ramakrishna"
+      ],
+      "role": "MLA; former minister",
+      "constituency": "Anakapalli",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "కొణతాల రామకృష్ణ"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "mla-pendurthi",
+      "name": "Panchakarla Ramesh Babu",
+      "shortName": "Panchakarla Ramesh Babu",
+      "aliases": [
+        "Panchakarla Ramesh Babu"
+      ],
+      "role": "MLA",
+      "constituency": "Pendurthi",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "పంచకర్ల రమేష్ బాబు"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "mla-yelamanchili",
+      "name": "Sundarapu Vijay Kumar",
+      "shortName": "Sundarapu Vijay Kumar",
+      "aliases": [
+        "Sundarapu Vijay Kumar"
+      ],
+      "role": "MLA",
+      "constituency": "Yelamanchili",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "సుందరపు విజయ్ కుమార్"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "mla-kakinada-rural",
+      "name": "Pantham Venkateswara Rao (Nanaji)",
+      "shortName": "Pantham Venkateswara Rao",
+      "aliases": [
+        "Pantham Venkateswara Rao",
+        "Pantham Nanaji",
+        "Nanaji"
+      ],
+      "role": "MLA; JSP spokesperson",
+      "constituency": "Kakinada Rural",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "పంతం నానాజీ",
+        "పంతం వెంకటేశ్వరరావు"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "mla-razole",
+      "name": "Deva Varaprasad",
+      "shortName": "Deva Varaprasad",
+      "aliases": [
+        "Deva Varaprasad"
+      ],
+      "role": "MLA; JSP legislature party secretary",
+      "constituency": "Razole",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "దేవ వరప్రసాద్"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "mla-p-gannavaram",
+      "name": "Giddi Satyanarayana",
+      "shortName": "Giddi Satyanarayana",
+      "aliases": [
+        "Giddi Satyanarayana"
+      ],
+      "role": "MLA",
+      "constituency": "P. Gannavaram",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "గిడ్డి సత్యనారాయణ"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "mla-rajanagaram",
+      "name": "Bathula Balaramakrishna",
+      "shortName": "Bathula Balaramakrishna",
+      "aliases": [
+        "Bathula Balaramakrishna"
+      ],
+      "role": "MLA",
+      "constituency": "Rajanagaram",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "బత్తుల బలరామకృష్ణ"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "mla-narasapuram",
+      "name": "Bommidi Narayana Nayakar",
+      "shortName": "Bommidi Narayana Nayakar",
+      "aliases": [
+        "Bommidi Narayana Nayakar"
+      ],
+      "role": "MLA; Government whip",
+      "constituency": "Narasapuram",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "బొమ్మిడి నారాయణ నాయకర్"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "mla-bhimavaram",
+      "name": "Pulaparthi Ramanjaneyulu",
+      "shortName": "Pulaparthi Ramanjaneyulu",
+      "aliases": [
+        "Pulaparthi Ramanjaneyulu"
+      ],
+      "role": "MLA; JSP legislature party treasurer",
+      "constituency": "Bhimavaram",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "పులపర్తి రామాంజనేయులు"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "mla-tadepalligudem",
+      "name": "Bolisetti Srinivas",
+      "shortName": "Bolisetti Srinivas",
+      "aliases": [
+        "Bolisetti Srinivas"
+      ],
+      "role": "MLA; Government whip",
+      "constituency": "Tadepalligudem",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "బొలిశెట్టి శ్రీనివాస్"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "mla-unguturu",
+      "name": "Patsamatla Dharmaraju",
+      "shortName": "Patsamatla Dharmaraju",
+      "aliases": [
+        "Patsamatla Dharmaraju"
+      ],
+      "role": "MLA",
+      "constituency": "Unguturu",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "పత్సమట్ల ధర్మరాజు"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "mla-polavaram",
+      "name": "Chirri Balaraju",
+      "shortName": "Chirri Balaraju",
+      "aliases": [
+        "Chirri Balaraju"
+      ],
+      "role": "MLA",
+      "constituency": "Polavaram",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "చిర్రి బాలరాజు"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "mla-avanigadda",
+      "name": "Mandali Buddha Prasad",
+      "shortName": "Mandali Buddha Prasad",
+      "aliases": [
+        "Mandali Buddha Prasad"
+      ],
+      "role": "MLA; former Deputy Speaker; on the Panel of Speakers",
+      "constituency": "Avanigadda",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "మండలి బుద్ధ ప్రసాద్"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "mla-railway-kodur",
+      "name": "Arava Sreedhar",
+      "shortName": "Arava Sreedhar",
+      "aliases": [
+        "Arava Sreedhar"
+      ],
+      "role": "MLA; Government whip",
+      "constituency": "Railway Kodur",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "అరవ శ్రీధర్"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "mla-tirupati",
+      "name": "Arani Srinivasulu",
+      "shortName": "Arani Srinivasulu",
+      "aliases": [
+        "Arani Srinivasulu"
+      ],
+      "role": "MLA",
+      "constituency": "Tirupati",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [
+        "ఆరణి శ్రీనివాసులు"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    }
+  ],
+  "tdp_org": [
+    {
+      "id": "palla-srinivasa-rao",
+      "name": "Palla Srinivasa Rao",
+      "shortName": "Palla Srinivasa Rao",
+      "aliases": [
+        "Palla Srinivasa Rao",
+        "Palla Srinivas Rao",
+        "Palla Srinivasa Rao Yadav",
+        "Palla",
+        "TDP state president Palla"
+      ],
+      "role": "TDP Andhra Pradesh state president (since Jun 2024; reappointed Apr 2026); MLA",
+      "constituency": "Gajuwaka",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "పల్లా శ్రీనివాసరావు",
+        "పల్లా శ్రీనివాస రావు",
+        "టీడీపీ రాష్ట్ర అధ్యక్షుడు పల్లా"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "Pallasrinivas4u",
+          "status": "CONFIRMED"
+        },
+        {
+          "platform": "instagram",
+          "handle": "pallasrinivas4u",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://www.uniindia.com/palla-srinivasa-rao-says-his-reappointment-as-state-tdp-chief-an-honour-and-responsibility/south/news/3811472.html"
+    },
+    {
+      "id": "k-ram-mohan-naidu",
+      "name": "Kinjarapu Ram Mohan Naidu",
+      "shortName": "Ram Mohan Naidu",
+      "aliases": [
+        "Ram Mohan Naidu",
+        "K. Ram Mohan Naidu",
+        "Kinjarapu Ram Mohan Naidu",
+        "Rammohan Naidu",
+        "Civil Aviation Minister Ram Mohan Naidu"
+      ],
+      "role": "Union Cabinet Minister of Civil Aviation; MP, Srikakulam; TDP National General Secretary",
+      "constituency": "Srikakulam",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "రామ్మోహన్ నాయుడు",
+        "కింజరాపు రామ్మోహన్ నాయుడు",
+        "కేంద్ర మంత్రి రామ్మోహన్ నాయుడు"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "RamMNK",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Kinjarapu_Ram_Mohan_Naidu"
+    },
+    {
+      "id": "chandra-sekhar-pemmasani",
+      "name": "Dr. Chandra Sekhar Pemmasani",
+      "shortName": "Pemmasani",
+      "aliases": [
+        "Pemmasani Chandra Sekhar",
+        "Chandra Sekhar Pemmasani",
+        "Pemmasani",
+        "Dr Pemmasani"
+      ],
+      "role": "Union Minister of State, Rural Development and Communications; MP, Guntur",
+      "constituency": "Guntur",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "పెమ్మసాని చంద్రశేఖర్",
+        "పెమ్మసాని"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "PemmasaniOnX",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Chandra_Sekhar_Pemmasani"
+    },
+    {
+      "id": "svsn-varma",
+      "name": "S. V. S. N. Varma",
+      "shortName": "SVSN Varma",
+      "aliases": [
+        "SVSN Varma",
+        "S.V.S.N. Varma",
+        "Varma Pithapuram"
+      ],
+      "role": "Former Pithapuram MLA (TDP); stood aside for Pawan Kalyan in 2024; removed as TDP Pithapuram in-charge (May 2026) after clashes with JSP",
+      "constituency": "",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "ఎస్వీఎస్ఎన్ వర్మ",
+        "వర్మ"
+      ],
+      "ambiguous_aliases": [
+        "Varma (common surname)"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "SVSN_Varma",
+          "status": "LIKELY"
+        },
+        {
+          "platform": "facebook",
+          "handle": "varma.svsn",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://deccanchronicle.com/southern-states/andhra-pradesh/svsn-varma-removed-as-pithapuram-tdp-in-charge-1955186"
+    },
+    {
+      "id": "nandamuri-balakrishna",
+      "name": "Nandamuri Balakrishna",
+      "shortName": "Balakrishna",
+      "aliases": [
+        "Nandamuri Balakrishna",
+        "Balakrishna",
+        "Balayya",
+        "NBK",
+        "Balayya Babu"
+      ],
+      "role": "MLA; film actor; brother-in-law of CM Naidu, father-in-law of Lokesh",
+      "constituency": "Hindupur",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "నందమూరి బాలకృష్ణ",
+        "బాలకృష్ణ",
+        "బాలయ్య"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "gv-anjaneyulu",
+      "name": "G. V. Anjaneyulu",
+      "shortName": "GV Anjaneyulu",
+      "aliases": [
+        "GV Anjaneyulu",
+        "G. V. Anjaneyulu"
+      ],
+      "role": "Government Chief Whip, AP Assembly; MLA",
+      "constituency": "Vinukonda",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "జీవీ ఆంజనేయులు"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    }
+  ],
+  "bjp_ap": [
+    {
+      "id": "pvn-madhav",
+      "name": "P. V. N. Madhav",
+      "shortName": "PVN Madhav",
+      "aliases": [
+        "PVN Madhav",
+        "P.V.N. Madhav",
+        "Madhav",
+        "BJP state president Madhav"
+      ],
+      "role": "BJP Andhra Pradesh state president (since 1 Jul 2025); former MLC",
+      "constituency": "",
+      "party": "BJP",
+      "side": "ally",
+      "telugu_aliases": [
+        "పీవీఎన్ మాధవ్",
+        "పి.వి.ఎన్.మాధవ్",
+        "మాధవ్"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "MadhavBJP",
+          "status": "CONFIRMED"
+        },
+        {
+          "platform": "facebook",
+          "handle": "MadhavBJP",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://www.thenewsminute.com/andhra-pradesh/pvn-madhav-takes-charge-as-andhras-new-bjp-chief"
+    },
+    {
+      "id": "daggubati-purandeswari",
+      "name": "Daggubati Purandeswari",
+      "shortName": "Purandeswari",
+      "aliases": [
+        "Purandeswari",
+        "D. Purandeswari",
+        "Daggubati Purandeswari",
+        "Chinnamma"
+      ],
+      "role": "MP, Rajahmundry; former BJP AP state president (2023-25); daughter of NTR",
+      "constituency": "Rajahmundry",
+      "house": "parliament",
+      "party": "BJP",
+      "side": "ally",
+      "telugu_aliases": [
+        "పురంధేశ్వరి",
+        "దగ్గుబాటి పురంధేశ్వరి",
+        "చిన్నమ్మ"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "PurandeswariBJP",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Daggubati_Purandeswari"
+    },
+    {
+      "id": "bhupathiraju-srinivasa-varma",
+      "name": "Bhupathiraju Srinivasa Varma",
+      "shortName": "Srinivasa Varma",
+      "aliases": [
+        "Bhupathiraju Srinivasa Varma",
+        "Bhupathi Raju Srinivasa Varma",
+        "Srinivasa Varma",
+        "B. Srinivasa Varma",
+        "Srinivas Varma"
+      ],
+      "role": "Union Minister of State, Heavy Industries & Steel; MP, Narasapuram",
+      "constituency": "Narasapuram",
+      "house": "parliament",
+      "party": "BJP",
+      "side": "ally",
+      "telugu_aliases": [
+        "భూపతిరాజు శ్రీనివాసవర్మ",
+        "శ్రీనివాస వర్మ"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "BjpVarma",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://x.com/MHI_GoI/status/2123403381490295205"
+    },
+    {
+      "id": "cm-ramesh",
+      "name": "C. M. Ramesh",
+      "shortName": "CM Ramesh",
+      "aliases": [
+        "CM Ramesh",
+        "C.M. Ramesh",
+        "Chinthakunta Munuswamy Ramesh"
+      ],
+      "role": "MP, Anakapalle",
+      "constituency": "Anakapalle",
+      "house": "parliament",
+      "party": "BJP",
+      "side": "ally",
+      "telugu_aliases": [
+        "సీఎం రమేష్",
+        "సీ.ఎం.రమేష్"
+      ],
+      "ambiguous_aliases": [
+        "CM Ramesh reads like \"Chief Minister Ramesh\""
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "CMRamesh_MP",
+          "status": "CONFIRMED"
+        },
+        {
+          "platform": "facebook",
+          "handle": "cmramesh",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/C._M._Ramesh"
+    },
+    {
+      "id": "somu-veerraju",
+      "name": "Somu Veerraju",
+      "shortName": "Somu Veerraju",
+      "aliases": [
+        "Somu Veerraju",
+        "Somu Veerraju BJP"
+      ],
+      "role": "MLC; former BJP AP state president",
+      "constituency": "",
+      "party": "BJP",
+      "side": "ally",
+      "telugu_aliases": [
+        "సోము వీర్రాజు"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/Andhra_Pradesh_Legislative_Council"
+    },
+    {
+      "id": "vishnu-kumar-raju",
+      "name": "Penmetsa Vishnu Kumar Raju",
+      "shortName": "Vishnu Kumar Raju",
+      "aliases": [
+        "Vishnu Kumar Raju",
+        "P. Vishnu Kumar Raju"
+      ],
+      "role": "BJP floor leader, AP Assembly; MLA",
+      "constituency": "Visakhapatnam North",
+      "party": "BJP",
+      "side": "ally",
+      "telugu_aliases": [
+        "విష్ణుకుమార్ రాజు"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    }
+  ],
+  "ysrcp": [
+    {
+      "id": "ys-jagan-mohan-reddy",
+      "name": "Y. S. Jagan Mohan Reddy",
+      "shortName": "YS Jagan",
+      "aliases": [
+        "YS Jagan",
+        "Jagan",
+        "Jagan Mohan Reddy",
+        "Y.S. Jagan Mohan Reddy",
+        "YS Jagan Mohan Reddy",
+        "YSJ",
+        "Jagan Reddy",
+        "Jaganmohan Reddy",
+        "Former CM Jagan",
+        "Ex-CM Jagan",
+        "YSRCP chief Jagan",
+        "Jagan Anna",
+        "Jagananna"
+      ],
+      "role": "YSRCP president; MLA; former CM (2019-24). NOT Leader of Opposition: the Speaker refused LoP status (11 of 175 seats, short of the 10% norm); YSRCP boycotts the Assembly over it",
+      "constituency": "Pulivendla",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "జగన్",
+        "వైఎస్ జగన్",
+        "వై.ఎస్. జగన్",
+        "జగన్ మోహన్ రెడ్డి",
+        "జగన్మోహన్ రెడ్డి",
+        "వైఎస్ జగన్ మోహన్ రెడ్డి",
+        "వై.ఎస్. జగన్మోహన్ రెడ్డి",
+        "మాజీ సీఎం జగన్",
+        "జగనన్న",
+        "జగన్ రెడ్డి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "ysjagan",
+          "status": "CONFIRMED"
+        },
+        {
+          "platform": "facebook",
+          "handle": "ysjagan",
+          "status": "LIKELY"
+        },
+        {
+          "platform": "instagram",
+          "handle": "ysjagan",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://www.siasat.com/andhra-pradesh-speaker-rejects-jagans-plea-for-leader-of-opposition-status-3189899"
+    },
+    {
+      "id": "botcha-satyanarayana",
+      "name": "Botcha Satyanarayana",
+      "shortName": "Botcha Satyanarayana",
+      "aliases": [
+        "Botcha Satyanarayana",
+        "Botsa Satyanarayana",
+        "Botcha",
+        "Botsa",
+        "LoP Botcha"
+      ],
+      "role": "Leader of Opposition, AP Legislative Council (since 22 Aug 2024); MLC; former minister",
+      "constituency": "",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "బొత్స సత్యనారాయణ",
+        "బొత్స",
+        "మండలి ప్రతిపక్ష నేత బొత్స"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "BotchaBSN",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/Andhra_Pradesh_Legislative_Council"
+    },
+    {
+      "id": "peddireddy-ramachandra-reddy",
+      "name": "Peddireddy Ramachandra Reddy",
+      "shortName": "Peddireddy",
+      "aliases": [
+        "Peddireddy Ramachandra Reddy",
+        "Peddireddy",
+        "Peddi Reddy",
+        "Peddireddy Ramachandra"
+      ],
+      "role": "MLA; former minister; YSRCP strongman in Chittoor",
+      "constituency": "Punganur",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "పెద్దిరెడ్డి రామచంద్రారెడ్డి",
+        "పెద్దిరెడ్డి"
+      ],
+      "ambiguous_aliases": [
+        "Peddireddy (son P. V. Midhun Reddy and brother P. Dwarakanatha Reddy, Thamballapalle MLA, share it)"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "peddireddyysrcp",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "id": "sajjala-ramakrishna-reddy",
+      "name": "Sajjala Ramakrishna Reddy",
+      "shortName": "Sajjala",
+      "aliases": [
+        "Sajjala Ramakrishna Reddy",
+        "Sajjala",
+        "SRKR"
+      ],
+      "role": "YSRCP State Coordinator; former government adviser",
+      "constituency": "",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "సజ్జల రామకృష్ణారెడ్డి",
+        "సజ్జల"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "SRKRSajjala",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://api.fxtwitter.com/SRKRSajjala"
+    },
+    {
+      "id": "ambati-rambabu",
+      "name": "Ambati Rambabu",
+      "shortName": "Ambati Rambabu",
+      "aliases": [
+        "Ambati Rambabu",
+        "Ambati"
+      ],
+      "role": "YSRCP state official spokesperson; former Water Resources minister",
+      "constituency": "",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "అంబటి రాంబాబు",
+        "అంబటి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "AmbatiRambabu",
+          "status": "CONFIRMED"
+        },
+        {
+          "platform": "facebook",
+          "handle": "AmbatiOfficial",
+          "status": "LIKELY"
+        },
+        {
+          "platform": "instagram",
+          "handle": "iamambatirambabu",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://api.fxtwitter.com/AmbatiRambabu"
+    },
+    {
+      "id": "kodali-nani",
+      "name": "Kodali Sri Venkateswara Rao (Nani)",
+      "shortName": "Kodali Nani",
+      "aliases": [
+        "Kodali Nani",
+        "Kodali Venkateswara Rao",
+        "Kodali"
+      ],
+      "role": "Former minister; YSRCP Gudivada leader (lost 2024)",
+      "constituency": "",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "కొడాలి నాని",
+        "కొడాలి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "IamKodaliNani",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://www.gulte.com/political-news/444312/kodali-nani-back-in-action-whats-behind-it/amp"
+    },
+    {
+      "id": "perni-nani",
+      "name": "Perni Venkataramaiah (Nani)",
+      "shortName": "Perni Nani",
+      "aliases": [
+        "Perni Nani",
+        "Perni Venkataramaiah",
+        "Perni Venkatramaiah"
+      ],
+      "role": "YSRCP Krishna district president; former I&PR and Transport minister",
+      "constituency": "",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "పేర్ని నాని",
+        "పేర్ని వెంకటరామయ్య"
+      ],
+      "ambiguous_aliases": [
+        "Nani (Kodali Nani, Perni Nani, Kesineni Nani, actor Nani)"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "perni_nani",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://x.com/YSRCParty/status/1941387658992943207"
+    },
+    {
+      "id": "rk-roja",
+      "name": "R. K. Roja (Roja Selvamani)",
+      "shortName": "Roja",
+      "aliases": [
+        "Roja",
+        "RK Roja",
+        "Roja Selvamani",
+        "R. K. Roja",
+        "Former minister Roja"
+      ],
+      "role": "Former Tourism minister; YSRCP leader (lost Nagari 2024); long-time Pawan Kalyan critic",
+      "constituency": "",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "రోజా",
+        "ఆర్కే రోజా",
+        "రోజా సెల్వమణి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "RojaSelvamaniRK",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://api.fxtwitter.com/RojaSelvamaniRK"
+    },
+    {
+      "id": "vanga-geetha",
+      "name": "Vanga Geetha",
+      "shortName": "Vanga Geetha",
+      "aliases": [
+        "Vanga Geetha",
+        "Vanga Geetha Viswanath",
+        "Vanga Gita"
+      ],
+      "role": "Former MP (Kakinada); YSRCP candidate who lost Pithapuram to Pawan Kalyan in 2024; reported active again in Pithapuram",
+      "constituency": "",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "వంగా గీత",
+        "వంగ గీత"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "VangaGeethaYCP",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://www.m9.news/politics/cyclone-montha-andhra-politics/"
+    },
+    {
+      "id": "yv-subba-reddy",
+      "name": "Y. V. Subba Reddy",
+      "shortName": "YV Subba Reddy",
+      "aliases": [
+        "YV Subba Reddy",
+        "Y.V. Subba Reddy",
+        "Subba Reddy"
+      ],
+      "role": "Rajya Sabha MP; YSRCP parliamentary party leader; former TTD chairman; Jagan's uncle",
+      "constituency": "",
+      "house": "parliament",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "వైవీ సుబ్బారెడ్డి",
+        "వై.వి.సుబ్బారెడ్డి"
+      ],
+      "handles": [
+        {
+          "platform": "instagram",
+          "handle": "yvsubbareddyofficial",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/List_of_Rajya_Sabha_members_from_Andhra_Pradesh"
+    },
+    {
+      "id": "gudivada-amarnath",
+      "name": "Gudivada Amarnath",
+      "shortName": "Gudivada Amarnath",
+      "aliases": [
+        "Gudivada Amarnath",
+        "Amarnath"
+      ],
+      "role": "YSRCP Anakapalli district president; former Industries & IT minister",
+      "constituency": "",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "గుడివాడ అమర్నాథ్"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "gudivadaamar",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://x.com/YSRCParty/status/2042851757748031889"
+    },
+    {
+      "id": "chevireddy-bhaskar-reddy",
+      "name": "Chevireddy Bhaskar Reddy",
+      "shortName": "Chevireddy",
+      "aliases": [
+        "Chevireddy Bhaskar Reddy",
+        "Chevireddy"
+      ],
+      "role": "YSRCP general secretary; former MLA; arrested in the liquor-policy case (2025)",
+      "constituency": "",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "చెవిరెడ్డి భాస్కర్ రెడ్డి",
+        "చెవిరెడ్డి"
+      ],
+      "handles": [],
+      "source": "https://gulfnews.com/world/asia/india/andhra-liquor-scam-ysr-congress-party-leader-bhaskar-reddy-arrested-at-bengaluru-airport-1.500167721"
+    },
+    {
+      "id": "kakani-govardhan-reddy",
+      "name": "Kakani Govardhan Reddy",
+      "shortName": "Kakani Govardhan Reddy",
+      "aliases": [
+        "Kakani Govardhan Reddy",
+        "Kakani"
+      ],
+      "role": "Former minister; YSRCP Nellore leader",
+      "constituency": "",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "కాకాణి గోవర్ధన్ రెడ్డి",
+        "కాకాణి"
+      ],
+      "handles": [],
+      "source": "https://www.thehansindia.com/news/cities/nellore/coalition-rigged-polls-using-police-kakani-1148817"
+    }
+  ],
+  "inc_ap": [
+    {
+      "id": "ys-sharmila",
+      "name": "Y. S. Sharmila",
+      "shortName": "YS Sharmila",
+      "aliases": [
+        "YS Sharmila",
+        "Y.S. Sharmila",
+        "Sharmila",
+        "Sharmila Reddy",
+        "APCC chief Sharmila"
+      ],
+      "role": "President, Andhra Pradesh Congress Committee (since Jan 2024); Jagan's sister. Reports (Sep 2026) of her absence from party work; no successor named",
+      "constituency": "",
+      "party": "INC",
+      "side": "opposition",
+      "telugu_aliases": [
+        "షర్మిల",
+        "వైఎస్ షర్మిల",
+        "వై.ఎస్. షర్మిల",
+        "షర్మిలారెడ్డి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "realyssharmila",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://thesouthfirst.com/andhrapradesh/where-is-andhra-pradesh-congress-president-sharmila-is-she-unwell-or-upset/"
+    },
+    {
+      "id": "mastan-vali",
+      "name": "Shaik Mastan Vali",
+      "shortName": "Mastan Vali",
+      "aliases": [
+        "Mastan Vali",
+        "Shaik Mastan Vali",
+        "S. Mastan Vali"
+      ],
+      "role": "Working President, APCC; former MLA",
+      "constituency": "",
+      "party": "INC",
+      "side": "opposition",
+      "telugu_aliases": [
+        "మస్తాన్ వలీ",
+        "షేక్ మస్తాన్ వలీ"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "MastanValiINC",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://www.siasat.com/kharge-names-seelam-mastan-vali-as-ap-congress-working-presidents-3255647/"
+    }
+  ],
+  "national": [
+    {
+      "id": "narendra-modi",
+      "name": "Narendra Modi",
+      "shortName": "Modi",
+      "aliases": [
+        "Modi",
+        "Modi ji",
+        "PM Modi",
+        "Prime Minister Modi",
+        "Narendra Modi"
+      ],
+      "role": "Prime Minister of India",
+      "constituency": "",
+      "party": "BJP",
+      "side": "ally",
+      "scope": "national",
+      "telugu_aliases": [
+        "మోదీ",
+        "మోడీ",
+        "ప్రధాని మోదీ",
+        "ప్రధాని మోడీ",
+        "నరేంద్ర మోదీ",
+        "నరేంద్ర మోడీ"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "narendramodi",
+          "status": "CONFIRMED"
+        },
+        {
+          "platform": "x",
+          "handle": "PMOIndia",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://api.fxtwitter.com/narendramodi"
+    },
+    {
+      "id": "amit-shah",
+      "name": "Amit Shah",
+      "shortName": "Amit Shah",
+      "aliases": [
+        "Amit Shah",
+        "HM Shah",
+        "Home Minister Amit Shah"
+      ],
+      "role": "Union Home Minister",
+      "constituency": "",
+      "party": "BJP",
+      "side": "ally",
+      "scope": "national",
+      "telugu_aliases": [
+        "అమిత్ షా",
+        "కేంద్ర హోంమంత్రి అమిత్ షా"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "AmitShah",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://api.fxtwitter.com/AmitShah"
+    },
+    {
+      "id": "nitin-nabin",
+      "name": "Nitin Nabin",
+      "shortName": "Nitin Nabin",
+      "aliases": [
+        "Nitin Nabin",
+        "Nitin Naveen",
+        "BJP national president Nitin Nabin"
+      ],
+      "role": "BJP National President",
+      "constituency": "",
+      "party": "BJP",
+      "side": "ally",
+      "scope": "national",
+      "telugu_aliases": [
+        "నితిన్ నబిన్"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "NitinNabin",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://api.fxtwitter.com/NitinNabin"
+    },
+    {
+      "id": "rahul-gandhi",
+      "name": "Rahul Gandhi",
+      "shortName": "Rahul Gandhi",
+      "aliases": [
+        "Rahul Gandhi",
+        "RaGa"
+      ],
+      "role": "Leader of Opposition, Lok Sabha; MP, Raebareli",
+      "constituency": "",
+      "party": "INC",
+      "side": "opposition",
+      "scope": "national",
+      "telugu_aliases": [
+        "రాహుల్ గాంధీ"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "RahulGandhi",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://api.fxtwitter.com/RahulGandhi"
+    },
+    {
+      "id": "mallikarjun-kharge",
+      "name": "Mallikarjun Kharge",
+      "shortName": "Kharge",
+      "aliases": [
+        "Mallikarjun Kharge",
+        "Kharge",
+        "AICC president Kharge"
+      ],
+      "role": "AICC President; Leader of Opposition, Rajya Sabha",
+      "constituency": "",
+      "party": "INC",
+      "side": "opposition",
+      "scope": "national",
+      "telugu_aliases": [
+        "మల్లికార్జున ఖర్గే",
+        "ఖర్గే"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "kharge",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://api.fxtwitter.com/kharge"
+    },
+    {
+      "id": "revanth-reddy",
+      "name": "A. Revanth Reddy",
+      "shortName": "Revanth Reddy",
+      "aliases": [
+        "Revanth Reddy",
+        "Anumula Revanth Reddy",
+        "Telangana CM Revanth Reddy"
+      ],
+      "role": "Chief Minister of Telangana (INC) — relevant since JSP's Jun 2026 entry into Telangana politics",
+      "constituency": "",
+      "party": "INC",
+      "side": "opposition",
+      "scope": "telangana",
+      "telugu_aliases": [
+        "రేవంత్ రెడ్డి",
+        "సీఎం రేవంత్ రెడ్డి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "revanth_anumula",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://api.fxtwitter.com/revanth_anumula"
+    }
+  ],
+  "others": [
+    {
+      "id": "vijayasai-reddy",
+      "name": "V. Vijayasai Reddy",
+      "shortName": "Vijayasai Reddy",
+      "aliases": [
+        "Vijayasai Reddy",
+        "Vijaya Sai Reddy",
+        "V. Vijayasai Reddy",
+        "VSR",
+        "Vijaysai Reddy"
+      ],
+      "role": "Founder, Parivartan Rajniti Party (launched 11 Nov 2026); quit YSRCP and the Rajya Sabha in Jan 2025",
+      "constituency": "",
+      "party": "PRP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "విజయసాయి రెడ్డి",
+        "విజయసాయిరెడ్డి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "VSReddy_MP",
+          "status": "LIKELY"
+        },
+        {
+          "platform": "facebook",
+          "handle": "VijayaSaiReddyOfficial",
+          "status": "LIKELY"
+        }
+      ],
+      "note": "Not in the coalition; now attacks YSRCP and the coalition alike (e.g. 2 Dec 2026 post shaming TDP, YSRCP, JSP and BJP MPs). Side \"opposition\" = not ours; revisit.",
+      "source": "https://telanganatoday.com/vijayasai-reddy-launches-new-political-party-in-andhra-pradesh"
+    },
+    {
+      "id": "chiranjeevi",
+      "name": "Konidela Chiranjeevi",
+      "shortName": "Chiranjeevi",
+      "aliases": [
+        "Chiranjeevi",
+        "Megastar Chiranjeevi",
+        "Megastar",
+        "Chiru",
+        "Konidela Chiranjeevi"
+      ],
+      "role": "Film actor; elder brother of Pawan Kalyan; founded Praja Rajyam (2008); former Union minister — not active in politics",
+      "constituency": "",
+      "party": "NONE",
+      "side": "neutral",
+      "telugu_aliases": [
+        "చిరంజీవి",
+        "మెగాస్టార్ చిరంజీవి",
+        "మెగాస్టార్",
+        "చిరు"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "KChiruTweets",
+          "status": "CONFIRMED"
+        },
+        {
+          "platform": "instagram",
+          "handle": "chiranjeevikonidela",
+          "status": "LIKELY"
+        }
+      ],
+      "note": "Mention-heavy; fan wars between Mega and NTR/TDP fans (Dec 2026) spill into JSP-TDP relations.",
+      "source": "https://api.fxtwitter.com/KChiruTweets"
+    }
+  ],
+  "mps": [
+    {
+      "id": "mp-araku",
+      "name": "Gumma Thanuja Rani",
+      "shortName": "Gumma Thanuja Rani",
+      "aliases": [
+        "Thanuja Rani",
+        "Dr Gumma Thanuja Rani"
+      ],
+      "role": "MP, Araku (Lok Sabha)",
+      "constituency": "Araku",
+      "house": "parliament",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "గుమ్మా తనూజా రాణి",
+        "తనూజా రాణి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "MP_Araku",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-srikakulam",
+      "name": "Kinjarapu Ram Mohan Naidu",
+      "shortName": "Kinjarapu Ram Mohan Naidu",
+      "aliases": [],
+      "role": "MP, Srikakulam (Lok Sabha); Union Civil Aviation Minister",
+      "constituency": "Srikakulam",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "RamMNK",
+          "status": "CONFIRMED"
+        }
+      ],
+      "curated_id": "k-ram-mohan-naidu",
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-vizianagaram",
+      "name": "Kalisetti Appalanaidu",
+      "shortName": "Kalisetti Appalanaidu",
+      "aliases": [
+        "Appalanaidu Kalisetti",
+        "Kalisetti Appala Naidu"
+      ],
+      "role": "MP, Vizianagaram (Lok Sabha)",
+      "constituency": "Vizianagaram",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "కలిశెట్టి అప్పలనాయుడు"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "Kalisettitdp",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-visakhapatnam",
+      "name": "Mathukumilli Sribharat",
+      "shortName": "Mathukumilli Sribharat",
+      "aliases": [
+        "Sribharat",
+        "M. Sribharat",
+        "Bharat Mathukumilli",
+        "Sri Bharat"
+      ],
+      "role": "MP, Visakhapatnam (Lok Sabha); GITAM president; Balakrishna's son-in-law",
+      "constituency": "Visakhapatnam",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "మతుకుమిల్లి భరత్",
+        "శ్రీభరత్"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "sribharatm",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-anakapalle",
+      "name": "C. M. Ramesh",
+      "shortName": "C. M. Ramesh",
+      "aliases": [],
+      "role": "MP, Anakapalle (Lok Sabha)",
+      "constituency": "Anakapalle",
+      "house": "parliament",
+      "party": "BJP",
+      "side": "ally",
+      "telugu_aliases": [],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "CMRamesh_MP",
+          "status": "CONFIRMED"
+        },
+        {
+          "platform": "facebook",
+          "handle": "cmramesh",
+          "status": "LIKELY"
+        }
+      ],
+      "curated_id": "cm-ramesh",
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-kakinada",
+      "name": "Tangella Uday Srinivas",
+      "shortName": "Tangella Uday Srinivas",
+      "aliases": [],
+      "role": "MP, Kakinada (Lok Sabha)",
+      "constituency": "Kakinada",
+      "house": "parliament",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "tangella_uday",
+          "status": "LIKELY"
+        }
+      ],
+      "curated_id": "tangella-uday-srinivas",
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-amalapuram",
+      "name": "G. M. Harish Balayogi",
+      "shortName": "G. M. Harish Balayogi",
+      "aliases": [
+        "Harish Balayogi",
+        "GM Harish Madhur",
+        "Ganti Harish Madhur"
+      ],
+      "role": "MP, Amalapuram (Lok Sabha); TDP Lok Sabha whip",
+      "constituency": "Amalapuram",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "జి.ఎం. హరీష్",
+        "హరీష్ బాలయోగి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "HarishBalayogi",
+          "status": "LIKELY"
+        },
+        {
+          "platform": "youtube",
+          "handle": "HarishBalayogi",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-rajahmundry",
+      "name": "Daggubati Purandeswari",
+      "shortName": "Daggubati Purandeswari",
+      "aliases": [],
+      "role": "MP, Rajahmundry (Lok Sabha)",
+      "constituency": "Rajahmundry",
+      "house": "parliament",
+      "party": "BJP",
+      "side": "ally",
+      "telugu_aliases": [],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "PurandeswariBJP",
+          "status": "CONFIRMED"
+        }
+      ],
+      "curated_id": "daggubati-purandeswari",
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-narasapuram",
+      "name": "Bhupathiraju Srinivasa Varma",
+      "shortName": "Bhupathiraju Srinivasa Varma",
+      "aliases": [],
+      "role": "MP, Narasapuram (Lok Sabha); Union MoS",
+      "constituency": "Narasapuram",
+      "house": "parliament",
+      "party": "BJP",
+      "side": "ally",
+      "telugu_aliases": [],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "BjpVarma",
+          "status": "CONFIRMED"
+        }
+      ],
+      "curated_id": "bhupathiraju-srinivasa-varma",
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-eluru",
+      "name": "Putta Mahesh Kumar",
+      "shortName": "Putta Mahesh Kumar",
+      "aliases": [
+        "Putta Mahesh Kumar Yadav",
+        "Putta Mahesh"
+      ],
+      "role": "MP, Eluru (Lok Sabha); named in a drugs case (Apr 2026; denies)",
+      "constituency": "Eluru",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "పుట్టా మహేష్ కుమార్"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "MaheshKumarOfc",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-machilipatnam",
+      "name": "Vallabhaneni Balashowry",
+      "shortName": "Vallabhaneni Balashowry",
+      "aliases": [],
+      "role": "MP, Machilipatnam (Lok Sabha)",
+      "constituency": "Machilipatnam",
+      "house": "parliament",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "VBalashowry",
+          "status": "LIKELY"
+        }
+      ],
+      "curated_id": "vallabhaneni-balashowry",
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-vijayawada",
+      "name": "Kesineni Sivanath (Chinni)",
+      "shortName": "Kesineni Sivanath",
+      "aliases": [
+        "Kesineni Sivanath",
+        "Kesineni Chinni",
+        "Chinni"
+      ],
+      "role": "MP, Vijayawada (Lok Sabha)",
+      "constituency": "Vijayawada",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "కేశినేని శివనాథ్",
+        "కేశినేని చిన్ని"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "KesineniS",
+          "status": "CONFIRMED"
+        },
+        {
+          "platform": "facebook",
+          "handle": "KesineniSivanath",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-guntur",
+      "name": "Chandra Sekhar Pemmasani",
+      "shortName": "Chandra Sekhar Pemmasani",
+      "aliases": [],
+      "role": "MP, Guntur (Lok Sabha); Union MoS",
+      "constituency": "Guntur",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "PemmasaniOnX",
+          "status": "CONFIRMED"
+        }
+      ],
+      "curated_id": "chandra-sekhar-pemmasani",
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-narasaraopet",
+      "name": "Lavu Sri Krishna Devarayalu",
+      "shortName": "Lavu Sri Krishna Devarayalu",
+      "aliases": [
+        "Lavu Sri Krishna Devarayalu",
+        "Lavu Krishna Devarayalu",
+        "Lavu"
+      ],
+      "role": "MP, Narasaraopet (Lok Sabha); TDP parliamentary party leader",
+      "constituency": "Narasaraopet",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "లావు శ్రీకృష్ణ దేవరాయలు"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "SriKrishnaLavu",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-bapatla",
+      "name": "Tenneti Krishna Prasad",
+      "shortName": "Tenneti Krishna Prasad",
+      "aliases": [
+        "Krishna Prasad Tenneti",
+        "T. Krishna Prasad"
+      ],
+      "role": "MP, Bapatla (Lok Sabha); former IPS officer",
+      "constituency": "Bapatla",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "తెన్నేటి కృష్ణప్రసాద్"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-ongole",
+      "name": "Magunta Sreenivasulu Reddy",
+      "shortName": "Magunta Sreenivasulu Reddy",
+      "aliases": [
+        "Magunta Srinivasulu Reddy",
+        "Magunta"
+      ],
+      "role": "MP, Ongole (Lok Sabha)",
+      "constituency": "Ongole",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "మాగుంట శ్రీనివాసులురెడ్డి"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-nandyal",
+      "name": "Byreddy Shabari",
+      "shortName": "Byreddy Shabari",
+      "aliases": [
+        "Byreddy Shabari",
+        "Dr Byreddy Shabari"
+      ],
+      "role": "MP, Nandyal (Lok Sabha); TDP National General Secretary",
+      "constituency": "Nandyal",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "బైరెడ్డి శబరి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "ByreddyShabari",
+          "status": "LIKELY"
+        },
+        {
+          "platform": "facebook",
+          "handle": "byreddyshabari",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-kurnool",
+      "name": "Bastipati Nagaraju",
+      "shortName": "Bastipati Nagaraju",
+      "aliases": [
+        "Bastipati Nagaraju Panchalingala",
+        "Nagaraju Bastipati"
+      ],
+      "role": "MP, Kurnool (Lok Sabha)",
+      "constituency": "Kurnool",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "బస్తిపాటి నాగరాజు"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-anantapur",
+      "name": "Ambica G. Lakshminarayana Valmiki",
+      "shortName": "Ambica G. Lakshminarayana Valmiki",
+      "aliases": [
+        "Ambika Lakshminarayana",
+        "Ambica Lakshminarayana Valmiki"
+      ],
+      "role": "MP, Anantapur (Lok Sabha)",
+      "constituency": "Anantapur",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "అంబికా లక్ష్మీనారాయణ"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-hindupur",
+      "name": "B. K. Parthasarathi",
+      "shortName": "B. K. Parthasarathi",
+      "aliases": [
+        "BK Parthasarathi",
+        "B.K. Parthasarathi"
+      ],
+      "role": "MP, Hindupur (Lok Sabha)",
+      "constituency": "Hindupur",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "బి.కె. పార్థసారథి"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-kadapa",
+      "name": "Y. S. Avinash Reddy",
+      "shortName": "Y. S. Avinash Reddy",
+      "aliases": [
+        "YS Avinash Reddy",
+        "Avinash Reddy"
+      ],
+      "role": "MP, Kadapa (Lok Sabha); Jagan's cousin; accused in the Y.S. Vivekananda Reddy murder case (on bail)",
+      "constituency": "Kadapa",
+      "house": "parliament",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "వైఎస్ అవినాష్ రెడ్డి",
+        "అవినాష్ రెడ్డి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "MP_YSRKADAPA",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-nellore",
+      "name": "Vemireddy Prabhakar Reddy",
+      "shortName": "Vemireddy Prabhakar Reddy",
+      "aliases": [
+        "Vemireddy Prabhakar Reddy",
+        "VPR"
+      ],
+      "role": "MP, Nellore (Lok Sabha)",
+      "constituency": "Nellore",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "వేమిరెడ్డి ప్రభాకరరెడ్డి"
+      ],
+      "handles": [
+        {
+          "platform": "facebook",
+          "handle": "Vemireddy-Prabhakar-Reddy-479787099071251",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-tirupati",
+      "name": "Maddila Gurumoorthy",
+      "shortName": "Maddila Gurumoorthy",
+      "aliases": [
+        "Dr M Gurumoorthy",
+        "Gurumoorthy"
+      ],
+      "role": "MP, Tirupati (Lok Sabha)",
+      "constituency": "Tirupati",
+      "house": "parliament",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "మద్దిల గురుమూర్తి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "GuruMYSRCP",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-rajampet",
+      "name": "P. V. Midhun Reddy",
+      "shortName": "P. V. Midhun Reddy",
+      "aliases": [
+        "Midhun Reddy",
+        "Mithun Reddy",
+        "PV Midhun Reddy",
+        "Peddireddy Midhun Reddy"
+      ],
+      "role": "MP, Rajampet (Lok Sabha); YSRCP Lok Sabha floor leader; arrested Jul 2025 in the liquor-policy case, bailed 30 Sep 2025; son of Peddireddy Ramachandra Reddy",
+      "constituency": "Rajampet",
+      "house": "parliament",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [
+        "మిథున్ రెడ్డి",
+        "మిధున్ రెడ్డి",
+        "పి.వి.మిధున్ రెడ్డి"
+      ],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "MithunReddyYSRC",
+          "status": "CONFIRMED"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "mp-chittoor",
+      "name": "Daggumalla Prasada Rao",
+      "shortName": "Daggumalla Prasada Rao",
+      "aliases": [
+        "Daggumalla Prasada Rao"
+      ],
+      "role": "MP, Chittoor (Lok Sabha)",
+      "constituency": "Chittoor",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [
+        "దగ్గుమళ్ళ ప్రసాదరావు"
+      ],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Andhra_Pradesh"
+    },
+    {
+      "id": "rs-bhashyam-rama-krishna",
+      "name": "Bhashyam Rama Krishna",
+      "shortName": "Bhashyam Rama Krishna",
+      "aliases": [],
+      "role": "MP, Rajya Sabha (Andhra Pradesh); term 22 Jun 2026 - 21 Jun 2032",
+      "constituency": "",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/List_of_Rajya_Sabha_members_from_Andhra_Pradesh"
+    },
+    {
+      "id": "rs-sana-sathish-babu",
+      "name": "Sana Sathish Babu",
+      "shortName": "Sana Sathish Babu",
+      "aliases": [],
+      "role": "MP, Rajya Sabha (Andhra Pradesh); term 22 Jun 2026 - 21 Jun 2032 (re-elected)",
+      "constituency": "",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/List_of_Rajya_Sabha_members_from_Andhra_Pradesh"
+    },
+    {
+      "id": "rs-vijay-chintakayala",
+      "name": "Vijay Chintakayala",
+      "shortName": "Vijay Chintakayala",
+      "aliases": [],
+      "role": "MP, Rajya Sabha (Andhra Pradesh); term 22 Jun 2026 - 21 Jun 2032",
+      "constituency": "",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/List_of_Rajya_Sabha_members_from_Andhra_Pradesh"
+    },
+    {
+      "id": "rs-beeda-masthan-rao",
+      "name": "Beeda Masthan Rao",
+      "shortName": "Beeda Masthan Rao",
+      "aliases": [],
+      "role": "MP, Rajya Sabha (Andhra Pradesh); term 13 Dec 2024 - 21 Jun 2028 (re-elected after quitting YSRCP)",
+      "constituency": "",
+      "house": "parliament",
+      "party": "TDP",
+      "side": "ally",
+      "telugu_aliases": [],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/List_of_Rajya_Sabha_members_from_Andhra_Pradesh"
+    },
+    {
+      "id": "rs-y-v-subba-reddy",
+      "name": "Y. V. Subba Reddy",
+      "shortName": "Y. V. Subba Reddy",
+      "aliases": [],
+      "role": "MP, Rajya Sabha (Andhra Pradesh); term 3 Apr 2024 - 2 Apr 2030",
+      "constituency": "",
+      "house": "parliament",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [],
+      "handles": [
+        {
+          "platform": "instagram",
+          "handle": "yvsubbareddyofficial",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/List_of_Rajya_Sabha_members_from_Andhra_Pradesh",
+      "curated_id": "yv-subba-reddy"
+    },
+    {
+      "id": "rs-meda-raghunadha-reddy",
+      "name": "Meda Raghunadha Reddy",
+      "shortName": "Meda Raghunadha Reddy",
+      "aliases": [],
+      "role": "MP, Rajya Sabha (Andhra Pradesh); term 3 Apr 2024 - 2 Apr 2030",
+      "constituency": "",
+      "house": "parliament",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/List_of_Rajya_Sabha_members_from_Andhra_Pradesh"
+    },
+    {
+      "id": "rs-golla-babu-rao",
+      "name": "Golla Babu Rao",
+      "shortName": "Golla Babu Rao",
+      "aliases": [],
+      "role": "MP, Rajya Sabha (Andhra Pradesh); term 3 Apr 2024 - 2 Apr 2030",
+      "constituency": "",
+      "house": "parliament",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/List_of_Rajya_Sabha_members_from_Andhra_Pradesh"
+    },
+    {
+      "id": "rs-s-niranjan-reddy",
+      "name": "S. Niranjan Reddy",
+      "shortName": "S. Niranjan Reddy",
+      "aliases": [],
+      "role": "MP, Rajya Sabha (Andhra Pradesh); term 22 Jun 2022 - 21 Jun 2028",
+      "constituency": "",
+      "house": "parliament",
+      "party": "YSRCP",
+      "side": "opposition",
+      "telugu_aliases": [],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/List_of_Rajya_Sabha_members_from_Andhra_Pradesh"
+    },
+    {
+      "id": "rs-r-krishnaiah",
+      "name": "R. Krishnaiah",
+      "shortName": "R. Krishnaiah",
+      "aliases": [],
+      "role": "MP, Rajya Sabha (Andhra Pradesh); term 13 Dec 2024 - 21 Jun 2028 (re-elected after quitting YSRCP)",
+      "constituency": "",
+      "house": "parliament",
+      "party": "BJP",
+      "side": "ally",
+      "telugu_aliases": [],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/List_of_Rajya_Sabha_members_from_Andhra_Pradesh"
+    },
+    {
+      "id": "rs-paka-venkata-satyanarayana",
+      "name": "Paka Venkata Satyanarayana",
+      "shortName": "Paka Venkata Satyanarayana",
+      "aliases": [],
+      "role": "MP, Rajya Sabha (Andhra Pradesh); term May 2025 - 21 Jun 2028 (Vijayasai Reddy's vacated seat)",
+      "constituency": "",
+      "house": "parliament",
+      "party": "BJP",
+      "side": "ally",
+      "telugu_aliases": [],
+      "handles": [],
+      "source": "https://en.wikipedia.org/wiki/List_of_Rajya_Sabha_members_from_Andhra_Pradesh"
+    },
+    {
+      "id": "rs-lingamaneni-ramesh",
+      "name": "Lingamaneni Ramesh",
+      "shortName": "Lingamaneni Ramesh",
+      "aliases": [],
+      "role": "MP, Rajya Sabha (Andhra Pradesh); term 22 Jun 2026 - 21 Jun 2032",
+      "constituency": "",
+      "house": "parliament",
+      "party": "JSP",
+      "side": "ours",
+      "telugu_aliases": [],
+      "handles": [
+        {
+          "platform": "x",
+          "handle": "MPLingamaneni",
+          "status": "LIKELY"
+        }
+      ],
+      "source": "https://en.wikipedia.org/wiki/List_of_Rajya_Sabha_members_from_Andhra_Pradesh",
+      "curated_id": "lingamaneni-ramesh"
+    }
+  ],
+  "_notes": [
+    {
+      "date": "2024-06-04",
+      "event": "Assembly results: NDA 164/175 (TDP 135, JSP 21 of 21 contested, BJP 8), YSRCP 11. Lok Sabha: TDP 16, YSRCP 4, BJP 3, JSP 2.",
+      "url": "https://en.wikipedia.org/wiki/2024_Andhra_Pradesh_Legislative_Assembly_election"
+    },
+    {
+      "date": "2024-06-12",
+      "event": "Fourth Naidu ministry sworn in: 25 members (TDP 21, JSP 3, BJP 1). Pawan Kalyan is the only Deputy CM. No reshuffle since (still none confirmed as of 9 Nov 2026 despite repeated speculation).",
+      "url": "https://en.wikipedia.org/wiki/Fourth_N._Chandrababu_Naidu_ministry"
+    },
+    {
+      "date": "2024-06-21",
+      "event": "Speaker refuses Jagan Leader-of-Opposition status (11 seats < 18 needed); YSRCP has boycotted the Assembly over it. Assembly LoP post is vacant.",
+      "url": "https://www.siasat.com/andhra-pradesh-speaker-rejects-jagans-plea-for-leader-of-opposition-status-3189899"
+    },
+    {
+      "date": "2024-07-08",
+      "event": "Pidugu Hari Prasad becomes JSP's first MLC.",
+      "url": "https://en.wikipedia.org/wiki/Andhra_Pradesh_Legislative_Council"
+    },
+    {
+      "date": "2024-08-22",
+      "event": "Botcha Satyanarayana (YSRCP) recognised as Leader of Opposition in the Legislative Council, where YSRCP holds the majority; Council Chairman Koyye Moshenu Raju is also YSRCP.",
+      "url": "https://en.wikipedia.org/wiki/Andhra_Pradesh_Legislative_Council"
+    },
+    {
+      "date": "2024-09-26",
+      "event": "Ex-minister Balineni Srinivasa Reddy quits YSRCP and joins JSP (followed by Samineni Udaya Bhanu, Kilari Rosaiah).",
+      "url": "https://thesouthfirst.com/andhrapradesh/tdp-and-jana-sena-grow-wary-as-ysrcp-cadres-and-leaders-jump-ship/"
+    },
+    {
+      "date": "2024-11-14",
+      "event": "K. Raghu Rama Krishna Raju (TDP, Undi) elected Deputy Speaker.",
+      "url": "https://en.wikipedia.org/wiki/16th_Andhra_Pradesh_Assembly"
+    },
+    {
+      "date": "2024-12-09",
+      "event": "Naidu announces Nagababu will be inducted as a minister; the induction never happened.",
+      "url": "https://en.wikipedia.org/wiki/Konidela_Nagendra_Babu"
+    },
+    {
+      "date": "2025-01-25",
+      "event": "V. Vijayasai Reddy quits YSRCP and the Rajya Sabha; BJP's Paka Venkata Satyanarayana later takes the seat.",
+      "url": "https://en.wikipedia.org/wiki/List_of_Rajya_Sabha_members_from_Andhra_Pradesh"
+    },
+    {
+      "date": "2025-03-30",
+      "event": "Konidela Nagababu begins MLC term (elected unopposed).",
+      "url": "https://en.wikipedia.org/wiki/Konidela_Nagendra_Babu"
+    },
+    {
+      "date": "2025-07-01",
+      "event": "P. V. N. Madhav takes over as BJP AP state president from Purandeswari.",
+      "url": "https://www.thenewsminute.com/andhra-pradesh/pvn-madhav-takes-charge-as-andhras-new-bjp-chief"
+    },
+    {
+      "date": "2025-07-19",
+      "event": "YSRCP LS floor leader P. V. Midhun Reddy arrested in the liquor-policy case (bail 30 Sep 2025); YSRCP general secretary Chevireddy Bhaskar Reddy also arrested.",
+      "url": "https://gulfnews.com/world/asia/india/andhra-liquor-scam-ysr-congress-party-leader-bhaskar-reddy-arrested-at-bengaluru-airport-1.500167721"
+    },
+    {
+      "date": "2025-10",
+      "event": "Ram Talluri named JSP General Secretary (organisation).",
+      "url": "https://www.m9.news/politics/ram-talluri-appointed-janasena-general-secretary/"
+    },
+    {
+      "date": "2026-01-20",
+      "event": "Nitin Nabin becomes BJP national president.",
+      "url": "https://api.fxtwitter.com/NitinNabin"
+    },
+    {
+      "date": "2026-04",
+      "event": "Nara Lokesh made TDP National Working President; Palla Srinivasa Rao reappointed TDP state president.",
+      "url": "https://www.uniindia.com/palla-srinivasa-rao-says-his-reappointment-as-state-tdp-chief-an-honour-and-responsibility/south/news/3811472.html"
+    },
+    {
+      "date": "2026-04/05",
+      "event": "TDP-JSP clashes in Pithapuram (Pawan Kalyan's seat): Naidu steps in over Varma-Dorababu feud; SVSN Varma removed as TDP Pithapuram in-charge.",
+      "url": "https://deccanchronicle.com/southern-states/andhra-pradesh/svsn-varma-removed-as-pithapuram-tdp-in-charge-1955186"
+    },
+    {
+      "date": "2026-06",
+      "event": "JSP formally enters Telangana politics (@JSPTelangana); Telangana police deny permission for a JSP meeting.",
+      "url": "https://api.fxtwitter.com/JSPTelangana"
+    },
+    {
+      "date": "2026-06-22",
+      "event": "Lingamaneni Ramesh elected unopposed to the Rajya Sabha - JSP's first RS member (oath 25 Jun). TDP's Bhashyam Rama Krishna, Sana Sathish and Vijay Chintakayala elected; Y. S. Sharmila not renominated by INC.",
+      "url": "https://newsonair.gov.in/andhra-pradesh-jsp-names-lingamaneni-ramesh-as-rajya-sabha-candidate/"
+    },
+    {
+      "date": "2026-07-14",
+      "event": "Kapu leader Mudragada Padmanabham (YSRCP; Pawan Kalyan critic) dies in Hyderabad aged 73; Jagan attends the funeral at Kirlampudi.",
+      "url": "https://x.com/YSRCParty/status/2077361047640703049"
+    },
+    {
+      "date": "2026-08-17",
+      "event": "GO appoints Nagababu chairman of the AP-GREEN executive committee with Cabinet rank (he is still NOT a minister).",
+      "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/konidela-nagababu-appointed-ap-society-for-greening-reforestation-for-ecological-enrichment-chairperson-1979779"
+    },
+    {
+      "date": "2026-08-19",
+      "event": "Tumati Madhava Rao (YSRCP) elected Council Deputy Chairman (Wikipedia only; unconfirmed).",
+      "url": "https://en.wikipedia.org/wiki/Andhra_Pradesh_Legislative_Council"
+    },
+    {
+      "date": "2026-09",
+      "event": "Reports of APCC chief Y. S. Sharmila's prolonged absence from party work.",
+      "url": "https://thesouthfirst.com/andhrapradesh/where-is-andhra-pradesh-congress-president-sharmila-is-she-unwell-or-upset/"
+    },
+    {
+      "date": "2026-11-03",
+      "event": "Urban local body results: NDA wins 79 of 87 municipalities; JSP wins all 14 municipalities and 3 nagar panchayats it contested (Eluru mayor Reddy Appalanaidu is JSP).",
+      "url": "https://ommcomnews.com/india-news/pawan-kalyans-jana-sena-scores-100-pc-strike-rate-in-andhra-municipal-polls/"
+    },
+    {
+      "date": "2026-11-11",
+      "event": "Vijayasai Reddy launches the Parivartan Rajniti Party (PRP).",
+      "url": "https://telanganatoday.com/vijayasai-reddy-launches-new-political-party-in-andhra-pradesh"
+    },
+    {
+      "date": "2026-11-22",
+      "event": "JSP activist Ramanjulu dies in a clash during panchayat nominations; Pawan Kalyan orders a probe and lets cadres contest freely where seat-sharing failed. Panchayat phase 1 polled 26 Nov.",
+      "url": "https://www.ap7am.com/en/139934/pawan-kalyan-orders-probe-into-jana-sena-activists-death-during-nomination-scrutiny-commotion"
+    },
+    {
+      "date": "2026-12-07",
+      "event": "AP becomes the first state to ratify the Women's Reservation / Delimitation bills; JSP campaign #AP1stStateToRatifyWomensBill.",
+      "url": "https://x.com/JanaSenaParty/status/2129891019806437512"
+    },
+    {
+      "date": "2026-12-08",
+      "event": "YSRCP runs #ScamsterPK against Pawan Kalyan over an alleged \"JSP jobs scam\" (Rukmini Kota, Dharani Krishna); JSP Shatagni counters. Mega-family vs NTR-fan trolling also spilling into TDP-JSP relations.",
+      "url": "https://x.com/YSRCParty/status/2130265140759294154"
+    }
+  ]
+}

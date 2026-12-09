@@ -1,0 +1,2176 @@
+{
+ "_meta": {
+  "generated_from": "_staging/leaders.json (researched 2026-12-08; sources and dated events are in that file)",
+  "note": "Edit here, not in politicalData.js. Aliases that match other people or ordinary words were removed; see the generator gen_leaders.py notes in the JSP clone handover."
+ },
+ "cabinet": [
+  {
+   "id": "n-chandrababu-naidu",
+   "name": "N. Chandrababu Naidu",
+   "shortName": "Chandrababu Naidu",
+   "aliases": [
+    "Chandrababu Naidu",
+    "Nara Chandrababu Naidu",
+    "N Chandrababu Naidu",
+    "N. Chandrababu Naidu",
+    "Chandrababu",
+    "CBN",
+    "NCBN",
+    "CM Naidu",
+    "CM Chandrababu",
+    "CM Chandrababu Naidu",
+    "AP CM",
+    "Andhra CM",
+    "Andhra Pradesh CM",
+    "Chief Minister Naidu",
+    "Chief Minister Chandrababu Naidu",
+    "Naidu government",
+    "Chandra Babu Naidu"
+   ],
+   "native_aliases": [
+    "చంద్రబాబు నాయుడు",
+    "నారా చంద్రబాబు నాయుడు",
+    "నారా చంద్రబాబునాయుడు",
+    "చంద్రబాబునాయుడు",
+    "చంద్రబాబు",
+    "సీఎం చంద్రబాబు",
+    "ముఖ్యమంత్రి చంద్రబాబు",
+    "ముఖ్యమంత్రి చంద్రబాబు నాయుడు",
+    "సీబీఎన్"
+   ],
+   "role": "Chief Minister (since 12 Jun 2024); TDP National President",
+   "constituency": "Kuppam",
+   "party": "TDP",
+   "portfolios": [
+    "General Administration",
+    "Law & Order",
+    "Public Enterprises",
+    "All departments not allocated to any minister"
+   ]
+  },
+  {
+   "id": "pawan-kalyan",
+   "name": "Pawan Kalyan",
+   "shortName": "Pawan Kalyan",
+   "aliases": [
+    "Konidela Pawan Kalyan",
+    "Pawan Kalyan",
+    "Konidala Pawan Kalyan",
+    "K. Pawan Kalyan",
+    "Pavan Kalyan",
+    "PawanKalyan",
+    "PSPK",
+    "Power Star",
+    "Powerstar",
+    "Power Star Pawan Kalyan",
+    "Senani",
+    "Janasenani",
+    "Deputy CM Pawan Kalyan",
+    "Deputy Chief Minister Pawan Kalyan",
+    "DCM Pawan Kalyan",
+    "Deputy CM Pawan",
+    "AP Deputy CM",
+    "Andhra Deputy CM",
+    "Pawan Kalyan garu",
+    "JSP chief",
+    "JSP chief Pawan Kalyan",
+    "Jana Sena chief",
+    "JanaSena chief",
+    "Jana Sena president",
+    "Pithapuram MLA"
+   ],
+   "native_aliases": [
+    "పవన్ కళ్యాణ్",
+    "పవన్ కల్యాణ్",
+    "కొణిదెల పవన్ కళ్యాణ్",
+    "కొణిదల పవన్ కళ్యాణ్",
+    "పవర్ స్టార్",
+    "పవర్స్టార్",
+    "సేనాని",
+    "జనసేనాని",
+    "డిప్యూటీ సీఎం పవన్ కళ్యాణ్",
+    "డిప్యూటీ సీఎం పవన్",
+    "ఉప ముఖ్యమంత్రి పవన్ కళ్యాణ్",
+    "ఉపముఖ్యమంత్రి పవన్ కళ్యాణ్",
+    "ఉప ముఖ్యమంత్రి పవన్ కల్యాణ్",
+    "జనసేన అధినేత పవన్ కళ్యాణ్",
+    "పవన్ కళ్యాణ్ గారు"
+   ],
+   "role": "Deputy Chief Minister (since 12 Jun 2024; the only Deputy CM); JSP founder-president; JSP floor leader",
+   "constituency": "Pithapuram",
+   "party": "JSP",
+   "portfolios": [
+    "Panchayat Raj",
+    "Rural Development & Rural Water Supply",
+    "Environment",
+    "Forests",
+    "Science & Technology"
+   ]
+  },
+  {
+   "id": "satya-kumar-yadav",
+   "name": "Satya Kumar Yadav",
+   "shortName": "Satya Kumar Yadav",
+   "aliases": [
+    "Satya Kumar Yadav",
+    "Satyakumar Yadav",
+    "Y. Satya Kumar",
+    "Satya Kumar",
+    "Health Minister Satya Kumar"
+   ],
+   "native_aliases": [
+    "సత్య కుమార్ యాదవ్",
+    "సత్యకుమార్ యాదవ్",
+    "మంత్రి సత్యకుమార్"
+   ],
+   "role": "Cabinet Minister (BJP's only minister)",
+   "constituency": "Dharmavaram",
+   "party": "BJP",
+   "portfolios": [
+    "Health",
+    "Family Welfare & Medical Education"
+   ]
+  },
+  {
+   "id": "k-atchannaidu",
+   "name": "Kinjarapu Atchannaidu",
+   "shortName": "Atchannaidu",
+   "aliases": [
+    "Atchannaidu",
+    "K. Atchannaidu",
+    "K Atchannaidu",
+    "Kinjarapu Atchannaidu",
+    "Atchen Naidu",
+    "Atchennaidu",
+    "Achennaidu",
+    "Kinjarapu Atchennaidu",
+    "Agriculture Minister Atchannaidu"
+   ],
+   "native_aliases": [
+    "అచ్చెన్నాయుడు",
+    "కింజరాపు అచ్చెన్నాయుడు",
+    "మంత్రి అచ్చెన్నాయుడు"
+   ],
+   "role": "Cabinet Minister; former TDP state president",
+   "constituency": "Tekkali",
+   "party": "TDP",
+   "portfolios": [
+    "Agriculture",
+    "Co-operation",
+    "Marketing",
+    "Animal Husbandry",
+    "Dairy Development & Fisheries"
+   ]
+  },
+  {
+   "id": "kollu-ravindra",
+   "name": "Kollu Ravindra",
+   "shortName": "Kollu Ravindra",
+   "aliases": [
+    "Kollu Ravindra",
+    "Excise Minister Kollu Ravindra"
+   ],
+   "native_aliases": [
+    "కొల్లు రవీంద్ర",
+    "మంత్రి కొల్లు రవీంద్ర"
+   ],
+   "role": "Cabinet Minister",
+   "constituency": "Machilipatnam",
+   "party": "TDP",
+   "portfolios": [
+    "Mines & Geology",
+    "Excise"
+   ]
+  },
+  {
+   "id": "nadendla-manohar",
+   "name": "Nadendla Manohar",
+   "shortName": "Nadendla Manohar",
+   "aliases": [
+    "Nadendla Manohar",
+    "Manohar Nadendla",
+    "Civil Supplies Minister Nadendla Manohar",
+    "JSP PAC chairman"
+   ],
+   "native_aliases": [
+    "నాదెండ్ల మనోహర్",
+    "మంత్రి నాదెండ్ల మనోహర్",
+    "మంత్రి నాదెండ్ల"
+   ],
+   "role": "Cabinet Minister; Chairman, JSP Political Affairs Committee (PAC); JSP deputy floor leader; former Speaker of united AP",
+   "constituency": "Tenali",
+   "party": "JSP",
+   "portfolios": [
+    "Food & Civil Supplies",
+    "Consumer Affairs"
+   ]
+  },
+  {
+   "id": "ponguru-narayana",
+   "name": "Ponguru Narayana",
+   "shortName": "P Narayana",
+   "aliases": [
+    "Ponguru Narayana",
+    "P. Narayana",
+    "P Narayana",
+    "Dr Ponguru Narayana",
+    "Minister Narayana",
+    "Municipal Minister Narayana"
+   ],
+   "native_aliases": [
+    "పొంగూరు నారాయణ",
+    "మంత్రి నారాయణ",
+    "మంత్రి పొంగూరు నారాయణ"
+   ],
+   "role": "Cabinet Minister",
+   "constituency": "Nellore City",
+   "party": "TDP",
+   "portfolios": [
+    "Municipal Administration & Urban Development"
+   ]
+  },
+  {
+   "id": "vangalapudi-anitha",
+   "name": "Vangalapudi Anitha",
+   "shortName": "Vangalapudi Anitha",
+   "aliases": [
+    "Vangalapudi Anitha",
+    "V. Anitha",
+    "Anitha Vangalapudi",
+    "Home Minister Anitha",
+    "Home Minister Vangalapudi Anitha"
+   ],
+   "native_aliases": [
+    "వంగలపూడి అనిత",
+    "హోంమంత్రి అనిత",
+    "హోం మంత్రి వంగలపూడి అనిత"
+   ],
+   "role": "Cabinet Minister (Home); TDP Politburo member; president, Telugu Mahila (AP)",
+   "constituency": "Payakaraopet",
+   "party": "TDP",
+   "portfolios": [
+    "Home Affairs",
+    "Disaster Management"
+   ]
+  },
+  {
+   "id": "nara-lokesh",
+   "name": "Nara Lokesh",
+   "shortName": "Nara Lokesh",
+   "aliases": [
+    "Nara Lokesh",
+    "Lokesh",
+    "Lokesh Nara",
+    "N. Lokesh",
+    "Minister Lokesh",
+    "IT Minister Lokesh",
+    "Education Minister Lokesh",
+    "TDP working president",
+    "Lokesh Babu",
+    "China Babu",
+    "Chinna Babu"
+   ],
+   "native_aliases": [
+    "నారా లోకేష్",
+    "నారా లోకేశ్",
+    "లోకేష్",
+    "లోకేశ్",
+    "మంత్రి లోకేష్",
+    "మంత్రి నారా లోకేష్"
+   ],
+   "role": "Cabinet Minister; TDP National Working President (since Apr 2026); son of CM Naidu",
+   "constituency": "Mangalagiri",
+   "party": "TDP",
+   "portfolios": [
+    "Human Resources Development (School & Higher Education)",
+    "Information Technology",
+    "Electronics & Communications",
+    "Real Time Governance"
+   ]
+  },
+  {
+   "id": "nimmala-rama-naidu",
+   "name": "Nimmala Rama Naidu",
+   "shortName": "Nimmala Rama Naidu",
+   "aliases": [
+    "Nimmala Rama Naidu",
+    "Nimmala Ramanaidu",
+    "Nimmala",
+    "Water Resources Minister Nimmala"
+   ],
+   "native_aliases": [
+    "నిమ్మల రామానాయుడు",
+    "మంత్రి నిమ్మల",
+    "మంత్రి నిమ్మల రామానాయుడు"
+   ],
+   "role": "Cabinet Minister",
+   "constituency": "Palakollu",
+   "party": "TDP",
+   "portfolios": [
+    "Water Resources Development"
+   ]
+  },
+  {
+   "id": "nmd-farooq",
+   "name": "Nasyam Mohammed Farooq",
+   "shortName": "NMD Farooq",
+   "aliases": [
+    "NMD Farooq",
+    "N. M. D. Farooq",
+    "NMD Farook",
+    "Nasyam Mohammed Farooq",
+    "Minister Farooq",
+    "Minority Welfare Minister Farooq"
+   ],
+   "native_aliases": [
+    "ఎన్ఎండీ ఫరూక్",
+    "నాస్యం మహమ్మద్ ఫరూఖ్",
+    "మంత్రి ఫరూక్"
+   ],
+   "role": "Cabinet Minister; former Council Chairman",
+   "constituency": "Nandyal",
+   "party": "TDP",
+   "portfolios": [
+    "Law & Justice",
+    "Minority Welfare"
+   ]
+  },
+  {
+   "id": "anam-ramanarayana-reddy",
+   "name": "Anam Ramanarayana Reddy",
+   "shortName": "Anam Ramanarayana Reddy",
+   "aliases": [
+    "Anam Ramanarayana Reddy",
+    "Anam Ram Narayana Reddy",
+    "Endowments Minister Anam"
+   ],
+   "native_aliases": [
+    "ఆనం రామనారాయణరెడ్డి",
+    "ఆనం రామనారాయణ రెడ్డి",
+    "మంత్రి ఆనం"
+   ],
+   "role": "Cabinet Minister",
+   "constituency": "Atmakur",
+   "party": "TDP",
+   "portfolios": [
+    "Endowments"
+   ]
+  },
+  {
+   "id": "payyavula-keshav",
+   "name": "Payyavula Keshav",
+   "shortName": "Payyavula Keshav",
+   "aliases": [
+    "Payyavula Keshav",
+    "Payyavula Kesav",
+    "Finance Minister Payyavula",
+    "Finance Minister Keshav"
+   ],
+   "native_aliases": [
+    "పయ్యావుల కేశవ్",
+    "ఆర్థిక మంత్రి పయ్యావుల",
+    "మంత్రి పయ్యావుల కేశవ్"
+   ],
+   "role": "Cabinet Minister (Finance)",
+   "constituency": "Uravakonda",
+   "party": "TDP",
+   "portfolios": [
+    "Finance",
+    "Planning",
+    "Commercial Taxes",
+    "Legislative Affairs"
+   ]
+  },
+  {
+   "id": "anagani-satya-prasad",
+   "name": "Anagani Satya Prasad",
+   "shortName": "Anagani Satya Prasad",
+   "aliases": [
+    "Anagani Satya Prasad",
+    "Anagani",
+    "Revenue Minister Anagani"
+   ],
+   "native_aliases": [
+    "అనగాని సత్యప్రసాద్",
+    "మంత్రి అనగాని"
+   ],
+   "role": "Cabinet Minister; TDP Politburo member",
+   "constituency": "Repalle",
+   "party": "TDP",
+   "portfolios": [
+    "Revenue",
+    "Registration & Stamps"
+   ]
+  },
+  {
+   "id": "kolusu-parthasarathy",
+   "name": "Kolusu Parthasarathy",
+   "shortName": "Kolusu Parthasarathy",
+   "aliases": [
+    "Kolusu Parthasarathy",
+    "K. Parthasarathy",
+    "Kolusu Partha Sarathy",
+    "Housing Minister Parthasarathy"
+   ],
+   "native_aliases": [
+    "కొలుసు పార్థసారథి",
+    "మంత్రి పార్థసారథి"
+   ],
+   "role": "Cabinet Minister",
+   "constituency": "Nuzvid",
+   "party": "TDP",
+   "portfolios": [
+    "Housing",
+    "Information & Public Relations"
+   ]
+  },
+  {
+   "id": "dola-bala-veeranjaneya-swamy",
+   "name": "Dola Sree Bala Veeranjaneya Swamy",
+   "shortName": "Dola Bala Veeranjaneya Swamy",
+   "aliases": [
+    "Dola Bala Veeranjaneya Swamy",
+    "Dola Sree Bala Veeranjaneya Swamy",
+    "DBV Swamy",
+    "Dola Swamy",
+    "Dr Dola Swamy"
+   ],
+   "native_aliases": [
+    "డోలా శ్రీబాల వీరాంజనేయ స్వామి",
+    "డోలా బాల వీరాంజనేయ స్వామి",
+    "మంత్రి డోలా"
+   ],
+   "role": "Cabinet Minister",
+   "constituency": "Kondapi",
+   "party": "TDP",
+   "portfolios": [
+    "Social Welfare",
+    "Disabled & Senior Citizen Welfare",
+    "Sachivalayam & Village Volunteer (Swarna Gramam & Swarna Ward)"
+   ]
+  },
+  {
+   "id": "gottipati-ravi-kumar",
+   "name": "Gottipati Ravi Kumar",
+   "shortName": "Gottipati Ravi Kumar",
+   "aliases": [
+    "Gottipati Ravi Kumar",
+    "Gottipati Ravikumar",
+    "Gottipati",
+    "Energy Minister Gottipati"
+   ],
+   "native_aliases": [
+    "గొట్టిపాటి రవికుమార్",
+    "మంత్రి గొట్టిపాటి"
+   ],
+   "role": "Cabinet Minister",
+   "constituency": "Addanki",
+   "party": "TDP",
+   "portfolios": [
+    "Energy"
+   ]
+  },
+  {
+   "id": "kandula-durgesh",
+   "name": "Kandula Durgesh",
+   "shortName": "Kandula Durgesh",
+   "aliases": [
+    "Kandula Durgesh",
+    "Tourism Minister Durgesh",
+    "Minister Kandula Durgesh"
+   ],
+   "native_aliases": [
+    "కందుల దుర్గేష్",
+    "కందుల దుర్గేశ్",
+    "మంత్రి కందుల దుర్గేష్",
+    "మంత్రి దుర్గేష్"
+   ],
+   "role": "Cabinet Minister; JSP East Godavari district president",
+   "constituency": "Nidadavole",
+   "party": "JSP",
+   "portfolios": [
+    "Tourism",
+    "Culture",
+    "Cinematography"
+   ]
+  },
+  {
+   "id": "gummadi-sandhya-rani",
+   "name": "Gummadi Sandhya Rani",
+   "shortName": "Gummadi Sandhya Rani",
+   "aliases": [
+    "Gummadi Sandhya Rani",
+    "Gummidi Sandhya Rani",
+    "Sandhya Rani",
+    "Minister Sandhya Rani"
+   ],
+   "native_aliases": [
+    "గుమ్మిడి సంధ్యారాణి",
+    "గుమ్మడి సంధ్యారాణి",
+    "మంత్రి సంధ్యారాణి"
+   ],
+   "role": "Cabinet Minister; TDP Politburo member",
+   "constituency": "Salur",
+   "party": "TDP",
+   "portfolios": [
+    "Women & Child Welfare",
+    "Tribal Welfare"
+   ]
+  },
+  {
+   "id": "bc-janardhan-reddy",
+   "name": "B. C. Janardhan Reddy",
+   "shortName": "BC Janardhan Reddy",
+   "aliases": [
+    "BC Janardhan Reddy",
+    "B. C. Janardhan Reddy",
+    "B.C. Janardhan Reddy",
+    "R&B Minister Janardhan Reddy"
+   ],
+   "native_aliases": [
+    "బీసీ జనార్దన్ రెడ్డి",
+    "బి.సి.జనార్దన్ రెడ్డి",
+    "మంత్రి బీసీ జనార్దన్ రెడ్డి"
+   ],
+   "role": "Cabinet Minister",
+   "constituency": "Banaganapalle",
+   "party": "TDP",
+   "portfolios": [
+    "Roads & Buildings",
+    "Infrastructure & Investments"
+   ]
+  },
+  {
+   "id": "tg-bharath",
+   "name": "T. G. Bharath",
+   "shortName": "TG Bharath",
+   "aliases": [
+    "TG Bharath",
+    "T. G. Bharath",
+    "T.G. Bharath",
+    "TG Bharat",
+    "Industries Minister TG Bharath"
+   ],
+   "native_aliases": [
+    "టీజీ భరత్",
+    "టి.జి.భరత్",
+    "మంత్రి టీజీ భరత్"
+   ],
+   "role": "Cabinet Minister",
+   "constituency": "Kurnool",
+   "party": "TDP",
+   "portfolios": [
+    "Industries & Commerce",
+    "Food Processing"
+   ]
+  },
+  {
+   "id": "s-savitha",
+   "name": "S. Savitha",
+   "shortName": "S Savitha",
+   "aliases": [
+    "S Savitha",
+    "S. Savitha",
+    "Sanjeevareddygari Savitha",
+    "Minister Savitha"
+   ],
+   "native_aliases": [
+    "ఎస్. సవిత",
+    "మంత్రి సవిత"
+   ],
+   "role": "Cabinet Minister",
+   "constituency": "Penukonda",
+   "party": "TDP",
+   "portfolios": [
+    "Backward Classes Welfare",
+    "Economically Weaker Sections Welfare",
+    "Handlooms & Textiles"
+   ]
+  },
+  {
+   "id": "vasamsetti-subhash",
+   "name": "Vasamsetti Subhash",
+   "shortName": "Vasamsetti Subhash",
+   "aliases": [
+    "Vasamsetti Subhash",
+    "Vasamsetti Subash",
+    "Labour Minister Subhash"
+   ],
+   "native_aliases": [
+    "వాసంశెట్టి సుభాష్",
+    "మంత్రి వాసంశెట్టి సుభాష్"
+   ],
+   "role": "Cabinet Minister",
+   "constituency": "Ramachandrapuram",
+   "party": "TDP",
+   "portfolios": [
+    "Labour",
+    "Factories",
+    "Boilers & Insurance Medical Services"
+   ]
+  },
+  {
+   "id": "kondapalli-srinivas",
+   "name": "Kondapalli Srinivas",
+   "shortName": "Kondapalli Srinivas",
+   "aliases": [
+    "Kondapalli Srinivas",
+    "MSME Minister Kondapalli"
+   ],
+   "native_aliases": [
+    "కొండపల్లి శ్రీనివాస్",
+    "మంత్రి కొండపల్లి శ్రీనివాస్"
+   ],
+   "role": "Cabinet Minister",
+   "constituency": "Gajapathinagaram",
+   "party": "TDP",
+   "portfolios": [
+    "Micro, Small & Medium Enterprises",
+    "Society for Elimination of Rural Poverty (SERP)",
+    "NRI Empowerment & Relations"
+   ]
+  },
+  {
+   "id": "mandipalli-ramprasad-reddy",
+   "name": "Mandipalli Ramprasad Reddy",
+   "shortName": "Mandipalli Ramprasad Reddy",
+   "aliases": [
+    "Mandipalli Ramprasad Reddy",
+    "Mandipalli Ram Prasad Reddy",
+    "Transport Minister Ramprasad Reddy"
+   ],
+   "native_aliases": [
+    "మండిపల్లి రాంప్రసాద్ రెడ్డి",
+    "మంత్రి మండిపల్లి"
+   ],
+   "role": "Cabinet Minister",
+   "constituency": "Rayachoti",
+   "party": "TDP",
+   "portfolios": [
+    "Transport",
+    "Youth & Sports"
+   ]
+  }
+ ],
+ "presiding_officers": [
+  {
+   "id": "ayyanna-patrudu",
+   "name": "Chintakayala Ayyanna Patrudu",
+   "shortName": "Speaker Ayyanna Patrudu",
+   "aliases": [
+    "Ayyanna Patrudu",
+    "C. Ayyanna Patrudu",
+    "Chintakayala Ayyanna Patrudu",
+    "Speaker Ayyanna Patrudu",
+    "AP Speaker",
+    "Speaker Ayyanna"
+   ],
+   "native_aliases": [
+    "అయ్యన్న పాత్రుడు",
+    "చింతకాయల అయ్యన్న పాత్రుడు",
+    "స్పీకర్ అయ్యన్న పాత్రుడు",
+    "స్పీకర్ అయ్యన్న"
+   ],
+   "role": "Speaker, AP Legislative Assembly (since Jun 2024); TDP Politburo member",
+   "constituency": "Narsipatnam",
+   "party": "TDP"
+  },
+  {
+   "id": "raghu-rama-krishna-raju",
+   "name": "Kanumuru Raghu Rama Krishna Raju",
+   "shortName": "Raghu Rama Krishna Raju",
+   "aliases": [
+    "Raghu Rama Krishna Raju",
+    "K. Raghu Rama Krishna Raju",
+    "Raghurama Krishnam Raju",
+    "Raghu Rama",
+    "Deputy Speaker RRR",
+    "Deputy Speaker Raghu Rama Krishna Raju"
+   ],
+   "native_aliases": [
+    "రఘురామ కృష్ణ రాజు",
+    "రఘురామకృష్ణరాజు",
+    "రఘురామ",
+    "డిప్యూటీ స్పీకర్ రఘురామ"
+   ],
+   "role": "Deputy Speaker, AP Legislative Assembly (since Nov 2024); former YSRCP MP turned Jagan critic",
+   "constituency": "Undi",
+   "party": "TDP"
+  }
+ ],
+ "party_org": [
+  {
+   "id": "konidela-nagababu",
+   "name": "Konidela Nagendra Babu",
+   "shortName": "Nagababu",
+   "aliases": [
+    "Nagababu",
+    "Naga Babu",
+    "Konidela Nagababu",
+    "Konidela Naga Babu",
+    "K. Nagababu",
+    "Nagendra Babu",
+    "Konidela Nagendra Rao",
+    "MLC Nagababu",
+    "AP GREEN chairman Nagababu"
+   ],
+   "native_aliases": [
+    "నాగబాబు",
+    "కొణిదెల నాగబాబు",
+    "నాగేంద్రబాబు",
+    "కొణిదెల నాగేంద్రబాబు",
+    "ఎమ్మెల్సీ నాగబాబు"
+   ],
+   "role": "MLC (since 30 Mar 2025); JSP General Secretary; Chairman, AP-GREEN executive committee with Cabinet rank (GO of 17 Aug 2026); NOT a minister; elder brother of Pawan Kalyan",
+   "constituency": "",
+   "party": "JSP"
+  },
+  {
+   "id": "ram-talluri",
+   "name": "Ram Talluri",
+   "shortName": "Ram Talluri",
+   "aliases": [
+    "Ram Talluri",
+    "Talluri Ram",
+    "JSP general secretary Ram Talluri"
+   ],
+   "native_aliases": [
+    "రామ్ తాళ్లూరి",
+    "తాళ్లూరి రామ్"
+   ],
+   "role": "JSP General Secretary (organisation; took charge Oct 2025); film producer",
+   "constituency": "",
+   "party": "JSP"
+  },
+  {
+   "id": "pidugu-hari-prasad",
+   "name": "Pidugu Hari Prasad",
+   "shortName": "P Hari Prasad",
+   "aliases": [
+    "P. Hari Prasad",
+    "Pidugu Hari Prasad",
+    "Hari Prasad MLC"
+   ],
+   "native_aliases": [
+    "పిడుగు హరిప్రసాద్"
+   ],
+   "role": "MLC (since Jul 2024; JSP's first MLC); Political Secretary to the JSP president",
+   "constituency": "",
+   "party": "JSP"
+  },
+  {
+   "id": "lingamaneni-ramesh",
+   "name": "Lingamaneni Ramesh",
+   "shortName": "Lingamaneni Ramesh",
+   "aliases": [
+    "Lingamaneni Ramesh",
+    "Lingamaneni",
+    "MP Lingamaneni Ramesh"
+   ],
+   "native_aliases": [
+    "లింగమనేని రమేష్",
+    "లింగమనేని"
+   ],
+   "role": "Rajya Sabha MP (elected unopposed Jun 2026; JSP's first RS member); JSP RS leader; industrialist (Lingamaneni Estates)",
+   "constituency": "",
+   "party": "JSP",
+   "house": "parliament"
+  },
+  {
+   "id": "vallabhaneni-balashowry",
+   "name": "Vallabhaneni Balashowry",
+   "shortName": "Balashowry",
+   "aliases": [
+    "Vallabhaneni Balashowry",
+    "Balashowry",
+    "Balashowry Vallabhaneni",
+    "V. Balashowry",
+    "MP Balashowry"
+   ],
+   "native_aliases": [
+    "వల్లభనేని బాలశౌరి",
+    "బాలశౌరి",
+    "ఎంపీ బాలశౌరి"
+   ],
+   "role": "MP, Machilipatnam (Lok Sabha); JSP Lok Sabha leader; chair, Standing Committee on Subordinate Legislation",
+   "constituency": "Machilipatnam",
+   "party": "JSP",
+   "house": "parliament"
+  },
+  {
+   "id": "tangella-uday-srinivas",
+   "name": "Tangella Uday Srinivas",
+   "shortName": "Uday Srinivas",
+   "aliases": [
+    "Tangella Uday Srinivas",
+    "Uday Srinivas Tangella",
+    "Uday Srinivas",
+    "Tangella Uday",
+    "Kakinada MP Uday"
+   ],
+   "native_aliases": [
+    "తంగెళ్ళ ఉదయ్ శ్రీనివాస్",
+    "ఉదయ్ శ్రీనివాస్",
+    "ఎంపీ ఉదయ్"
+   ],
+   "role": "MP, Kakinada (Lok Sabha)",
+   "constituency": "Kakinada",
+   "party": "JSP",
+   "house": "parliament"
+  },
+  {
+   "id": "balineni-srinivasa-reddy",
+   "name": "Balineni Srinivasa Reddy",
+   "shortName": "Balineni Srinivasa Reddy",
+   "aliases": [
+    "Balineni Srinivasa Reddy",
+    "Balineni",
+    "Balineni Vasu"
+   ],
+   "native_aliases": [
+    "బాలినేని శ్రీనివాసరెడ్డి",
+    "బాలినేని",
+    "బాలినేని వాసు"
+   ],
+   "role": "Former minister (YSRCP); joined JSP Sep 2024; Ongole leader",
+   "constituency": "",
+   "party": "JSP"
+  },
+  {
+   "id": "samineni-udaya-bhanu",
+   "name": "Samineni Udaya Bhanu",
+   "shortName": "Samineni Udaya Bhanu",
+   "aliases": [
+    "Samineni Udaya Bhanu",
+    "Udaya Bhanu"
+   ],
+   "native_aliases": [
+    "సామినేని ఉదయభాను"
+   ],
+   "role": "Former Jaggayyapeta MLA (YSRCP); joined JSP 2024",
+   "constituency": "",
+   "party": "JSP"
+  },
+  {
+   "id": "kilari-venkata-rosaiah",
+   "name": "Kilari Venkata Rosaiah",
+   "shortName": "Kilari Rosaiah",
+   "aliases": [
+    "Kilari Venkata Rosaiah",
+    "Kilari Rosaiah"
+   ],
+   "native_aliases": [
+    "కిలారి రోశయ్య",
+    "కిలారి వెంకట రోశయ్య"
+   ],
+   "role": "Former Ponnur MLA (YSRCP); joined JSP 2024",
+   "constituency": "",
+   "party": "JSP"
+  },
+  {
+   "id": "pendem-dorababu",
+   "name": "Pendem Dorababu",
+   "shortName": "Pendem Dorababu",
+   "aliases": [
+    "Pendem Dorababu"
+   ],
+   "native_aliases": [
+    "పెండెం దొరబాబు"
+   ],
+   "role": "Former Pithapuram MLA (YSRCP, 2019); joined JSP; rival of TDP's SVSN Varma in Pithapuram",
+   "constituency": "",
+   "party": "JSP"
+  },
+  {
+   "id": "mla-palakonda",
+   "name": "Nimmaka Jaya Krishna",
+   "shortName": "Nimmaka Jaya Krishna",
+   "aliases": [
+    "Nimmaka Jaya Krishna"
+   ],
+   "native_aliases": [
+    "నిమ్మక జయకృష్ణ"
+   ],
+   "role": "MLA",
+   "constituency": "Palakonda",
+   "party": "JSP"
+  },
+  {
+   "id": "mla-nellimarla",
+   "name": "Lokam Naga Madhavi",
+   "shortName": "Lokam Naga Madhavi",
+   "aliases": [
+    "Lokam Naga Madhavi"
+   ],
+   "native_aliases": [
+    "లోకం నాగ మాధవి"
+   ],
+   "role": "MLA; JSP chief whip in the Assembly (Jul 2024)",
+   "constituency": "Nellimarla",
+   "party": "JSP"
+  },
+  {
+   "id": "mla-visakhapatnam-south",
+   "name": "Vamsi Krishna Srinivasa Yadav",
+   "shortName": "Vamsi Krishna Srinivasa Yadav",
+   "aliases": [
+    "Vamsi Krishna Srinivasa Yadav"
+   ],
+   "native_aliases": [
+    "వంశీకృష్ణ శ్రీనివాస్ యాదవ్"
+   ],
+   "role": "MLA; JSP legislature party secretary",
+   "constituency": "Visakhapatnam South",
+   "party": "JSP"
+  },
+  {
+   "id": "mla-anakapalli",
+   "name": "Konathala Ramakrishna",
+   "shortName": "Konathala Ramakrishna",
+   "aliases": [
+    "Konathala Ramakrishna"
+   ],
+   "native_aliases": [
+    "కొణతాల రామకృష్ణ"
+   ],
+   "role": "MLA; former minister",
+   "constituency": "Anakapalle",
+   "party": "JSP"
+  },
+  {
+   "id": "mla-pendurthi",
+   "name": "Panchakarla Ramesh Babu",
+   "shortName": "Panchakarla Ramesh Babu",
+   "aliases": [
+    "Panchakarla Ramesh Babu"
+   ],
+   "native_aliases": [
+    "పంచకర్ల రమేష్ బాబు"
+   ],
+   "role": "MLA",
+   "constituency": "Pendurthi",
+   "party": "JSP"
+  },
+  {
+   "id": "mla-yelamanchili",
+   "name": "Sundarapu Vijay Kumar",
+   "shortName": "Sundarapu Vijay Kumar",
+   "aliases": [
+    "Sundarapu Vijay Kumar"
+   ],
+   "native_aliases": [
+    "సుందరపు విజయ్ కుమార్"
+   ],
+   "role": "MLA",
+   "constituency": "Elamanchili",
+   "party": "JSP"
+  },
+  {
+   "id": "mla-kakinada-rural",
+   "name": "Pantham Venkateswara Rao (Nanaji)",
+   "shortName": "Pantham Venkateswara Rao",
+   "aliases": [
+    "Pantham Venkateswara Rao",
+    "Pantham Nanaji",
+    "Nanaji"
+   ],
+   "native_aliases": [
+    "పంతం నానాజీ",
+    "పంతం వెంకటేశ్వరరావు"
+   ],
+   "role": "MLA; JSP spokesperson",
+   "constituency": "Kakinada Rural",
+   "party": "JSP"
+  },
+  {
+   "id": "mla-razole",
+   "name": "Deva Varaprasad",
+   "shortName": "Deva Varaprasad",
+   "aliases": [
+    "Deva Varaprasad"
+   ],
+   "native_aliases": [
+    "దేవ వరప్రసాద్"
+   ],
+   "role": "MLA; JSP legislature party secretary",
+   "constituency": "Razole",
+   "party": "JSP"
+  },
+  {
+   "id": "mla-p-gannavaram",
+   "name": "Giddi Satyanarayana",
+   "shortName": "Giddi Satyanarayana",
+   "aliases": [
+    "Giddi Satyanarayana"
+   ],
+   "native_aliases": [
+    "గిడ్డి సత్యనారాయణ"
+   ],
+   "role": "MLA",
+   "constituency": "P. Gannavaram",
+   "party": "JSP"
+  },
+  {
+   "id": "mla-rajanagaram",
+   "name": "Bathula Balaramakrishna",
+   "shortName": "Bathula Balaramakrishna",
+   "aliases": [
+    "Bathula Balaramakrishna"
+   ],
+   "native_aliases": [
+    "బత్తుల బలరామకృష్ణ"
+   ],
+   "role": "MLA",
+   "constituency": "Rajanagaram",
+   "party": "JSP"
+  },
+  {
+   "id": "mla-narasapuram",
+   "name": "Bommidi Narayana Nayakar",
+   "shortName": "Bommidi Narayana Nayakar",
+   "aliases": [
+    "Bommidi Narayana Nayakar"
+   ],
+   "native_aliases": [
+    "బొమ్మిడి నారాయణ నాయకర్"
+   ],
+   "role": "MLA; Government whip",
+   "constituency": "Narasapuram",
+   "party": "JSP"
+  },
+  {
+   "id": "mla-bhimavaram",
+   "name": "Pulaparthi Ramanjaneyulu",
+   "shortName": "Pulaparthi Ramanjaneyulu",
+   "aliases": [
+    "Pulaparthi Ramanjaneyulu"
+   ],
+   "native_aliases": [
+    "పులపర్తి రామాంజనేయులు"
+   ],
+   "role": "MLA; JSP legislature party treasurer",
+   "constituency": "Bhimavaram",
+   "party": "JSP"
+  },
+  {
+   "id": "mla-tadepalligudem",
+   "name": "Bolisetti Srinivas",
+   "shortName": "Bolisetti Srinivas",
+   "aliases": [
+    "Bolisetti Srinivas"
+   ],
+   "native_aliases": [
+    "బొలిశెట్టి శ్రీనివాస్"
+   ],
+   "role": "MLA; Government whip",
+   "constituency": "Tadepalligudem",
+   "party": "JSP"
+  },
+  {
+   "id": "mla-unguturu",
+   "name": "Patsamatla Dharmaraju",
+   "shortName": "Patsamatla Dharmaraju",
+   "aliases": [
+    "Patsamatla Dharmaraju"
+   ],
+   "native_aliases": [
+    "పత్సమట్ల ధర్మరాజు"
+   ],
+   "role": "MLA",
+   "constituency": "Unguturu",
+   "party": "JSP"
+  },
+  {
+   "id": "mla-polavaram",
+   "name": "Chirri Balaraju",
+   "shortName": "Chirri Balaraju",
+   "aliases": [
+    "Chirri Balaraju"
+   ],
+   "native_aliases": [
+    "చిర్రి బాలరాజు"
+   ],
+   "role": "MLA",
+   "constituency": "Polavaram",
+   "party": "JSP"
+  },
+  {
+   "id": "mla-avanigadda",
+   "name": "Mandali Buddha Prasad",
+   "shortName": "Mandali Buddha Prasad",
+   "aliases": [
+    "Mandali Buddha Prasad"
+   ],
+   "native_aliases": [
+    "మండలి బుద్ధ ప్రసాద్"
+   ],
+   "role": "MLA; former Deputy Speaker; on the Panel of Speakers",
+   "constituency": "Avanigadda",
+   "party": "JSP"
+  },
+  {
+   "id": "mla-railway-kodur",
+   "name": "Arava Sreedhar",
+   "shortName": "Arava Sreedhar",
+   "aliases": [
+    "Arava Sreedhar"
+   ],
+   "native_aliases": [
+    "అరవ శ్రీధర్"
+   ],
+   "role": "MLA; Government whip",
+   "constituency": "Kodur",
+   "party": "JSP"
+  },
+  {
+   "id": "mla-tirupati",
+   "name": "Arani Srinivasulu",
+   "shortName": "Arani Srinivasulu",
+   "aliases": [
+    "Arani Srinivasulu"
+   ],
+   "native_aliases": [
+    "ఆరణి శ్రీనివాసులు"
+   ],
+   "role": "MLA",
+   "constituency": "Tirupati",
+   "party": "JSP"
+  },
+  {
+   "id": "palla-srinivasa-rao",
+   "name": "Palla Srinivasa Rao",
+   "shortName": "Palla Srinivasa Rao",
+   "aliases": [
+    "Palla Srinivasa Rao",
+    "Palla Srinivas Rao",
+    "Palla Srinivasa Rao Yadav",
+    "TDP state president Palla"
+   ],
+   "native_aliases": [
+    "పల్లా శ్రీనివాసరావు",
+    "పల్లా శ్రీనివాస రావు",
+    "టీడీపీ రాష్ట్ర అధ్యక్షుడు పల్లా"
+   ],
+   "role": "TDP Andhra Pradesh state president (since Jun 2024; reappointed Apr 2026); MLA",
+   "constituency": "Gajuwaka",
+   "party": "TDP"
+  },
+  {
+   "id": "k-ram-mohan-naidu",
+   "name": "Kinjarapu Ram Mohan Naidu",
+   "shortName": "Ram Mohan Naidu",
+   "aliases": [
+    "Ram Mohan Naidu",
+    "K. Ram Mohan Naidu",
+    "Kinjarapu Ram Mohan Naidu",
+    "Rammohan Naidu",
+    "Civil Aviation Minister Ram Mohan Naidu"
+   ],
+   "native_aliases": [
+    "రామ్మోహన్ నాయుడు",
+    "కింజరాపు రామ్మోహన్ నాయుడు",
+    "కేంద్ర మంత్రి రామ్మోహన్ నాయుడు"
+   ],
+   "role": "Union Cabinet Minister of Civil Aviation; MP, Srikakulam; TDP National General Secretary",
+   "constituency": "Srikakulam",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "chandra-sekhar-pemmasani",
+   "name": "Dr. Chandra Sekhar Pemmasani",
+   "shortName": "Pemmasani",
+   "aliases": [
+    "Pemmasani Chandra Sekhar",
+    "Chandra Sekhar Pemmasani",
+    "Pemmasani",
+    "Dr Pemmasani"
+   ],
+   "native_aliases": [
+    "పెమ్మసాని చంద్రశేఖర్",
+    "పెమ్మసాని"
+   ],
+   "role": "Union Minister of State, Rural Development and Communications; MP, Guntur",
+   "constituency": "Guntur",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "svsn-varma",
+   "name": "S. V. S. N. Varma",
+   "shortName": "SVSN Varma",
+   "aliases": [
+    "SVSN Varma",
+    "S.V.S.N. Varma",
+    "Varma Pithapuram"
+   ],
+   "native_aliases": [
+    "ఎస్వీఎస్ఎన్ వర్మ"
+   ],
+   "role": "Former Pithapuram MLA (TDP); stood aside for Pawan Kalyan in 2024; removed as TDP Pithapuram in-charge (May 2026) after clashes with JSP",
+   "constituency": "",
+   "party": "TDP"
+  },
+  {
+   "id": "nandamuri-balakrishna",
+   "name": "Nandamuri Balakrishna",
+   "shortName": "Balakrishna",
+   "aliases": [
+    "Nandamuri Balakrishna",
+    "Balakrishna",
+    "Balayya",
+    "NBK",
+    "Balayya Babu"
+   ],
+   "native_aliases": [
+    "నందమూరి బాలకృష్ణ",
+    "బాలకృష్ణ",
+    "బాలయ్య"
+   ],
+   "role": "MLA; film actor; brother-in-law of CM Naidu, father-in-law of Lokesh",
+   "constituency": "Hindupur",
+   "party": "TDP"
+  },
+  {
+   "id": "gv-anjaneyulu",
+   "name": "G. V. Anjaneyulu",
+   "shortName": "GV Anjaneyulu",
+   "aliases": [
+    "GV Anjaneyulu",
+    "G. V. Anjaneyulu"
+   ],
+   "native_aliases": [
+    "జీవీ ఆంజనేయులు"
+   ],
+   "role": "Government Chief Whip, AP Assembly; MLA",
+   "constituency": "Vinukonda",
+   "party": "TDP"
+  },
+  {
+   "id": "pvn-madhav",
+   "name": "P. V. N. Madhav",
+   "shortName": "PVN Madhav",
+   "aliases": [
+    "PVN Madhav",
+    "P.V.N. Madhav",
+    "BJP state president Madhav"
+   ],
+   "native_aliases": [
+    "పీవీఎన్ మాధవ్",
+    "పి.వి.ఎన్.మాధవ్"
+   ],
+   "role": "BJP Andhra Pradesh state president (since 1 Jul 2025); former MLC",
+   "constituency": "",
+   "party": "BJP"
+  },
+  {
+   "id": "daggubati-purandeswari",
+   "name": "Daggubati Purandeswari",
+   "shortName": "Purandeswari",
+   "aliases": [
+    "Purandeswari",
+    "D. Purandeswari",
+    "Daggubati Purandeswari"
+   ],
+   "native_aliases": [
+    "పురంధేశ్వరి",
+    "దగ్గుబాటి పురంధేశ్వరి"
+   ],
+   "role": "MP, Rajahmundry; former BJP AP state president (2023-25); daughter of NTR",
+   "constituency": "Rajahmundry",
+   "party": "BJP",
+   "house": "parliament"
+  },
+  {
+   "id": "bhupathiraju-srinivasa-varma",
+   "name": "Bhupathiraju Srinivasa Varma",
+   "shortName": "Srinivasa Varma",
+   "aliases": [
+    "Bhupathiraju Srinivasa Varma",
+    "Bhupathi Raju Srinivasa Varma",
+    "Srinivasa Varma",
+    "B. Srinivasa Varma",
+    "Srinivas Varma"
+   ],
+   "native_aliases": [
+    "భూపతిరాజు శ్రీనివాసవర్మ",
+    "శ్రీనివాస వర్మ"
+   ],
+   "role": "Union Minister of State, Heavy Industries & Steel; MP, Narasapuram",
+   "constituency": "Narasapuram",
+   "party": "BJP",
+   "house": "parliament"
+  },
+  {
+   "id": "cm-ramesh",
+   "name": "C. M. Ramesh",
+   "shortName": "CM Ramesh",
+   "aliases": [
+    "CM Ramesh",
+    "C.M. Ramesh",
+    "Chinthakunta Munuswamy Ramesh"
+   ],
+   "native_aliases": [
+    "సీఎం రమేష్",
+    "సీ.ఎం.రమేష్"
+   ],
+   "role": "MP, Anakapalle",
+   "constituency": "Anakapalli",
+   "party": "BJP",
+   "house": "parliament"
+  },
+  {
+   "id": "somu-veerraju",
+   "name": "Somu Veerraju",
+   "shortName": "Somu Veerraju",
+   "aliases": [
+    "Somu Veerraju",
+    "Somu Veerraju BJP"
+   ],
+   "native_aliases": [
+    "సోము వీర్రాజు"
+   ],
+   "role": "MLC; former BJP AP state president",
+   "constituency": "",
+   "party": "BJP"
+  },
+  {
+   "id": "vishnu-kumar-raju",
+   "name": "Penmetsa Vishnu Kumar Raju",
+   "shortName": "Vishnu Kumar Raju",
+   "aliases": [
+    "Vishnu Kumar Raju",
+    "P. Vishnu Kumar Raju"
+   ],
+   "native_aliases": [
+    "విష్ణుకుమార్ రాజు"
+   ],
+   "role": "BJP floor leader, AP Assembly; MLA",
+   "constituency": "Visakhapatnam North",
+   "party": "BJP"
+  }
+ ],
+ "opposition": [
+  {
+   "id": "ys-jagan-mohan-reddy",
+   "name": "Y. S. Jagan Mohan Reddy",
+   "shortName": "YS Jagan",
+   "aliases": [
+    "YS Jagan",
+    "Jagan",
+    "Jagan Mohan Reddy",
+    "Y.S. Jagan Mohan Reddy",
+    "YS Jagan Mohan Reddy",
+    "YSJ",
+    "Jagan Reddy",
+    "Jaganmohan Reddy",
+    "Former CM Jagan",
+    "Ex-CM Jagan",
+    "YSRCP chief Jagan",
+    "Jagan Anna",
+    "Jagananna"
+   ],
+   "native_aliases": [
+    "జగన్",
+    "వైఎస్ జగన్",
+    "వై.ఎస్. జగన్",
+    "జగన్ మోహన్ రెడ్డి",
+    "జగన్మోహన్ రెడ్డి",
+    "వైఎస్ జగన్ మోహన్ రెడ్డి",
+    "వై.ఎస్. జగన్మోహన్ రెడ్డి",
+    "మాజీ సీఎం జగన్",
+    "జగనన్న",
+    "జగన్ రెడ్డి"
+   ],
+   "role": "YSRCP president; MLA; former CM (2019-24). NOT Leader of Opposition: the Speaker refused LoP status (11 of 175 seats, short of the 10% norm); YSRCP boycotts the Assembly over it",
+   "constituency": "Pulivendla",
+   "party": "YSRCP"
+  },
+  {
+   "id": "botcha-satyanarayana",
+   "name": "Botcha Satyanarayana",
+   "shortName": "Botcha Satyanarayana",
+   "aliases": [
+    "Botcha Satyanarayana",
+    "Botsa Satyanarayana",
+    "Botcha",
+    "Botsa",
+    "LoP Botcha"
+   ],
+   "native_aliases": [
+    "బొత్స సత్యనారాయణ",
+    "బొత్స",
+    "మండలి ప్రతిపక్ష నేత బొత్స"
+   ],
+   "role": "Leader of Opposition, AP Legislative Council (since 22 Aug 2024); MLC; former minister",
+   "constituency": "",
+   "party": "YSRCP"
+  },
+  {
+   "id": "peddireddy-ramachandra-reddy",
+   "name": "Peddireddy Ramachandra Reddy",
+   "shortName": "Peddireddy",
+   "aliases": [
+    "Peddireddy Ramachandra Reddy",
+    "Peddi Reddy",
+    "Peddireddy Ramachandra"
+   ],
+   "native_aliases": [
+    "పెద్దిరెడ్డి రామచంద్రారెడ్డి"
+   ],
+   "role": "MLA; former minister; YSRCP strongman in Chittoor",
+   "constituency": "Punganur",
+   "party": "YSRCP"
+  },
+  {
+   "id": "sajjala-ramakrishna-reddy",
+   "name": "Sajjala Ramakrishna Reddy",
+   "shortName": "Sajjala",
+   "aliases": [
+    "Sajjala Ramakrishna Reddy",
+    "Sajjala",
+    "SRKR"
+   ],
+   "native_aliases": [
+    "సజ్జల రామకృష్ణారెడ్డి",
+    "సజ్జల"
+   ],
+   "role": "YSRCP State Coordinator; former government adviser",
+   "constituency": "",
+   "party": "YSRCP"
+  },
+  {
+   "id": "ambati-rambabu",
+   "name": "Ambati Rambabu",
+   "shortName": "Ambati Rambabu",
+   "aliases": [
+    "Ambati Rambabu"
+   ],
+   "native_aliases": [
+    "అంబటి రాంబాబు"
+   ],
+   "role": "YSRCP state official spokesperson; former Water Resources minister",
+   "constituency": "",
+   "party": "YSRCP"
+  },
+  {
+   "id": "kodali-nani",
+   "name": "Kodali Sri Venkateswara Rao (Nani)",
+   "shortName": "Kodali Nani",
+   "aliases": [
+    "Kodali Nani",
+    "Kodali Venkateswara Rao",
+    "Kodali"
+   ],
+   "native_aliases": [
+    "కొడాలి నాని",
+    "కొడాలి"
+   ],
+   "role": "Former minister; YSRCP Gudivada leader (lost 2024)",
+   "constituency": "",
+   "party": "YSRCP"
+  },
+  {
+   "id": "perni-nani",
+   "name": "Perni Venkataramaiah (Nani)",
+   "shortName": "Perni Nani",
+   "aliases": [
+    "Perni Nani",
+    "Perni Venkataramaiah",
+    "Perni Venkatramaiah"
+   ],
+   "native_aliases": [
+    "పేర్ని నాని",
+    "పేర్ని వెంకటరామయ్య"
+   ],
+   "role": "YSRCP Krishna district president; former I&PR and Transport minister",
+   "constituency": "",
+   "party": "YSRCP"
+  },
+  {
+   "id": "rk-roja",
+   "name": "R. K. Roja (Roja Selvamani)",
+   "shortName": "Roja",
+   "aliases": [
+    "RK Roja",
+    "Roja Selvamani",
+    "R. K. Roja",
+    "Former minister Roja"
+   ],
+   "native_aliases": [
+    "ఆర్కే రోజా",
+    "రోజా సెల్వమణి"
+   ],
+   "role": "Former Tourism minister; YSRCP leader (lost Nagari 2024); long-time Pawan Kalyan critic",
+   "constituency": "",
+   "party": "YSRCP"
+  },
+  {
+   "id": "vanga-geetha",
+   "name": "Vanga Geetha",
+   "shortName": "Vanga Geetha",
+   "aliases": [
+    "Vanga Geetha",
+    "Vanga Geetha Viswanath",
+    "Vanga Gita"
+   ],
+   "native_aliases": [
+    "వంగా గీత",
+    "వంగ గీత"
+   ],
+   "role": "Former MP (Kakinada); YSRCP candidate who lost Pithapuram to Pawan Kalyan in 2024; reported active again in Pithapuram",
+   "constituency": "",
+   "party": "YSRCP"
+  },
+  {
+   "id": "yv-subba-reddy",
+   "name": "Y. V. Subba Reddy",
+   "shortName": "YV Subba Reddy",
+   "aliases": [
+    "YV Subba Reddy",
+    "Y.V. Subba Reddy",
+    "Subba Reddy"
+   ],
+   "native_aliases": [
+    "వైవీ సుబ్బారెడ్డి",
+    "వై.వి.సుబ్బారెడ్డి"
+   ],
+   "role": "Rajya Sabha MP; YSRCP parliamentary party leader; former TTD chairman; Jagan's uncle",
+   "constituency": "",
+   "party": "YSRCP",
+   "house": "parliament"
+  },
+  {
+   "id": "gudivada-amarnath",
+   "name": "Gudivada Amarnath",
+   "shortName": "Gudivada Amarnath",
+   "aliases": [
+    "Gudivada Amarnath"
+   ],
+   "native_aliases": [
+    "గుడివాడ అమర్నాథ్"
+   ],
+   "role": "YSRCP Anakapalli district president; former Industries & IT minister",
+   "constituency": "",
+   "party": "YSRCP"
+  },
+  {
+   "id": "chevireddy-bhaskar-reddy",
+   "name": "Chevireddy Bhaskar Reddy",
+   "shortName": "Chevireddy",
+   "aliases": [
+    "Chevireddy Bhaskar Reddy",
+    "Chevireddy"
+   ],
+   "native_aliases": [
+    "చెవిరెడ్డి భాస్కర్ రెడ్డి",
+    "చెవిరెడ్డి"
+   ],
+   "role": "YSRCP general secretary; former MLA; arrested in the liquor-policy case (2025)",
+   "constituency": "",
+   "party": "YSRCP"
+  },
+  {
+   "id": "kakani-govardhan-reddy",
+   "name": "Kakani Govardhan Reddy",
+   "shortName": "Kakani Govardhan Reddy",
+   "aliases": [
+    "Kakani Govardhan Reddy",
+    "Kakani"
+   ],
+   "native_aliases": [
+    "కాకాణి గోవర్ధన్ రెడ్డి",
+    "కాకాణి"
+   ],
+   "role": "Former minister; YSRCP Nellore leader",
+   "constituency": "",
+   "party": "YSRCP"
+  },
+  {
+   "id": "ys-sharmila",
+   "name": "Y. S. Sharmila",
+   "shortName": "YS Sharmila",
+   "aliases": [
+    "YS Sharmila",
+    "Y.S. Sharmila",
+    "Sharmila",
+    "Sharmila Reddy",
+    "APCC chief Sharmila"
+   ],
+   "native_aliases": [
+    "షర్మిల",
+    "వైఎస్ షర్మిల",
+    "వై.ఎస్. షర్మిల",
+    "షర్మిలారెడ్డి"
+   ],
+   "role": "President, Andhra Pradesh Congress Committee (since Jan 2024); Jagan's sister. Reports (Sep 2026) of her absence from party work; no successor named",
+   "constituency": "",
+   "party": "INC"
+  },
+  {
+   "id": "mastan-vali",
+   "name": "Shaik Mastan Vali",
+   "shortName": "Mastan Vali",
+   "aliases": [
+    "Mastan Vali",
+    "Shaik Mastan Vali",
+    "S. Mastan Vali"
+   ],
+   "native_aliases": [
+    "మస్తాన్ వలీ",
+    "షేక్ మస్తాన్ వలీ"
+   ],
+   "role": "Working President, APCC; former MLA",
+   "constituency": "",
+   "party": "INC"
+  },
+  {
+   "id": "koyye-moshenu-raju",
+   "name": "Koyye Moshenu Raju",
+   "shortName": "Moshenu Raju",
+   "aliases": [
+    "Koyye Moshenu Raju",
+    "Moshenu Raju",
+    "Council Chairman Moshenu Raju",
+    "Chairman Moshenu Raju"
+   ],
+   "native_aliases": [
+    "కొయ్యే మోషేన్రాజు",
+    "కొయ్యే మోషేన్ రాజు",
+    "మోషేన్ రాజు",
+    "మండలి చైర్మన్ మోషేన్ రాజు"
+   ],
+   "role": "Chairman, AP Legislative Council (since 19 Nov 2021)",
+   "constituency": "",
+   "party": "YSRCP"
+  },
+  {
+   "id": "tumati-madhava-rao",
+   "name": "Tumati Madhava Rao",
+   "shortName": "Tumati Madhava Rao",
+   "aliases": [
+    "Tumati Madhava Rao",
+    "Council Deputy Chairman Madhava Rao"
+   ],
+   "native_aliases": [
+    "తూమాటి మాధవరావు"
+   ],
+   "role": "Deputy Chairman, AP Legislative Council (elected 19 Aug 2026 per Wikipedia; not independently confirmed)",
+   "constituency": "",
+   "party": "YSRCP"
+  },
+  {
+   "id": "vijayasai-reddy",
+   "name": "V. Vijayasai Reddy",
+   "shortName": "Vijayasai Reddy",
+   "aliases": [
+    "Vijayasai Reddy",
+    "Vijaya Sai Reddy",
+    "V. Vijayasai Reddy",
+    "Vijaysai Reddy"
+   ],
+   "native_aliases": [
+    "విజయసాయి రెడ్డి",
+    "విజయసాయిరెడ్డి"
+   ],
+   "role": "Founder, Parivartan Rajniti Party (launched 11 Nov 2026); quit YSRCP and the Rajya Sabha in Jan 2025",
+   "constituency": "",
+   "party": "PRP"
+  }
+ ],
+ "national_ally": [
+  {
+   "id": "narendra-modi",
+   "name": "Narendra Modi",
+   "shortName": "Modi",
+   "aliases": [
+    "Modi",
+    "Modi ji",
+    "PM Modi",
+    "Prime Minister Modi",
+    "Narendra Modi"
+   ],
+   "native_aliases": [
+    "మోదీ",
+    "మోడీ",
+    "ప్రధాని మోదీ",
+    "ప్రధాని మోడీ",
+    "నరేంద్ర మోదీ",
+    "నరేంద్ర మోడీ"
+   ],
+   "role": "Prime Minister of India",
+   "constituency": "",
+   "party": "BJP",
+   "scope": "national"
+  },
+  {
+   "id": "amit-shah",
+   "name": "Amit Shah",
+   "shortName": "Amit Shah",
+   "aliases": [
+    "Amit Shah",
+    "HM Shah",
+    "Home Minister Amit Shah"
+   ],
+   "native_aliases": [
+    "అమిత్ షా",
+    "కేంద్ర హోంమంత్రి అమిత్ షా"
+   ],
+   "role": "Union Home Minister",
+   "constituency": "",
+   "party": "BJP",
+   "scope": "national"
+  },
+  {
+   "id": "nitin-nabin",
+   "name": "Nitin Nabin",
+   "shortName": "Nitin Nabin",
+   "aliases": [
+    "Nitin Nabin",
+    "Nitin Naveen",
+    "BJP national president Nitin Nabin"
+   ],
+   "native_aliases": [
+    "నితిన్ నబిన్"
+   ],
+   "role": "BJP National President",
+   "constituency": "",
+   "party": "BJP",
+   "scope": "national"
+  }
+ ],
+ "national_opposition": [
+  {
+   "id": "rahul-gandhi",
+   "name": "Rahul Gandhi",
+   "shortName": "Rahul Gandhi",
+   "aliases": [
+    "Rahul Gandhi"
+   ],
+   "native_aliases": [
+    "రాహుల్ గాంధీ"
+   ],
+   "role": "Leader of Opposition, Lok Sabha; MP, Raebareli",
+   "constituency": "",
+   "party": "INC",
+   "scope": "national"
+  },
+  {
+   "id": "mallikarjun-kharge",
+   "name": "Mallikarjun Kharge",
+   "shortName": "Kharge",
+   "aliases": [
+    "Mallikarjun Kharge",
+    "Kharge",
+    "AICC president Kharge"
+   ],
+   "native_aliases": [
+    "మల్లికార్జున ఖర్గే",
+    "ఖర్గే"
+   ],
+   "role": "AICC President; Leader of Opposition, Rajya Sabha",
+   "constituency": "",
+   "party": "INC",
+   "scope": "national"
+  }
+ ],
+ "mps": [
+  {
+   "id": "mp-araku",
+   "name": "Gumma Thanuja Rani",
+   "shortName": "Gumma Thanuja Rani",
+   "aliases": [
+    "Thanuja Rani",
+    "Dr Gumma Thanuja Rani"
+   ],
+   "native_aliases": [
+    "గుమ్మా తనూజా రాణి",
+    "తనూజా రాణి"
+   ],
+   "role": "MP, Araku (Lok Sabha)",
+   "constituency": "Araku",
+   "party": "YSRCP",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-vizianagaram",
+   "name": "Kalisetti Appalanaidu",
+   "shortName": "Kalisetti Appalanaidu",
+   "aliases": [
+    "Appalanaidu Kalisetti",
+    "Kalisetti Appala Naidu"
+   ],
+   "native_aliases": [
+    "కలిశెట్టి అప్పలనాయుడు"
+   ],
+   "role": "MP, Vizianagaram (Lok Sabha)",
+   "constituency": "Vizianagaram",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-visakhapatnam",
+   "name": "Mathukumilli Sribharat",
+   "shortName": "Mathukumilli Sribharat",
+   "aliases": [
+    "Sribharat",
+    "M. Sribharat",
+    "Bharat Mathukumilli",
+    "Sri Bharat"
+   ],
+   "native_aliases": [
+    "మతుకుమిల్లి భరత్",
+    "శ్రీభరత్"
+   ],
+   "role": "MP, Visakhapatnam (Lok Sabha); GITAM president; Balakrishna's son-in-law",
+   "constituency": "Visakhapatnam",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-amalapuram",
+   "name": "G. M. Harish Balayogi",
+   "shortName": "G. M. Harish Balayogi",
+   "aliases": [
+    "Harish Balayogi",
+    "GM Harish Madhur",
+    "Ganti Harish Madhur"
+   ],
+   "native_aliases": [
+    "జి.ఎం. హరీష్",
+    "హరీష్ బాలయోగి"
+   ],
+   "role": "MP, Amalapuram (Lok Sabha); TDP Lok Sabha whip",
+   "constituency": "Amalapuram",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-eluru",
+   "name": "Putta Mahesh Kumar",
+   "shortName": "Putta Mahesh Kumar",
+   "aliases": [
+    "Putta Mahesh Kumar Yadav",
+    "Putta Mahesh"
+   ],
+   "native_aliases": [
+    "పుట్టా మహేష్ కుమార్"
+   ],
+   "role": "MP, Eluru (Lok Sabha); named in a drugs case (Apr 2026; denies)",
+   "constituency": "Eluru",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-vijayawada",
+   "name": "Kesineni Sivanath (Chinni)",
+   "shortName": "Kesineni Sivanath",
+   "aliases": [
+    "Kesineni Sivanath",
+    "Kesineni Chinni"
+   ],
+   "native_aliases": [
+    "కేశినేని శివనాథ్",
+    "కేశినేని చిన్ని"
+   ],
+   "role": "MP, Vijayawada (Lok Sabha)",
+   "constituency": "Vijayawada",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-narasaraopet",
+   "name": "Lavu Sri Krishna Devarayalu",
+   "shortName": "Lavu Sri Krishna Devarayalu",
+   "aliases": [
+    "Lavu Sri Krishna Devarayalu",
+    "Lavu Krishna Devarayalu"
+   ],
+   "native_aliases": [
+    "లావు శ్రీకృష్ణ దేవరాయలు"
+   ],
+   "role": "MP, Narasaraopet (Lok Sabha); TDP parliamentary party leader",
+   "constituency": "Narasaraopet",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-bapatla",
+   "name": "Tenneti Krishna Prasad",
+   "shortName": "Tenneti Krishna Prasad",
+   "aliases": [
+    "Krishna Prasad Tenneti",
+    "T. Krishna Prasad"
+   ],
+   "native_aliases": [
+    "తెన్నేటి కృష్ణప్రసాద్"
+   ],
+   "role": "MP, Bapatla (Lok Sabha); former IPS officer",
+   "constituency": "Bapatla",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-ongole",
+   "name": "Magunta Sreenivasulu Reddy",
+   "shortName": "Magunta Sreenivasulu Reddy",
+   "aliases": [
+    "Magunta Srinivasulu Reddy",
+    "Magunta"
+   ],
+   "native_aliases": [
+    "మాగుంట శ్రీనివాసులురెడ్డి"
+   ],
+   "role": "MP, Ongole (Lok Sabha)",
+   "constituency": "Ongole",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-nandyal",
+   "name": "Byreddy Shabari",
+   "shortName": "Byreddy Shabari",
+   "aliases": [
+    "Byreddy Shabari",
+    "Dr Byreddy Shabari"
+   ],
+   "native_aliases": [
+    "బైరెడ్డి శబరి"
+   ],
+   "role": "MP, Nandyal (Lok Sabha); TDP National General Secretary",
+   "constituency": "Nandyal",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-kurnool",
+   "name": "Bastipati Nagaraju",
+   "shortName": "Bastipati Nagaraju",
+   "aliases": [
+    "Bastipati Nagaraju Panchalingala",
+    "Nagaraju Bastipati"
+   ],
+   "native_aliases": [
+    "బస్తిపాటి నాగరాజు"
+   ],
+   "role": "MP, Kurnool (Lok Sabha)",
+   "constituency": "Kurnool",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-anantapur",
+   "name": "Ambica G. Lakshminarayana Valmiki",
+   "shortName": "Ambica G. Lakshminarayana Valmiki",
+   "aliases": [
+    "Ambika Lakshminarayana",
+    "Ambica Lakshminarayana Valmiki"
+   ],
+   "native_aliases": [
+    "అంబికా లక్ష్మీనారాయణ"
+   ],
+   "role": "MP, Anantapur (Lok Sabha)",
+   "constituency": "Anantapur",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-hindupur",
+   "name": "B. K. Parthasarathi",
+   "shortName": "B. K. Parthasarathi",
+   "aliases": [
+    "BK Parthasarathi",
+    "B.K. Parthasarathi"
+   ],
+   "native_aliases": [
+    "బి.కె. పార్థసారథి"
+   ],
+   "role": "MP, Hindupur (Lok Sabha)",
+   "constituency": "Hindupur",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-kadapa",
+   "name": "Y. S. Avinash Reddy",
+   "shortName": "Y. S. Avinash Reddy",
+   "aliases": [
+    "YS Avinash Reddy",
+    "Avinash Reddy"
+   ],
+   "native_aliases": [
+    "వైఎస్ అవినాష్ రెడ్డి",
+    "అవినాష్ రెడ్డి"
+   ],
+   "role": "MP, Kadapa (Lok Sabha); Jagan's cousin; accused in the Y.S. Vivekananda Reddy murder case (on bail)",
+   "constituency": "Kadapa",
+   "party": "YSRCP",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-nellore",
+   "name": "Vemireddy Prabhakar Reddy",
+   "shortName": "Vemireddy Prabhakar Reddy",
+   "aliases": [
+    "Vemireddy Prabhakar Reddy"
+   ],
+   "native_aliases": [
+    "వేమిరెడ్డి ప్రభాకరరెడ్డి"
+   ],
+   "role": "MP, Nellore (Lok Sabha)",
+   "constituency": "Nellore",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-tirupati",
+   "name": "Maddila Gurumoorthy",
+   "shortName": "Maddila Gurumoorthy",
+   "aliases": [
+    "Dr M Gurumoorthy",
+    "Gurumoorthy"
+   ],
+   "native_aliases": [
+    "మద్దిల గురుమూర్తి"
+   ],
+   "role": "MP, Tirupati (Lok Sabha)",
+   "constituency": "Tirupati",
+   "party": "YSRCP",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-rajampet",
+   "name": "P. V. Midhun Reddy",
+   "shortName": "P. V. Midhun Reddy",
+   "aliases": [
+    "Midhun Reddy",
+    "Mithun Reddy",
+    "PV Midhun Reddy",
+    "Peddireddy Midhun Reddy"
+   ],
+   "native_aliases": [
+    "మిథున్ రెడ్డి",
+    "మిధున్ రెడ్డి",
+    "పి.వి.మిధున్ రెడ్డి"
+   ],
+   "role": "MP, Rajampet (Lok Sabha); YSRCP Lok Sabha floor leader; arrested Jul 2025 in the liquor-policy case, bailed 30 Sep 2025; son of Peddireddy Ramachandra Reddy",
+   "constituency": "Rajampet",
+   "party": "YSRCP",
+   "house": "parliament"
+  },
+  {
+   "id": "mp-chittoor",
+   "name": "Daggumalla Prasada Rao",
+   "shortName": "Daggumalla Prasada Rao",
+   "aliases": [
+    "Daggumalla Prasada Rao"
+   ],
+   "native_aliases": [
+    "దగ్గుమళ్ళ ప్రసాదరావు"
+   ],
+   "role": "MP, Chittoor (Lok Sabha)",
+   "constituency": "Chittoor",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "rs-bhashyam-rama-krishna",
+   "name": "Bhashyam Rama Krishna",
+   "shortName": "Bhashyam Rama Krishna",
+   "aliases": [],
+   "native_aliases": [],
+   "role": "MP, Rajya Sabha (Andhra Pradesh); term 22 Jun 2026 - 21 Jun 2032",
+   "constituency": "",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "rs-sana-sathish-babu",
+   "name": "Sana Sathish Babu",
+   "shortName": "Sana Sathish Babu",
+   "aliases": [],
+   "native_aliases": [],
+   "role": "MP, Rajya Sabha (Andhra Pradesh); term 22 Jun 2026 - 21 Jun 2032 (re-elected)",
+   "constituency": "",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "rs-vijay-chintakayala",
+   "name": "Vijay Chintakayala",
+   "shortName": "Vijay Chintakayala",
+   "aliases": [],
+   "native_aliases": [],
+   "role": "MP, Rajya Sabha (Andhra Pradesh); term 22 Jun 2026 - 21 Jun 2032",
+   "constituency": "",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "rs-beeda-masthan-rao",
+   "name": "Beeda Masthan Rao",
+   "shortName": "Beeda Masthan Rao",
+   "aliases": [],
+   "native_aliases": [],
+   "role": "MP, Rajya Sabha (Andhra Pradesh); term 13 Dec 2024 - 21 Jun 2028 (re-elected after quitting YSRCP)",
+   "constituency": "",
+   "party": "TDP",
+   "house": "parliament"
+  },
+  {
+   "id": "rs-meda-raghunadha-reddy",
+   "name": "Meda Raghunadha Reddy",
+   "shortName": "Meda Raghunadha Reddy",
+   "aliases": [],
+   "native_aliases": [],
+   "role": "MP, Rajya Sabha (Andhra Pradesh); term 3 Apr 2024 - 2 Apr 2030",
+   "constituency": "",
+   "party": "YSRCP",
+   "house": "parliament"
+  },
+  {
+   "id": "rs-golla-babu-rao",
+   "name": "Golla Babu Rao",
+   "shortName": "Golla Babu Rao",
+   "aliases": [],
+   "native_aliases": [],
+   "role": "MP, Rajya Sabha (Andhra Pradesh); term 3 Apr 2024 - 2 Apr 2030",
+   "constituency": "",
+   "party": "YSRCP",
+   "house": "parliament"
+  },
+  {
+   "id": "rs-s-niranjan-reddy",
+   "name": "S. Niranjan Reddy",
+   "shortName": "S. Niranjan Reddy",
+   "aliases": [],
+   "native_aliases": [],
+   "role": "MP, Rajya Sabha (Andhra Pradesh); term 22 Jun 2022 - 21 Jun 2028",
+   "constituency": "",
+   "party": "YSRCP",
+   "house": "parliament"
+  },
+  {
+   "id": "rs-r-krishnaiah",
+   "name": "R. Krishnaiah",
+   "shortName": "R. Krishnaiah",
+   "aliases": [],
+   "native_aliases": [],
+   "role": "MP, Rajya Sabha (Andhra Pradesh); term 13 Dec 2024 - 21 Jun 2028 (re-elected after quitting YSRCP)",
+   "constituency": "",
+   "party": "BJP",
+   "house": "parliament"
+  },
+  {
+   "id": "rs-paka-venkata-satyanarayana",
+   "name": "Paka Venkata Satyanarayana",
+   "shortName": "Paka Venkata Satyanarayana",
+   "aliases": [],
+   "native_aliases": [],
+   "role": "MP, Rajya Sabha (Andhra Pradesh); term May 2025 - 21 Jun 2028 (Vijayasai Reddy's vacated seat)",
+   "constituency": "",
+   "party": "BJP",
+   "house": "parliament"
+  }
+ ]
+}

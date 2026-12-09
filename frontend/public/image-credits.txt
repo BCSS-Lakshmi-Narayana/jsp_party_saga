@@ -1,0 +1,11 @@
+JSP Political Watch - image credits (Wikimedia Commons unless noted; downloaded 2026-12-08)
+
+cm-portrait.jpg        Pawan Kalyan - photo supplied by the client team on 2026-12-09 (JSP stage backdrop), cropped square
+leader-portrait-2.jpg  Nadendla Manohar - "Nadendla Manohar Speaker Andhra Pradesh.jpg" by GPSatsangi, CC BY-SA 3.0 (cropped)
+party-logo.png/.svg    Jana Sena Party six-pointed star mark - original drawing for this deployment, no third-party artwork
+state-1.jpg            "Indrakeeladri and Prakasam Barrage from Tadepalli (01).jpg" by iMahesh, CC BY-SA 4.0 (cropped)
+state-2.jpg            "Tirumala 090615.jpg" by Nikhil B (Nikhilb239), CC BY-SA 4.0 (cropped)
+state-3.jpg            "Noon Time View at Ramakrishna Mission Beach.jpg" by Adityamadhav83, CC BY-SA 3.0 (cropped)
+state-4.jpg            "Rajahmundry bridges.jpg" by Radhika41, CC BY-SA 4.0 (cropped)
+
+Sources: https://commons.wikimedia.org/wiki/File:<file name above>

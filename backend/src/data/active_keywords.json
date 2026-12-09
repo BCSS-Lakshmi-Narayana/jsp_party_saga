@@ -1,0 +1,527 @@
+{
+  "_meta": {
+    "purpose": "The ACTIVE keyword set: the only keywords seed:keywords and seed:tracking write. Every active keyword is a paid platform search on every fetch cycle, so it holds ONLY terms people use when posting about Pawan Kalyan, the Jana Sena Party and its leaders (names, titles, jibes, controversies, his programmes). General AP / coalition / opposition terms live in \"reserve\".",
+    "client": "Jana Sena Party (JSP) / Deputy CM Pawan Kalyan, MLA Pithapuram. Coalition: TDP (CM N. Chandrababu Naidu) and BJP are allies; YSRCP (Y.S. Jagan Mohan Reddy) is the main opposition; INC (APCC, Y.S. Sharmila) is also opposition.",
+    "updated": "2026-12-09",
+    "research": "Live issues researched from Oct–Dec 2026 Andhra Pradesh news (The South First, Deccan Chronicle, Hans India, Telangana Today, The News Minute, Gulte, Great Andhra, NewsMeter). Evidence for each term is in tracking_keywords.json. Telugu forms are written without zero-width non-joiners (the press writes \"పవన్‌ కళ్యాణ్\" with U+200C; platform search ignores it).",
+    "review": "After 1-2 days, check per-keyword hit counts in the UI; replace terms that return nothing with reserve terms. Re-rank when the news cycle moves on (the local-body poll fallout dominates Nov–Dec 2026; the jobs-fraud case and Pithapuram rebels are the JSP-specific risks). | 2026-12-09 refresh: +17 trending/hashtag terms (job scam, chappal attack, Vizag hills, #PackageStarPK, #JSPGoons, #SeizeTheLiarPK, #CBNJungleRaj, #SadistChandrababu, #TDPGoons, MGNREGA arrears), -13 stale (0 recent hits or Telangana-noisy); evidence: 1,529 opposition X posts 25 Oct-9 Dec + news. | 2026-12-09: user asked for no place names and for troll/criticism coverage of Pawan Kalyan: +7 jibes, +13 troll hashtags, +3 live issues (each seen in the 25 Oct-9 Dec opposition X sample or in anti-PK YouTube titles); Pithapuram moved to reserve."
+  },
+  "groups": {
+    "pk_and_jsp_names": [
+      "Pawan Kalyan",
+      "పవన్ కళ్యాణ్",
+      "Deputy CM Pawan Kalyan",
+      "డిప్యూటీ సీఎం పవన్",
+      "జనసేనాని",
+      "Janasena",
+      "జనసేన",
+      "Jana Sena Party",
+      "జనసైనికులు",
+      "#JanaSena",
+      "#PawanKalyan",
+      "Nadendla Manohar",
+      "నాదెండ్ల మనోహర్",
+      "Kandula Durgesh"
+    ],
+    "attacks_on_pk_jsp": [
+      "Package Star",
+      "ప్యాకేజీ స్టార్",
+      "#PackageStarPK",
+      "దత్తపుత్రుడు",
+      "Pithapuram Peethadhipathi",
+      "#JSPGoons",
+      "#SeizeTheLiarPK",
+      "Jana Sena job scam",
+      "జనసేన 7 కోట్ల",
+      "Arava Sridhar",
+      "TDP Janasena rift",
+      "Janasena rebels",
+      "Jana Sena strike rate",
+      "మూడు పెళ్లిళ్లు",
+      "Pottula Senani",
+      "Unapologetic Sanathani",
+      "గుండున్న",
+      "దత్త పుత్ర",
+      "జనసేన సైకో",
+      "జనసేనకు సున్నా"
+    ],
+    "trending_controversies": [
+      "Kota Rukmini",
+      "కోట రుక్మిణి",
+      "Dharani Krishna",
+      "ధరణి కృష్ణ",
+      "Sundarapu Vijay Kumar",
+      "సుందరపు విజయ్ కుమార్",
+      "Vizag hills",
+      "విశాఖ కొండలు",
+      "కైరాన్",
+      "జనసేన నేతల కొట్లాట",
+      "వీరమహిళ"
+    ],
+    "pk_programmes_and_departments": [
+      "Palle Panduga",
+      "పల్లె పండుగ",
+      "Adavi Thalli Bata",
+      "Amarajeevi Jaladhara",
+      "ఉపాధి హామీ పవన్"
+    ],
+    "troll_hashtags": [
+      "#PKFailedDCM",
+      "#ShameOnPawanKalyan",
+      "#PawanKalyanFailed",
+      "#PawanKalyanExposed",
+      "#ScamsterPK",
+      "#PKTrolls",
+      "#JSPTrolls",
+      "#ShameOnJanasena",
+      "#JanaSenaFailed",
+      "#JaanSena",
+      "#JSPExposed",
+      "#JanaSenaDrama",
+      "#JanaSenaBetrayal"
+    ]
+  },
+  "reserve": {
+    "_note": "NOT seeded (seeds read only \"groups\"). Holds (a) criticism terms researched 2026-12-09 with too little volume for a paid search every cycle and (b) general AP / TDP / YSRCP / government terms removed because the active set targets Pawan Kalyan and JSP only.",
+    "keywords": [
+      {
+        "keyword": "Pawan Kalyan Vijay",
+        "target": "pk",
+        "kind": "slogan",
+        "evidence": "exact: 0 posts / 0 accounts in X corpus (0/0 since 25 Oct 2026); YT titles: 0. Comparison jibe with TN CM Joseph Vijay (TVK). ysj_45 7 Dec 'Pawan Kalyan is nothing in front of Vijay', 6 Dec 'Pawan can't even dream of delivering 10% of this in Tamil NADU'; YT Kaizer 8 Dec 'విజయ్‌ను చూసి నేర్చుకో గుండున్న | Pawan Kalyan Shocking Comments on CM Vijay'. Exact phrase rare; theme ~4 posts / 1 account."
+      },
+      {
+        "keyword": "#FakeEnvironmentalist",
+        "target": "pk",
+        "kind": "hashtag",
+        "evidence": "exact: 1 posts / 1 accounts in X corpus (1/1 since 25 Oct 2026); YT titles: 0. ysrcp_usa 9 Dec 2026 - attacks PK as Environment & Forests minister over Vizag hill levelling. Theme 'పర్యావరణ' 4 posts / 4 accounts since 25 Oct."
+      },
+      {
+        "keyword": "#JspHarmToSociety",
+        "target": "jsp_general",
+        "kind": "hashtag",
+        "evidence": "exact: 1 posts / 1 accounts in X corpus (1/1 since 25 Oct 2026); YT titles: 0. a_r_b_tweets 8 Dec 2026 on JSP state secretary posting a woman's private photos: 'Chi chi @JanaSenaParty party motham lucha party ye na'."
+      },
+      {
+        "keyword": "#TDPJSPScams",
+        "target": "jsp_general",
+        "kind": "hashtag",
+        "evidence": "exact: 1 posts / 1 accounts in X corpus (1/1 since 25 Oct 2026); YT titles: 0. rachamallu_siva 19 Nov 2026: 'డీఎస్సీ స్పోర్ట్స్ కోటాలో టీచర్ ఉద్యోగాల్ని అమ్ముకున్న నారా లోకేష్ .. ఏపీపీఎస్సీలో ఉద్యోగాలు ఇప్పిస్తామని కోట్లు వసూలు చేసిన పవన్ కళ్యాణ్ పార్టీ?'."
+      },
+      {
+        "keyword": "#JSPScams",
+        "target": "jsp_general",
+        "kind": "hashtag",
+        "evidence": "exact: 1 posts / 1 accounts in X corpus (1/1 since 25 Oct 2026); YT titles: 0. Seen once since 25 Oct (YSRCP account)."
+      },
+      {
+        "keyword": "ట్విట్టర్ స్పేస్",
+        "target": "jsp_general",
+        "kind": "controversy",
+        "evidence": "exact: 1 posts / 1 accounts in X corpus (1/1 since 25 Oct 2026); YT titles: 0. X-Space abuse of Jagan's family (mid-Nov 2026): rachamallu_siva 17 Nov 'జనసేన, టీడీపీ కార్యకర్తలు 350 మంది ట్విట్టర్‌ స్పేస్‌ద్వారా మీ గురించి, మీ వదినగారి గురించి... తిడితే'; jagun_ys 1 Dec 'మొన్న స్పేస్ లో జగన్ అన్న కుటుంబం మీద...'. News: Deccan Chronicle 'Poojitha questions coalition leaders' silence over alleged online abuse' (Nov 2026)."
+      },
+      {
+        "keyword": "ఫ్యాన్ గాలి",
+        "target": "jsp_general",
+        "kind": "slogan",
+        "evidence": "exact: 2 posts / 1 accounts in X corpus (2/1 since 25 Oct 2026); YT titles: 0. Fan (YSRCP symbol) vs Glass (JSP symbol) jibe after panchayat polls: imyanamala 29 Nov 2026 'ఫ్యాన్ గాలి ముందు గ్లాస్ గాలిలో కలిసిపోయింది! రెండో విడత పంచాయతీ ఎన్నికల్లోనూ జనసేన సినిమా అట్టర్ ఫ్లాప్!'. Generic phrase on its own; pair with జనసేన/గ్లాస్ in matching."
+      },
+      {
+        "keyword": "Subhashini",
+        "target": "jsp_general",
+        "kind": "controversy",
+        "evidence": "exact: 7 posts / 3 accounts in X corpus (7/3 since 25 Oct 2026); YT titles: 0. JSP state secretary (@SUBHASHINIjsp) blamed for posting Dharani Krishna's private photos, 8-9 Dec 2026: a_r_b_tweets 8 Dec 'ఆడదానివే నువ్వు @SUBHASHINIjsp'; strictlyasking 8 Dec 'జనసేన పార్టీ రాష్ట్ర కార్యదర్శి హోదాలో ఉండి, ఇతరుల వ్యక్తిగత ఫొటోలను...'. Counts are mostly @-mentions of the handle; spike likely short-lived."
+      },
+      {
+        "keyword": "కోటరీ",
+        "target": "pk",
+        "kind": "controversy",
+        "evidence": "exact: 2 posts / 2 accounts in X corpus (2/2 since 25 Oct 2026); YT titles: 0. 'Coterie around PK' framing: telugufeedsite 7 Dec 2026 'పవన్ కళ్యాణ్ చుట్టూ కోట రుక్మిణి కోటరీ'; generic word alone - only useful as a match term with పవన్."
+      },
+      {
+        "keyword": "కళ్యాణం శ్రీనివాసరావు",
+        "target": "jsp_general",
+        "kind": "controversy",
+        "evidence": "exact: 1 posts / 1 accounts in X corpus (1/1 since 25 Oct 2026); YT titles: 0. Named by Dharani Krishna as watching her alleged custodial torture: nazir28 3 Dec 2026 'నన్ను కొడుతుంటే కళ్యాణం శ్రీనివాసరావు వీడియోలో చూశారు... శ్రీనివాసరావు, రుక్మిణి పోలీసులకు చెప్పారు'. News: The South First 20 Nov 2026 (NHRC complaint). Only 1 post."
+      },
+      {
+        "keyword": "దేవాదాయ శాఖలో ఉద్యోగాలు",
+        "target": "jsp_general",
+        "kind": "controversy",
+        "evidence": "exact: 1 posts / 1 accounts in X corpus (1/1 since 25 Oct 2026); YT titles: 0. Second jobs-scam charge (Endowments dept, Jul 2026): imyanamala 29 Nov 2026 '2026 జూలైలోనే దేవాదాయ శాఖలో జనసేన కీలక వ్యక్తులు చేసిన ఉద్యోగాల కుంభకోణం...'. 1 post; not verified in news."
+      },
+      {
+        "keyword": "కోట వినూత",
+        "target": "jsp_general",
+        "kind": "controversy",
+        "evidence": "exact: 1 posts / 1 accounts in X corpus (1/1 since 25 Oct 2026); YT titles: 0. Srikalahasti JSP leader (driver-murder case) in YSRCP 'JSP women-safety' lists: rj_4_all 8 Dec 2026 'కోట వినూత — డ్రైవర్ హత్య'; devendrareddyg 26 Nov 'జనసేన వీరమహిళ కోటా వినూత'. Theme 'వినూత' 6 posts / 6 accounts since 25 Oct."
+      },
+      {
+        "keyword": "జానీ మాస్టర్",
+        "target": "jsp_general",
+        "kind": "controversy",
+        "evidence": "exact: 1 posts / 1 accounts in X corpus (1/1 since 25 Oct 2026); YT titles: 0. POCSO case of JSP-linked choreographer, recycled in 'JSP Women Empowerment' lists: rj_4_all 8 Dec 2026 'జానీ మాస్టర్ POCSO'."
+      },
+      {
+        "keyword": "లాజర్ బాబు",
+        "target": "jsp_general",
+        "kind": "controversy",
+        "evidence": "exact: 2 posts / 2 accounts in X corpus (2/2 since 25 Oct 2026); YT titles: 0. Pithapuram municipal chairman; his faction vs vice-chairman Bojja Dorababu clashed at CMRF cheque distribution, 9 Dec 2026: sakshinews 9 Dec 'ఫొటో కోసం పొట్టు పొట్టు కొట్టుకున్న జనసేన నేతలు... మున్సిపల్ ఛైర్మన్ లాజర్ బాబు VS వైస్ ఛైర్మన్ బొజ్జ దొరబాబు'; telugufeedsite 9 Dec (variant లాజరు బాబు). YT Sakshi TV Live/Politics 9 Dec, 4 titles 'పిఠాపురంలో జనసేన నేతల కొట్లాట'."
+      },
+      {
+        "keyword": "బొజ్జ దొరబాబు",
+        "target": "jsp_general",
+        "kind": "controversy",
+        "evidence": "exact: 2 posts / 2 accounts in X corpus (2/2 since 25 Oct 2026); YT titles: 0. Same Pithapuram clash (9 Dec 2026). News: Deccan Chronicle 'Tension during Pithapuram Vice-Chairperson Poll; Bojja Wins Unanimously' and 'Jana Sena workers clash' (Nov-Dec 2026; JSP workers allegedly beat a supporter of Kakinada MP Uday Srinivas)."
+      },
+      {
+        "keyword": "పంచదార్ల గ్రావెల్",
+        "target": "jsp_mla",
+        "kind": "controversy",
+        "evidence": "exact: 2 posts / 1 accounts in X corpus (2/1 since 25 Oct 2026); YT titles: 0. Yelamanchili JSP MLA Sundarapu Vijay Kumar chappal incident (4 Dec 2026): anithareddyatp 4 Dec 'పంచదార్ల‌ గ్రావెల్ దొంగకు ఎంపీపీ పదవి కట్టబెట్టారని ఆగ్రహం' (2 posts / 1 account). News: Deccan Chronicle 4 Dec 2026."
+      },
+      {
+        "keyword": "బొమ్మిడి నాయకర్",
+        "target": "jsp_mla",
+        "kind": "controversy",
+        "evidence": "exact: 1 posts / 1 accounts in X corpus (1/1 since 25 Oct 2026); YT titles: 0. Narasapuram JSP MLA Bommidi Narayana Nayakar: jagun_ys 28 Nov 2026 'జనసేన ఎమ్మెల్యే బొమ్మిడి నాయకర్ ఇలాగే చెలరేగిపోయి వైయస్ఆర్ సీపీ కార్యకర్తలపై దాడిచేసి...' #JSPGoons #PKFailedDCM. 1 post; not verified in news."
+      },
+      {
+        "keyword": "అద్దేపల్లి సౌజన్య",
+        "target": "jsp_general",
+        "kind": "controversy",
+        "evidence": "exact: 1 posts / 1 accounts in X corpus (1/1 since 25 Oct 2026); YT titles: 0. Narsipatnam municipal vice-chair poll: telugufeedsite 9 Dec 2026 'మున్సిపల్ వైస్ చైర్మన్ ఎన్నికలో జనసేన అభ్యర్థి అద్దేపల్లి సౌజన్యకు మద్దతు తెల‌ప‌ని టీడీపీ'. TDP-JSP rift item, 1 post."
+      },
+      {
+        "keyword": "రేషన్ మాఫియా",
+        "target": "nadendla",
+        "kind": "department_issue",
+        "evidence": "exact: 2 posts / 2 accounts in X corpus (1/1 since 25 Oct 2026); YT titles: 0. Civil Supplies (Nadendla Manohar's dept) attack routed at PK: ysj_45 7 Dec 2026 'కూటమి నేతల రేషన్ మాఫియాపై పవన్ ఎందుకు మౌనంగా ఉన్నారు? #SeizeTheLierPK'. 2 posts / 2 accounts all-time; Nadendla named in only 1-2 posts."
+      },
+      {
+        "keyword": "493 కోట్ల",
+        "target": "pk",
+        "kind": "department_issue",
+        "evidence": "exact: 1 posts / 1 accounts in X corpus (1/1 since 25 Oct 2026); YT titles: 0. MGNREGA wage arrears under PK's Rural Development: imyanamala 24 Nov 2026 'ఏడున్నావ్ #PawanKalyan గారు? ... రూ.493 కోట్ల మేర ఉపాధి హామీ కూలీల వేతనాలు పెండింగ్‌లో'. News: ANI/Asianet Newsable (24 Nov) 'YSRCP demands immediate payment of 493 crore in unpaid wage arrears' (Vennapusa Ravindra Reddy). Number is a match aid, not a search term on its own."
+      },
+      {
+        "keyword": "MGNREGA wages Andhra",
+        "target": "pk",
+        "kind": "department_issue",
+        "evidence": "exact: 0 posts / 0 accounts in X corpus (0/0 since 25 Oct 2026); YT titles: 0. English form of the same issue; news: ANI/Asianet (24 Nov 2026, Rs 493 cr); Deccan Chronicle 'YSRC slams coalition for NREGS arrears' (Rs 820 cr, says PK 'lacked control and understanding of NREGS'). Corpus: 'MGNREGA' 1 post (older)."
+      },
+      {
+        "keyword": "Visakha data centers",
+        "target": "pk",
+        "kind": "department_issue",
+        "evidence": "exact: 0 posts / 0 accounts in X corpus (0/0 since 25 Oct 2026); YT titles: 1. YT Sakshi TV Politics 9 Dec 2026: 'Jada Sravan Fires On Pawan Kalyan And Yellow Media Over Visakha Data Centers | 601 Acres Adani Deal' and '...Nara Lokesh And Pawan Kalyan Over 600 Acres Land Deal'. 0 'Adani' in X corpus; theme 'data center' 3/3."
+      },
+      {
+        "keyword": "Rushikonda mining",
+        "target": "pk",
+        "kind": "department_issue",
+        "evidence": "exact: 0 posts / 0 accounts in X corpus (0/0 since 25 Oct 2026); YT titles: 1. YT YT18 8 Dec 2026 'Jada Sravan Satires on Pawan Kalyan about Rushikonda Mining'. Caution: రుషికొండ (6 posts / 4 accounts) is mostly the Jagan-palace argument, so bare 'Rushikonda' would pull YSRCP-defence noise."
+      },
+      {
+        "keyword": "చప్పట్లు",
+        "target": "pk",
+        "kind": "slogan",
+        "evidence": "exact: 4 posts / 3 accounts in X corpus (4/3 since 25 Oct 2026); YT titles: 0. 'PK claps while hills are destroyed' line, 9 Dec 2026: ysrcp_usa 'లోకేష్ కొండలన్నీ కూల్చేస్తుంటే.. అవి చూసి పవన్ కళ్యాణ్ చప్పట్లు కొడుతున్నాడు'. Generic word - match-only with పవన్."
+      },
+      {
+        "keyword": "జనసేన వీర మహిళ",
+        "target": "jsp_general",
+        "kind": "controversy",
+        "evidence": "Veera Mahila private-photos row (8-9 Dec 2026); only 2 posts / 1 account in the exact form on recheck"
+      },
+      {
+        "keyword": "Chandrababu Naidu",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "చంద్రబాబు",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Nara Lokesh",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "YS Jagan",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "జగన్",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "YSRCP",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "వైసీపీ",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "కూటమి ప్రభుత్వం",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Super Six flop",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "సూపర్ సిక్స్ ఫ్లాప్",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Red Book",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "రెడ్ బుక్",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Mega DSC scam",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Amaravati secretariat cost",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Nara mark election",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Aadabidda Nidhi",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "ఆడబిడ్డ నిధి",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "నిరుద్యోగ భృతి",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "#CBNJungleRaj",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "#SadistChandrababu",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "#TDPGoons",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Super Six",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "సూపర్ సిక్స్",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Talliki Vandanam",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "తల్లికి వందనం",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Annadata Sukhibhava",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Stree Shakti",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "NTR Bharosa pension",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Goddali party",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "గొడ్డలి పార్టీ",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "AP liquor scam",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Jagan London",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Vennupotu Dinam",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "వెన్నుపోటు దినం",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "SVSN Varma",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "ఉప్పాడ",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Amaravati",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "అమరావతి",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Polavaram",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "విశాఖ ఉక్కు",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Tirupati laddu",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "AP local body elections",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Jal Jeevan Mission Andhra",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "elephant attack Andhra",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "ఏనుగుల దాడి",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "#SaveVizag",
+        "target": "not_jsp_specific",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: active keywords must target Pawan Kalyan / JSP only; general AP, TDP, YSRCP and government terms pull unrelated data."
+      },
+      {
+        "keyword": "Pithapuram",
+        "target": "place",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: no place names as search keywords (posts are located by the geo tagger instead)."
+      },
+      {
+        "keyword": "పిఠాపురం",
+        "target": "place",
+        "kind": "moved_out",
+        "evidence": "Removed from active 2026-12-09 at the user's request: no place names as search keywords (posts are located by the geo tagger instead)."
+      }
+    ]
+  }
+}

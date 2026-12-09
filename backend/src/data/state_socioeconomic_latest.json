@@ -1,0 +1,82 @@
+{
+  "_meta": {
+    "description": "Andhra Pradesh statewide labour-market indicators from the Periodic Labour Force Survey (PLFS) Annual Report July 2023 - June 2024, Appendix-A state tables. All rates are in per cent, usual status (ps+ss), age 15 years and above, rural+urban, unless a field name says otherwise.",
+    "source": "NSO/MoSPI, Annual Report PLFS 2023-24 (July 2023 - June 2024), Andhra Pradesh rows: Table 16 (LFPR, 15+) PDF p.125; Table 16 (LFPR 15-29) PDF p.123; Table 17 (WPR, 15+) PDF p.130; Table 17 (WPR 15-29) PDF p.128; Table 18 (UR 15+) PDF p.135; Table 18 (UR 15-29) PDF p.133; Table 27 (industry by NIC-2008 section, rural+urban persons) PDF p.237; Table 35 (non-agricultural workers by enterprise type) PDF pp.276, 279, 282; Table 32 (UR, current weekly status, 15+) PDF p.260. Extracted from the PDF text on 2026-12-08; the Goa row on the same pages matches the published Goa file, as a check on page and column alignment.",
+    "source_url": "https://www.mospi.gov.in/sites/default/files/publication_reports/AnnualReport_PLFS2023-24L2.pdf",
+    "vintage": "2023-24",
+    "definition": "Usual status (principal status + subsidiary status, ps+ss), persons aged 15 years and above. Youth = age 15-29, same definition.",
+    "granularity": "statewide",
+    "granularity_note": "The PLFS annual report publishes state-level estimates only. Andhra Pradesh's sample is reasonably large (Table 35 lists 3,817 sampled non-agricultural workers: 1,643 rural, 2,174 urban), but the sub-group rates (female, youth, urban female) still carry sampling error. MoSPI released a separate district-level PLFS press note on 17 Sep 2026 (https://www.mospi.gov.in/uploads/latestReleases/latest_release_1789723473975_48f4df72-a0d8-462a-bda5-7bdf84bb1704_PLFS_district_PressNote_1709.2026.pdf); it has not been read or used here. Use the Census 2011 file for district contrasts.",
+    "why_not_newer": "PLFS moved to a calendar-year design in 2025, and no July 2024 - June 2025 annual report exists. The Annual Report PLFS 2025 (Jan-Dec 2025, released 2026-03-26/27) is the newest annual release, but its state tables were not retrieved; the MoSPI press note (https://www.mospi.gov.in/uploads/latestReleases/latest_release_1774607827733_3e8964a9-268b-4cc9-ad65-cfc8a9e32f08_Press_note_AR_PLFS_2025_23032025_V2.1_26032026_final.pdf) has no state figures. MoSPI says 2025 estimates are not strictly comparable with the earlier annual reports. See latest_headline_2025.",
+    "cross_check": "Press reports of '4.1% in 2023-24' for Andhra Pradesh (e.g. The News Mill, 20 Jul 2026) match the usual-status 15+ rate here (Table 18: 4.1). The current-weekly-status rate for the same year is 8.0 (Table 32), roughly double: much of AP's unemployment is seasonal."
+  },
+  "statewide": {
+    "labour_force_participation_rate": 60.2,
+    "lfpr_male": 76.7,
+    "lfpr_female": 44.8,
+    "work_participation_rate": 57.8,
+    "wpr_male": 73.4,
+    "wpr_female": 43.1,
+    "lfpr_rural": 64.2,
+    "lfpr_urban": 51.3,
+    "sector_employment": {
+      "agriculture": 46.28,
+      "manufacturing_and_industry": 10.53,
+      "construction": 11.42,
+      "services": 31.78,
+      "_note": "% of usually working persons (ps+ss), all ages, rural+urban (Table 27). agriculture = NIC section A; manufacturing_and_industry = B mining 0.49 + C manufacturing 9.64 + D electricity 0.27 + E water/waste 0.13; construction = F; services = sections G-T summed (9.99 trade + 5.00 transport + 2.66 accommodation & food + 1.59 information & communication + 0.98 finance + 0.21 real estate + 0.42 professional + 0.47 administrative + 2.30 public admin + 2.74 education + 1.85 health + 0.25 arts + 2.19 other services + 1.13 households). The published sections add to 100.01 because of rounding."
+    },
+    "unemployment_rate": 4.1,
+    "unemployment_rural": 3.4,
+    "unemployment_urban": 5.9,
+    "unemployment_youth_15_29": 17.5,
+    "unemployment_female": 3.7,
+    "unemployment_male": 4.3,
+    "unemployment_female_urban": 6.9,
+    "informal_sector_rural": 74.8,
+    "informal_sector_urban": 69.4,
+    "_informal_note": "Share of non-agricultural workers (NIC divisions 05-99, ps+ss) in proprietary and partnership enterprises (Table 35). If employer's households (Table 35 column 8) are also counted as informal, rural becomes 75.5 (74.8 + 0.7) and urban 73.3 (69.4 + 3.9); rural+urban is 72.4, or 74.5 with employer's households. This measures the informal SECTOR, not informal employment.",
+    "extra": {
+      "unemployment_female_rural": 2.9,
+      "unemployment_male_rural": 3.8,
+      "unemployment_male_urban": 5.5,
+      "lfpr_male_rural": 77.9,
+      "lfpr_female_rural": 51.2,
+      "lfpr_male_urban": 73.9,
+      "lfpr_female_urban": 30.2,
+      "wpr_rural": 62.0,
+      "wpr_urban": 48.2,
+      "youth_15_29": {
+        "unemployment_rate": 17.5,
+        "unemployment_male": 16.4,
+        "unemployment_female": 19.7,
+        "unemployment_rural": 15.5,
+        "unemployment_urban": 22.7,
+        "unemployment_female_urban": 29.1,
+        "lfpr": 45.6,
+        "wpr": 37.7,
+        "_note": "Table 18, Table 16 and Table 17 (age 15-29, ps+ss). All-India youth UR for comparison: 10.2."
+      },
+      "unemployment_rate_cws_15plus": 8.0,
+      "unemployment_rate_cws_rural": 8.0,
+      "unemployment_rate_cws_urban": 8.0,
+      "all_india_unemployment_rate_15plus": 3.2,
+      "all_india_youth_unemployment_15_29": 10.2,
+      "sample_non_agri_workers": {
+        "rural": 1643,
+        "urban": 2174,
+        "total": 3817
+      }
+    }
+  },
+  "latest_headline_2025": {
+    "vintage": "Calendar year 2025 (PLFS Annual Report 2025, Jan-Dec 2025)",
+    "unemployment_rate": 4.2,
+    "unemployment_rural": 3.4,
+    "unemployment_urban": 6.2,
+    "unemployment_youth_15_29": 16.2,
+    "all_india_unemployment_rate_15plus": 3.1,
+    "all_india_youth_unemployment_15_29": 9.9,
+    "note": "The Andhra Pradesh figures (4.2% overall, 3.4% rural, 6.2% urban, 16.2% youth 15-29) come from press coverage of a Union labour ministry reply in Parliament citing the first annual PLFS report for 2025 (The News Mill, 20 Jul 2026: https://thenewsmill.com/?p=562513); the article does not state the definition (usual status assumed, as in the annual report headline). I did not check them against the report's state table. The all-India 3.1% and 9.9% come from the MoSPI press note. A separate quarterly (Jul-Sep 2025, current weekly status) figure of 8.2% for AP circulates in the press; it is a different measure and is not used here."
+  }
+}

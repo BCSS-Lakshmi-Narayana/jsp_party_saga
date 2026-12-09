@@ -1,0 +1,149 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# IDE and editors
+.idea/
+.vscode/
+frontend/.env
+backend/.env
+# Dependencies
+node_modules/
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Testing
+/coverage
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Production builds
+/build
+dist/
+dist
+
+
+
+*token.json*
+*credentials.json*
+
+# Logs and debug files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dump.rdb
+
+# System files
+.DS_Store
+*.pem
+
+# Python
+__pycache__/
+*pyc*
+venv/
+.venv/
+
+# Development tools
+chainlit.md
+.chainlit
+.ipynb_checkpoints/
+.ac
+
+# Deployment
+.vercel
+
+# Data and databases
+agenthub/agents/youtube/db
+
+# Archive files and large assets
+**/*.zip
+**/*.tar.gz
+**/*.tar
+**/*.tgz
+*.pack
+*.deb
+*.dylib
+
+# Build caches
+.cache/
+
+# Mobile development
+android-sdk/
+
+# Backend Scraper Artifacts
+backend/sessions/
+backend/logs/Blura-Engine-master/
+Blura-Engine-master/config.py
+Blura-Engine-master/.env.punjab
+Blura-Engine-master/*.env*
+
+# Logs
+*.log
+
+
+# Secrets / session artifacts
+x.com_cookies.txt
+*.cookies.txt
+.env.local
+.env.*.local
+
+# Karnataka — personal / scraped data, never commit
+# Voter rolls (names, EPIC ids, addresses) and their converted upload JSON
+backend/booths_excel/
+# Scraped posts/articles: review queues, labels, deletion backups
+backend/scripts/ka_reviews/**/*.json
+backend/scripts/ka_reviews/articles/
+backend/evaluation/
+backend/downloads/
+backend/BluGate_Provider_Endpoints.xlsx
+Blura-Engine/.env
+Blura-Engine/*.env*
+
+# Generated leader reports — rebuilt by npm run report:mh-leaders
+backend/reports/
+backend/.env.save
+
+# Label-normalisation backups (scraped post data) - never commit
+backups/
+# More voter rolls (names, EPIC ids) and their upload JSON - never commit
+backend/chikkodi_excel/
+backend/varuna_excel/
+
+# Local reports and counts snapshots (voter/booth data, counts) - never commit
+/reports/
+# Unrelated HTML export
+backend/BluVaani-*.html
+
+# ── Not part of JSP Political Watch (2026-12-09) ─────────────────────
+# Inherited from the other deployments this codebase was cloned through.
+# Kept on disk for reference, never pushed to the JSP repo.
+# Other clients' documents (Chhattisgarh, TDP/AP saga, KK saga, Maharashtra, Karnataka)
+SAGA_Chhattisgarh_*.docx
+ARCHITECTURE.md
+ARCHITECTURE.pdf
+PIPELINE_FORENSIC_ANALYSIS.md
+YOUTUBE_LIVE_CANONICAL_INTEGRATION_PLAN.md
+KKSAGA_MIGRATION.*
+docs/MH_ADVERSARY_HANDLES.md
+docs/SENTIMENT_ANALYSIS.md
+backend/scripts/ka_reviews/
+backend/scripts/review_tools/
+# Server operations runbook for every app on the shared box (host, SSH key
+# name, admin and per-app DB users) — infrastructure detail, not app code
+MONGODB_OPERATIONS.*
+# Another client's police brief and scraped-post review files (personal data)
+backend/DGP_Daily_Brief_*.pdf
+backend/scripts/incident_reviews/
+# Database dumps from another deployment (settings/policy exports)
+backend/data_export/
+backend/policy_mappings_export.json

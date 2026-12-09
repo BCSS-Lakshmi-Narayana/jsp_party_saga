@@ -1,0 +1,227 @@
+{
+  "srikakulam": [
+    "ICHCHAPURAM",
+    "PALASA",
+    "TEKKALI",
+    "PATHAPATNAM",
+    "SRIKAKULAM",
+    "AMADALAVALASA",
+    "NARASANNAPETA"
+  ],
+  "vizianagaram": [
+    "ETCHERLA",
+    "RAJAM",
+    "BOBBILI",
+    "CHEEPURUPALLI",
+    "GAJAPATHINAGARAM",
+    "NELLIMARLA",
+    "VIZIANAGARAM"
+  ],
+  "araku": [
+    "PALAKONDA",
+    "KURUPAM",
+    "PARVATHIPURAM",
+    "SALUR",
+    "ARAKU VALLEY",
+    "PADERU",
+    "RAMPACHODAVARAM"
+  ],
+  "visakhapatnam": [
+    "SRUNGAVARAPUKOTA",
+    "BHIMILI",
+    "VISAKHAPATNAM EAST",
+    "VISAKHAPATNAM SOUTH",
+    "VISAKHAPATNAM NORTH",
+    "VISAKHAPATNAM WEST",
+    "GAJUWAKA"
+  ],
+  "anakapalli": [
+    "CHODAVARAM",
+    "MADUGULA",
+    "ANAKAPALLE",
+    "PENDURTHI",
+    "ELAMANCHILI",
+    "PAYAKARAOPET",
+    "NARSIPATNAM"
+  ],
+  "kakinada": [
+    "TUNI",
+    "PRATHIPADU KAKINADA",
+    "PITHAPURAM",
+    "KAKINADA RURAL",
+    "PEDDAPURAM",
+    "KAKINADA CITY",
+    "JAGGAMPETA"
+  ],
+  "rajahmundry": [
+    "ANAPARTHY",
+    "RAJANAGARAM",
+    "RAJAHMUNDRY CITY",
+    "RAJAHMUNDRY RURAL",
+    "KOVVUR",
+    "NIDADAVOLE",
+    "GOPALAPURAM"
+  ],
+  "amalapuram": [
+    "RAMACHANDRAPURAM",
+    "MUMMIDIVARAM",
+    "AMALAPURAM",
+    "RAZOLE",
+    "P. GANNAVARAM",
+    "KOTHAPETA",
+    "MANDAPETA"
+  ],
+  "narasapuram": [
+    "ACHANTA",
+    "PALAKOLLU",
+    "NARASAPURAM",
+    "BHIMAVARAM",
+    "UNDI",
+    "TANUKU",
+    "TADEPALLIGUDEM"
+  ],
+  "eluru": [
+    "UNGUTURU",
+    "DENDULURU",
+    "ELURU",
+    "POLAVARAM",
+    "CHINTALAPUDI",
+    "NUZVID",
+    "KAIKALUR"
+  ],
+  "vijayawada": [
+    "TIRUVURU",
+    "VIJAYAWADA WEST",
+    "VIJAYAWADA CENTRAL",
+    "VIJAYAWADA EAST",
+    "MYLAVARAM",
+    "NANDIGAMA",
+    "JAGGAYYAPETA"
+  ],
+  "machilipatnam": [
+    "GANNAVARAM",
+    "GUDIVADA",
+    "PEDANA",
+    "MACHILIPATNAM",
+    "AVANIGADDA",
+    "PAMARRU",
+    "PENAMALURU"
+  ],
+  "narasaraopet": [
+    "PEDAKURAPADU",
+    "CHILAKALURIPET",
+    "NARASARAOPET",
+    "SATTENAPALLE",
+    "VINUKONDA",
+    "GURAJALA",
+    "MACHERLA"
+  ],
+  "guntur": [
+    "TADIKONDA",
+    "MANGALAGIRI",
+    "PONNURU",
+    "TENALI",
+    "PRATHIPADU GUNTUR",
+    "GUNTUR WEST",
+    "GUNTUR EAST"
+  ],
+  "bapatla": [
+    "VEMURU",
+    "REPALLE",
+    "BAPATLA",
+    "PARCHUR",
+    "ADDANKI",
+    "CHIRALA",
+    "SANTHANUTHALAPADU"
+  ],
+  "ongole": [
+    "YERRAGONDAPALEM",
+    "DARSI",
+    "ONGOLE",
+    "KONDAPI",
+    "MARKAPURAM",
+    "GIDDALUR",
+    "KANIGIRI"
+  ],
+  "nellore": [
+    "KANDUKUR",
+    "KAVALI",
+    "ATMAKUR",
+    "KOVUR",
+    "NELLORE CITY",
+    "NELLORE RURAL",
+    "UDAYAGIRI"
+  ],
+  "tirupati": [
+    "SARVEPALLI",
+    "GUDUR",
+    "SULLURPETA",
+    "VENKATAGIRI",
+    "TIRUPATI",
+    "SRIKALAHASTI",
+    "SATHYAVEDU"
+  ],
+  "kadapa": [
+    "BADVEL",
+    "KADAPA",
+    "PULIVENDLA",
+    "KAMALAPURAM",
+    "JAMMALAMADUGU",
+    "PRODDATUR",
+    "MYDUKUR"
+  ],
+  "rajampet": [
+    "RAJAMPET",
+    "KODUR",
+    "RAYACHOTI",
+    "THAMBALLAPALLE",
+    "PILERU",
+    "MADANAPALLE",
+    "PUNGANUR"
+  ],
+  "nandyal": [
+    "ALLAGADDA",
+    "SRISAILAM",
+    "NANDIKOTKUR",
+    "PANYAM",
+    "NANDYAL",
+    "BANAGANAPALLE",
+    "DHONE"
+  ],
+  "kurnool": [
+    "KURNOOL",
+    "PATTIKONDA",
+    "KODUMUR",
+    "YEMMIGANUR",
+    "MANTRALAYAM",
+    "ADONI",
+    "ALUR"
+  ],
+  "anantapur": [
+    "RAYADURG",
+    "URAVAKONDA",
+    "GUNTAKAL",
+    "TADIPATRI",
+    "SINGANAMALA",
+    "ANANTAPUR URBAN",
+    "KALYANDURG"
+  ],
+  "hindupur": [
+    "RAPTADU",
+    "MADAKASIRA",
+    "HINDUPUR",
+    "PENUKONDA",
+    "PUTTAPARTHI",
+    "DHARMAVARAM",
+    "KADIRI"
+  ],
+  "chittoor": [
+    "CHANDRAGIRI",
+    "NAGARI",
+    "GANGADHARA NELLORE",
+    "CHITTOOR",
+    "PUTHALAPATTU",
+    "PALAMANER",
+    "KUPPAM"
+  ]
+}

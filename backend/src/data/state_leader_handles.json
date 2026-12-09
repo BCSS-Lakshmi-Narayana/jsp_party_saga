@@ -1,0 +1,956 @@
+{
+  "_meta": {
+    "purpose": "Official social-media accounts of Andhra Pradesh leaders, parties and government bodies for JSP Political Watch. Merged into politicalData.js / politicalEntities.js so the sentiment pipeline recognises a leader when a post names the handle and when the leader/party is the AUTHOR. The client is the Jana Sena Party (JSP), a junior partner in the TDP-JSP-BJP (NDA) coalition government: jsp accounts are OWN voice; tdp and bjp are coalition allies (NOT own voice - see sources_list/voice_registry, which override them to neutral with camp \"ally\"); ysrcp and inc are opposition. NOTE: buildVoiceSets treats every `government` entry as owned - in AP the government is TDP-led, so ipr-ap / ap-police / governor-ap / ceo-andhra are overridden to neutral in voice_registry.json.",
+    "researched": "2026-12-08. Every X handle read directly via api.fxtwitter.com (public profile JSON: name, bio, followers, verification type); recent timelines read for the main party/leader accounts. Office-holders cross-checked against Wikipedia \"Fourth N. Chandrababu Naidu ministry\", \"16th Andhra Pradesh Assembly\", \"Andhra Pradesh Legislative Council\", \"List of Rajya Sabha members from Andhra Pradesh\" and news reports to 9 Nov 2026 (no reshuffle). Facebook/Instagram only where Wikidata or the verified X profile links them. YouTube channel ids read from the channel page.",
+    "status": "CONFIRMED = X government badge + matching bio, or bio naming the current office plus a large following consistent with the person; LIKELY = the profile's own bio names the person and a current/recent office, or the account is linked from a verified profile/official site. Accounts with tiny followings, empty bios or outdated offices are left out (see not_found); leave a field absent rather than guess.",
+    "keys": "people are keyed by the leader id in _staging/leaders.json (to be carried into politicalData.js); Lok Sabha MPs not curated elsewhere use 'mp-<seat>'; parties by party id (jsp, tdp, bjp, ysrcp, inc); 'government' holds non-person official accounts. The CM's Office (@AndhraPradeshCM) is filed under n-chandrababu-naidu and the Deputy CM's Office (@APDeputyCMO) under pawan-kalyan.",
+    "maintenance": "When a handle changes, edit it here with a source URL, then run `npm run test:sentiment`.",
+    "not_found": [
+      "N. M. D. Farooq (Law, Minority Welfare): @NMDFAROOK has an outdated bio (\"TDP Nandyal Incharge\") and 197 followers - left out.",
+      "Anam Ramanarayana Reddy (Endowments): @Anam_RNReddy bio is outdated (\"MLA, 122-Venkatagiri\") and 406 followers - left out.",
+      "Ponguru Narayana: @PonguruNarayana (834 followers, no posts) left out in favour of @Dr_NarayanaP.",
+      "Kollu Ravindra: @kollu_ravindra (61 followers, BC Welfare bio from 2014-19) and @kolluravindra (294, empty) are old - use @KolluROfficial.",
+      "Payyavula Keshav: @payyavulakeshav is a 23-follower empty account - left out.",
+      "Mandipalli Ramprasad Reddy: @MandipalliRam (56 followers, emoji bio) left out.",
+      "K. Raghu Rama Krishna Raju: Wikidata's @RaghuRaju_MP is now a hijacked gambling-spam account - never use.",
+      "Vanga Geetha: @Vanga_Geetha999 has an outdated \"MP\" bio and 168 followers - left out.",
+      "Y. S. Avinash Reddy: @ysavinashreddy does not exist; @YsAvinash is a fan club.",
+      "Y. V. Subba Reddy: no X account verified.",
+      "YouTube for @ncbn and @naralokesh: the channels found were not clearly official - left out.",
+      "No verified handles for: Tenneti Krishna Prasad (Bapatla), Magunta Sreenivasulu Reddy (Ongole), Bastipati Nagaraju (Kurnool), Ambica Lakshminarayana (Anantapur), B. K. Parthasarathi (Hindupur), Daggumalla Prasada Rao (Chittoor), Vemireddy Prabhakar Reddy (X), Koyye Moshenu Raju, Tumati Madhava Rao, Somu Veerraju, the 18 non-minister JSP MLAs, Rajya Sabha members other than Lingamaneni Ramesh."
+    ]
+  },
+  "people": {
+    "n-chandrababu-naidu": [
+      {
+        "platform": "x",
+        "handle": "ncbn",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/ncbn (read 2026-12-08); bio \"Chief Minister of Andhra Pradesh | Member of Legislative Assembly, Kuppam | President, Telugu Desam Party\"; 5,153,911 followers"
+      },
+      {
+        "platform": "x",
+        "handle": "AndhraPradeshCM",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/AndhraPradeshCM (read 2026-12-08); bio \"Office of the Chief Minister of Andhra Pradesh\"; 1,058,637 followers; X government badge",
+        "note": "CM's Office account (coalition government voice)"
+      }
+    ],
+    "pawan-kalyan": [
+      {
+        "platform": "x",
+        "handle": "PawanKalyan",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/PawanKalyan (read 2026-12-08); bio \"ఎలుగెత్తు,ఎదురించు,ఎన్నుకో .. JaiHind!\"; 6,133,893 followers",
+        "note": "Personal account; bio is the JSP slogan only (\"Raise your voice, resist, elect\"). Identity confirmed by 6.1M followers, X verification, Wikidata P2002 and @JanaSenaParty / @APDeputyCMO tagging it in every post"
+      },
+      {
+        "platform": "x",
+        "handle": "APDeputyCMO",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/APDeputyCMO (read 2026-12-08); bio \"Office of the Deputy CM of Andhra Pradesh, Sri Konidala Pawan Kalyan | Panchayat Raj, Rural Development and Rural Water Supply; Environment, Forests, Sci & Tech\"; 164,634 followers",
+        "note": "Deputy CM's Office account (JSP-run; posts the Deputy CM's departmental and party messaging)"
+      }
+    ],
+    "satya-kumar-yadav": [
+      {
+        "platform": "x",
+        "handle": "satyakumar_y",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/satyakumar_y (read 2026-12-08); bio \"Member @BJP4India | Minister for Health, Family Welfare & Medical Education, GoAP | MLA - Dharmavaram | Founder, NGO-@Sanskriti_Helps\"; 65,553 followers"
+      }
+    ],
+    "k-atchannaidu": [
+      {
+        "platform": "x",
+        "handle": "katchannaidu",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/katchannaidu (read 2026-12-08); bio \"Ex State President - Telugu Desam Party || MLA - Tekkali || Agriculture Minister.. Govt Of AndhraPradesh ||\"; 91,522 followers"
+      }
+    ],
+    "kollu-ravindra": [
+      {
+        "platform": "x",
+        "handle": "KolluROfficial",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/KolluROfficial (read 2026-12-08); bio \"Indian Politician | Mines, Geology & Excise Minister | MLA - Machilipatnam | Telugu Desam Party | #TDPTwitter\"; 37,680 followers"
+      },
+      {
+        "platform": "instagram",
+        "handle": "kollu_ravindra",
+        "status": "LIKELY",
+        "source": "website field of the verified X profile https://api.fxtwitter.com/KolluROfficial (read 2026-12-08)"
+      }
+    ],
+    "nadendla-manohar": [
+      {
+        "platform": "x",
+        "handle": "mnadendla",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/mnadendla (read 2026-12-08); bio \"Minister for Civil Supplies, Food and Consumer affairs Govt. of Andhra Pradesh, Chairman, Political Affairs Committee, JanaSena Party, MLA Tenali.\"; 147,787 followers"
+      }
+    ],
+    "ponguru-narayana": [
+      {
+        "platform": "x",
+        "handle": "Dr_NarayanaP",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/Dr_NarayanaP (read 2026-12-08); bio \"Nellore City MLA | AP Urban Development Minister | Schools, roads, cities | Founder, Narayana Educational Institutions\"; 5,344 followers"
+      }
+    ],
+    "vangalapudi-anitha": [
+      {
+        "platform": "x",
+        "handle": "Anitha_TDP",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/Anitha_TDP (read 2026-12-08); bio \"Home Minister, Andhra Pradesh || Politburo Member, TDP || President, Telugu Mahila (AP) || MLA - Payakaraopeta | https://t.me/VangalapudiAnitha\"; 106,387 followers"
+      }
+    ],
+    "nara-lokesh": [
+      {
+        "platform": "x",
+        "handle": "naralokesh",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/naralokesh (read 2026-12-08); bio \"National Working President, Telugu Desam Party | MLA, Mangalagiri | Minister in Andhra Pradesh Cabinet | Stanford MBA |#TDPTwitter🚲\"; 1,234,371 followers"
+      }
+    ],
+    "nimmala-rama-naidu": [
+      {
+        "platform": "x",
+        "handle": "RamanaiduTDP",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/RamanaiduTDP (read 2026-12-08); bio \"Minister for Water Resources, Government of Andhra Pradesh.\"; 66,498 followers"
+      }
+    ],
+    "payyavula-keshav": [
+      {
+        "platform": "x",
+        "handle": "PayyavulaOffl",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/PayyavulaOffl (read 2026-12-08); bio \"Politician Minister for Finance, Planning, Commercial Taxes and Legislative Affairs Government of Andhra Pradesh MLA - Uravakonda Constituency\"; 2,177 followers",
+        "note": "Small account; tagged as the AP Finance Minister by @nsitharamanoffc"
+      }
+    ],
+    "anagani-satya-prasad": [
+      {
+        "platform": "x",
+        "handle": "SatyaAnagani",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/SatyaAnagani (read 2026-12-08); bio \"Minister for Revenue, Registration & Stamps - Govt of Andhra Pradesh | MLA - Repalle Constituency | TDP Politburo Member | Follow @OfficeOfAnagani\"; 6,548 followers"
+      },
+      {
+        "platform": "x",
+        "handle": "OfficeOfAnagani",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/OfficeOfAnagani (read 2026-12-08); bio \"Office of @SatyaAnagani, Minister for Revenue, Registration & Stamps - Govt of Andhra Pradesh | MLA - Repalle Constituency | TDP State General Secretary, AP |\"; 304 followers",
+        "note": "Minister's office account"
+      }
+    ],
+    "kolusu-parthasarathy": [
+      {
+        "platform": "x",
+        "handle": "kpsarathyTDP",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/kpsarathyTDP (read 2026-12-08); bio \"Minister for Housing, Information & Public Relations Government of Andhra Pradesh | Telugu Desam Party MLA - Nuzvid Constituency\"; 2,005 followers"
+      }
+    ],
+    "dola-bala-veeranjaneya-swamy": [
+      {
+        "platform": "x",
+        "handle": "Drswamydola",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/Drswamydola (read 2026-12-08); bio \"Politician Member of Legislative Assembly, Kondapi Minister of Social Welfare, Disabled & Senior Citizen Welfare, Swarna Gramam & Swarna Wardu | TDP\"; 284 followers",
+        "note": "Small account (under 300 followers)"
+      }
+    ],
+    "gottipati-ravi-kumar": [
+      {
+        "platform": "x",
+        "handle": "ravi_gottipati",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/ravi_gottipati (read 2026-12-08); bio \"Indian Politician | Minister of Energy, Government of Andhra Pradesh | M.L.A from Addanki Assembly Constituency | Prakasam District | Telugu Desam Party\"; 34,665 followers"
+      },
+      {
+        "platform": "x",
+        "handle": "GottipatiOfc",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/GottipatiOfc (read 2026-12-08); bio \"Office Of Gottipati RaviKumar | Minister of Energy, Government of Andhra Pradesh | M.L.A from Addanki Assembly Constituency | Telugu Desam Party |\"; 558 followers",
+        "note": "Minister's office account"
+      }
+    ],
+    "kandula-durgesh": [
+      {
+        "platform": "x",
+        "handle": "kanduladurgesh",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/kanduladurgesh (read 2026-12-08); bio \"Minister For Tourism, Culture and Cinematography - Government of AP | Member of Legislative Assembly - Nidadavole Constituency | @JanaSenaParty @PawanKalyan\"; 23,218 followers"
+      }
+    ],
+    "gummadi-sandhya-rani": [
+      {
+        "platform": "x",
+        "handle": "GSandhyarani_",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/GSandhyarani_ (read 2026-12-08); bio \"Minister for Women and child welfare, Tribal welfare- Govt of Andhra Pradesh || MLA, Salur || TDP Politburo member|| Telugu Desam Party\"; 1,189 followers"
+      },
+      {
+        "platform": "instagram",
+        "handle": "gummidi_sandhyarani",
+        "status": "LIKELY",
+        "source": "website field of the verified X profile https://api.fxtwitter.com/GSandhyarani_ (read 2026-12-08)"
+      }
+    ],
+    "bc-janardhan-reddy": [
+      {
+        "platform": "x",
+        "handle": "bcjrofficial",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/bcjrofficial (read 2026-12-08); bio \"Politician | Minister for Roads & Buildings, Infrastructure & Investments, Govt. of Andhra Pradesh | M.L.A - Banaganapalle | Telugu Desam Party\"; 1,085 followers"
+      },
+      {
+        "platform": "x",
+        "handle": "bcj_reddy",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/bcj_reddy (read 2026-12-08); bio \"Politician | Minister for Roads & Buildings, Infrastructure and Investments, Government of Andhra Pradesh | M.L.A from బనగానపల్లె నియోజకవర్గం తెలుగుదేశంపార్టీ\"; 864 followers",
+        "note": "Second account with the same bio"
+      },
+      {
+        "platform": "facebook",
+        "handle": "BCJanardhanReddy",
+        "status": "LIKELY",
+        "source": "website field of the verified X profile https://api.fxtwitter.com/bcjrofficial (read 2026-12-08); also Wikidata (P2013 Facebook / P2003 Instagram), read 2026-12-08"
+      },
+      {
+        "platform": "instagram",
+        "handle": "bc.janardhan_reddy_official",
+        "status": "LIKELY",
+        "source": "Wikidata (P2013 Facebook / P2003 Instagram), read 2026-12-08"
+      }
+    ],
+    "tg-bharath": [
+      {
+        "platform": "x",
+        "handle": "tgbharath",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/tgbharath (read 2026-12-08); bio \"Andhra Pradesh Minister for Industries, commerce and Food Processing\"; 5,179 followers"
+      }
+    ],
+    "s-savitha": [
+      {
+        "platform": "x",
+        "handle": "MinisterSavitha",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/MinisterSavitha (read 2026-12-08); bio \"Official Account of Minister for BC Welfare, Economically Weaker Sections, Handlooms & Textiles, Govt of AP\"; 1,395 followers"
+      },
+      {
+        "platform": "x",
+        "handle": "SavithammaTDP",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/SavithammaTDP (read 2026-12-08); bio \"Official Account of Penukonda MLA || Minister for BC Welfare, Economically Weaker Sections Welfare, Handlooms and Textiles || Andhra Pradesh\"; 244 followers",
+        "note": "Penukonda MLA office account"
+      }
+    ],
+    "vasamsetti-subhash": [
+      {
+        "platform": "x",
+        "handle": "ministersubashv",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/ministersubashv (read 2026-12-08); bio \"Minister For Labour Factories and Boilers and Insurance Medical Services Andhra Pradesh | MLA- Ramachandrapuram Constituency |#TDPTwitter\"; 3,107 followers"
+      }
+    ],
+    "kondapalli-srinivas": [
+      {
+        "platform": "x",
+        "handle": "SKondapalliOffl",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/SKondapalliOffl (read 2026-12-08); bio \"Minister for MSME, SERP, and NRI Empowerment & Relations - Govt of Andhra Pradesh || MLA - Gajapathinagaram || Telugu Desam Party\"; 2,323 followers"
+      }
+    ],
+    "mandipalli-ramprasad-reddy": [
+      {
+        "platform": "x",
+        "handle": "RamuduM_RCT",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/RamuduM_RCT (read 2026-12-08); bio \"Indian Politician | Transport; Youth&Sports Minister of AP | MLA-Rayachoty | TDP Incharge | Telugu Desam Party | #TDPTwitter\"; 1,400 followers"
+      },
+      {
+        "platform": "x",
+        "handle": "ramprasadreddy_",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/ramprasadreddy_ (read 2026-12-08); bio \"Minister of Transport, Youth & Sports - Govt of Andhra Pradesh | MLA - Rayachoti Constituency | Telugu Desam Party\"; 542 followers"
+      }
+    ],
+    "ayyanna-patrudu": [
+      {
+        "platform": "x",
+        "handle": "AyyannaPatruduC",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/AyyannaPatruduC (read 2026-12-08); bio \"Speaker Of 16th AndhraPradesh Assembly ||MLA From Narsipatnam|| Former Minister- AP | TDP Politburo Member ||\"; 87,434 followers"
+      }
+    ],
+    "raghu-rama-krishna-raju": [
+      {
+        "platform": "x",
+        "handle": "KRaghuRaju",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/KRaghuRaju (read 2026-12-08); bio \"Deputy Speaker - Andhra Pradesh Legislative Assembly | MLA, Undi Constituency, Andhra Pradesh | Former Member of Parliament (Lok Sabha) | Telugu Desam Party\"; 127,610 followers",
+        "note": "Wikidata still lists @RaghuRaju_MP, which is now a hijacked gambling-spam account; do NOT use it"
+      }
+    ],
+    "botcha-satyanarayana": [
+      {
+        "platform": "x",
+        "handle": "BotchaBSN",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/BotchaBSN (read 2026-12-08); bio \"MLC, Opposition Leader, Andhra Pradesh Legislative Council. #YSRCP #BotchaSatyanarayana\"; 65,529 followers"
+      }
+    ],
+    "konidela-nagababu": [
+      {
+        "platform": "x",
+        "handle": "NagaBabuOffl",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/NagaBabuOffl (read 2026-12-08); bio \"Chairman - AP GREEN, Member of Legislative Council - Andhra Pradesh, General Secretary - Janasena Party\"; 397,682 followers"
+      },
+      {
+        "platform": "facebook",
+        "handle": "NagaBabuOfficial",
+        "status": "LIKELY",
+        "source": "Wikidata (P2013 Facebook / P2003 Instagram), read 2026-12-08"
+      }
+    ],
+    "ram-talluri": [
+      {
+        "platform": "x",
+        "handle": "itsRamTalluri",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/itsRamTalluri (read 2026-12-08); bio \"General Secretary of Janasena Party. Founder & Director at Lead IT Corp, Fly Zone Trampoline Park, and Ram Innovations,🎬 SRT Entertainments | 💡 Thought Leader\"; 20,446 followers"
+      }
+    ],
+    "lingamaneni-ramesh": [
+      {
+        "platform": "x",
+        "handle": "MPLingamaneni",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/MPLingamaneni (read 2026-12-08); bio \"Member of Parliament (Rajya Sabha),India | Andhra Pradesh | JanaSena Party\"; 1,400 followers",
+        "note": "New account (RS member since Jun 2026)"
+      }
+    ],
+    "vallabhaneni-balashowry": [
+      {
+        "platform": "x",
+        "handle": "VBalashowry",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/VBalashowry (read 2026-12-08); bio \"Member of Parliament, Machilipatnam Constituency, Andhra Pradesh. Chairperson: Standing Committee on Subordinate Legislation\"; 8,563 followers"
+      }
+    ],
+    "tangella-uday-srinivas": [
+      {
+        "platform": "x",
+        "handle": "tangella_uday",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/tangella_uday (read 2026-12-08); bio \"MEMBER OF PARLIAMENT, KAKINADA @JanaSenaParty Standing Committee on Transport, Tourism & Culture | Official Language | Coal & Mines\"; 7,376 followers"
+      }
+    ],
+    "balineni-srinivasa-reddy": [
+      {
+        "platform": "x",
+        "handle": "balineni_vasu",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/balineni_vasu (read 2026-12-08); bio \"Ex Minister 2009 & 2019 , Ex -MLA from Ongole Constituency 1999,2004,2009,2012,2019.\"; 37,479 followers"
+      }
+    ],
+    "palla-srinivasa-rao": [
+      {
+        "platform": "x",
+        "handle": "Pallasrinivas4u",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/Pallasrinivas4u (read 2026-12-08); bio \"AP State President @JaiTDP | MLA Gajuwaka | MBA & MTech in Structural Engineering, Andhra University\"; 17,061 followers"
+      },
+      {
+        "platform": "instagram",
+        "handle": "pallasrinivas4u",
+        "status": "LIKELY",
+        "source": "website field of the verified X profile https://api.fxtwitter.com/Pallasrinivas4u (read 2026-12-08)"
+      }
+    ],
+    "k-ram-mohan-naidu": [
+      {
+        "platform": "x",
+        "handle": "RamMNK",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/RamMNK (read 2026-12-08); bio \"Union Minister of Civil Aviation, Government of India || Member of 16, 17 & 18th Lok Sabha - Srikakulam, Andhra || National General Secretary, TDP.\"; 330,419 followers"
+      }
+    ],
+    "chandra-sekhar-pemmasani": [
+      {
+        "platform": "x",
+        "handle": "PemmasaniOnX",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/PemmasaniOnX (read 2026-12-08); bio \"Minister of State for Rural Development and Communications, Govt. of India | Member of Parliament, Guntur, Andhra Pradesh | Telugu Desam Party\"; 43,693 followers"
+      }
+    ],
+    "svsn-varma": [
+      {
+        "platform": "x",
+        "handle": "SVSN_Varma",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/SVSN_Varma (read 2026-12-08); bio \"Ex-MLA, Pithapuram Constituency\"; 8,910 followers"
+      },
+      {
+        "platform": "facebook",
+        "handle": "varma.svsn",
+        "status": "LIKELY",
+        "source": "website field of the verified X profile https://api.fxtwitter.com/SVSN_Varma (read 2026-12-08)"
+      }
+    ],
+    "pvn-madhav": [
+      {
+        "platform": "x",
+        "handle": "MadhavBJP",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/MadhavBJP (read 2026-12-08); bio \"State President, BJP - Andhra Pradesh l Ex MLC Uttarandhra | Nationalist | A proud Indian | #IndiaFirst\"; 12,038 followers"
+      },
+      {
+        "platform": "facebook",
+        "handle": "MadhavBJP",
+        "status": "LIKELY",
+        "source": "website field of the verified X profile https://api.fxtwitter.com/MadhavBJP (read 2026-12-08)"
+      }
+    ],
+    "daggubati-purandeswari": [
+      {
+        "platform": "x",
+        "handle": "PurandeswariBJP",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/PurandeswariBJP (read 2026-12-08); bio \"D/O N.T Rama Rao || Lok Sabha MP from Rajahmundry || Ex Cabinet Minister - MOS HRD, Commerce\"; 68,329 followers"
+      }
+    ],
+    "bhupathiraju-srinivasa-varma": [
+      {
+        "platform": "x",
+        "handle": "BjpVarma",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/BjpVarma (read 2026-12-08); bio \"Union Minister of State for Heavy Industries & Steel, Govt of India 🇮🇳 |Member of Parliament, Narasapuram Loksabha |BJP Andhra Pradesh State Secretary.\"; 4,362 followers; X government badge"
+      }
+    ],
+    "cm-ramesh": [
+      {
+        "platform": "x",
+        "handle": "CMRamesh_MP",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/CMRamesh_MP (read 2026-12-08); bio \"Member of Parliament, Anakapalle Lok Sabha | Karyakartha - BJP | MP - Rajya Sabha (2012-24)\"; 26,866 followers; X government badge"
+      },
+      {
+        "platform": "facebook",
+        "handle": "cmramesh",
+        "status": "LIKELY",
+        "source": "Wikidata (P2013 Facebook / P2003 Instagram), read 2026-12-08"
+      }
+    ],
+    "ys-jagan-mohan-reddy": [
+      {
+        "platform": "x",
+        "handle": "ysjagan",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/ysjagan (read 2026-12-08); bio \"President, YSR Congress Party\"; 2,797,255 followers"
+      },
+      {
+        "platform": "facebook",
+        "handle": "ysjagan",
+        "status": "LIKELY",
+        "source": "Wikidata (P2013 Facebook / P2003 Instagram), read 2026-12-08"
+      },
+      {
+        "platform": "instagram",
+        "handle": "ysjagan",
+        "status": "LIKELY",
+        "source": "Wikidata (P2013 Facebook / P2003 Instagram), read 2026-12-08"
+      }
+    ],
+    "sajjala-ramakrishna-reddy": [
+      {
+        "platform": "x",
+        "handle": "SRKRSajjala",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/SRKRSajjala (read 2026-12-08); bio \"State Coordinator, YSR Congress Party\"; 55,898 followers",
+        "note": "Posts rarely (13 own posts between Dec 2022 and Apr 2026)"
+      }
+    ],
+    "ambati-rambabu": [
+      {
+        "platform": "x",
+        "handle": "AmbatiRambabu",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/AmbatiRambabu (read 2026-12-08); bio \"EX- Minister , Water Resources||Ex-MLA - Sattenapalle || State’s official Spokesperson || YSR Congress Party\"; 128,320 followers"
+      },
+      {
+        "platform": "facebook",
+        "handle": "AmbatiOfficial",
+        "status": "LIKELY",
+        "source": "Wikidata (P2013 Facebook / P2003 Instagram), read 2026-12-08"
+      },
+      {
+        "platform": "instagram",
+        "handle": "iamambatirambabu",
+        "status": "LIKELY",
+        "source": "Wikidata (P2013 Facebook / P2003 Instagram), read 2026-12-08"
+      }
+    ],
+    "kodali-nani": [
+      {
+        "platform": "x",
+        "handle": "IamKodaliNani",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/IamKodaliNani (read 2026-12-08); bio \"YSRCP - Gudivada Constituency\"; 237,171 followers",
+        "note": "Posts rarely (3 own posts Sep-Nov 2026)"
+      }
+    ],
+    "perni-nani": [
+      {
+        "platform": "x",
+        "handle": "perni_nani",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/perni_nani (read 2026-12-08); bio \"Ex-MLA - Machilipatnam, Ex-Minister for I&PR and Transport, GovAP\"; 100,252 followers"
+      }
+    ],
+    "rk-roja": [
+      {
+        "platform": "x",
+        "handle": "RojaSelvamaniRK",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/RojaSelvamaniRK (read 2026-12-08); bio \"Ex-MLA - Nagari, Ex-Minister for Tourism, Culture & Youth Advancement, GovAP\"; 269,257 followers",
+        "note": "Posts rarely; mostly reposts"
+      }
+    ],
+    "peddireddy-ramachandra-reddy": [
+      {
+        "platform": "x",
+        "handle": "peddireddyysrcp",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/peddireddyysrcp (read 2026-12-08); empty bio; 56,255 followers",
+        "note": "Empty bio; display name \"Peddireddy Ramachandra Reddy\", 56k followers. Recorded because name+following fit; verify before treating as authoritative"
+      }
+    ],
+    "vanga-geetha": [
+      {
+        "platform": "x",
+        "handle": "VangaGeethaYCP",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/VangaGeethaYCP (read 2026-12-08); bio \"Former member of parliament - Kakinada, YSR Congress Party\"; 2,757 followers",
+        "note": "Not @Vanga_Geetha999 (outdated bio, 168 followers)"
+      }
+    ],
+    "gudivada-amarnath": [
+      {
+        "platform": "x",
+        "handle": "gudivadaamar",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/gudivadaamar (read 2026-12-08); bio \"Former Minister for Industries, Infrastructure, Investment & Commerce, IT, Handlooms & Textiles Government of Andhra Pradesh.\"; 41,015 followers"
+      }
+    ],
+    "yv-subba-reddy": [
+      {
+        "platform": "instagram",
+        "handle": "yvsubbareddyofficial",
+        "status": "LIKELY",
+        "source": "Wikidata (P2013 Facebook / P2003 Instagram), read 2026-12-08",
+        "note": "No X account could be verified (@YVSubbaReddyYSRC did not resolve)"
+      }
+    ],
+    "ys-sharmila": [
+      {
+        "platform": "x",
+        "handle": "realyssharmila",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/realyssharmila (read 2026-12-08); bio \"President of Andhra Pradesh Congress Committee. Daughter of YSR. A true Secularist. Believes in Equality & Independence. Fights for people’s welfare.\"; 138,953 followers"
+      }
+    ],
+    "mastan-vali": [
+      {
+        "platform": "x",
+        "handle": "MastanValiINC",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/MastanValiINC (read 2026-12-08); bio \"Working President Andhra Pradesh Congress Committee |Ex AICC Secretary Ex MLA Former Chairman Welfare For Minorities Govt of Andhra Pradesh| Ex National GS @IYC\"; 7,287 followers"
+      }
+    ],
+    "vijayasai-reddy": [
+      {
+        "platform": "x",
+        "handle": "VSReddy_MP",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/VSReddy_MP (read 2026-12-08); bio \"FCA & Policy Practitioner, Fmr. MP, Fmr. Chairman, Standing Committees on Commerce & Transport, Tourism, Culture. Fmr. Director, Oriental Bank, Fmr Member, TTD.\"; 640,130 followers",
+        "note": "Handle still says \"MP\" but he quit the Rajya Sabha in Jan 2025; now Parivartan Rajniti Party founder"
+      },
+      {
+        "platform": "facebook",
+        "handle": "VijayaSaiReddyOfficial",
+        "status": "LIKELY",
+        "source": "Wikidata (P2013 Facebook / P2003 Instagram), read 2026-12-08"
+      }
+    ],
+    "chiranjeevi": [
+      {
+        "platform": "x",
+        "handle": "KChiruTweets",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/KChiruTweets (read 2026-12-08); bio \"Indian. Actor.\"; 2,310,627 followers"
+      },
+      {
+        "platform": "instagram",
+        "handle": "chiranjeevikonidela",
+        "status": "LIKELY",
+        "source": "Wikidata (P2013 Facebook / P2003 Instagram), read 2026-12-08"
+      }
+    ],
+    "narendra-modi": [
+      {
+        "platform": "x",
+        "handle": "narendramodi",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/narendramodi (read 2026-12-08); bio \"Prime Minister of India\"; 106,865,506 followers; X government badge"
+      },
+      {
+        "platform": "x",
+        "handle": "PMOIndia",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/PMOIndia (read 2026-12-08); bio \"Office of the Prime Minister of India\"; 58,255,682 followers; X government badge",
+        "note": "PM's Office account"
+      }
+    ],
+    "amit-shah": [
+      {
+        "platform": "x",
+        "handle": "AmitShah",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/AmitShah (read 2026-12-08); bio \"Union Home Minister, Minister of Cooperation and MP, Gandhinagar Lok Sabha. https://www.youtube.com/@AmitShah\"; 36,548,766 followers; X government badge"
+      }
+    ],
+    "nitin-nabin": [
+      {
+        "platform": "x",
+        "handle": "NitinNabin",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/NitinNabin (read 2026-12-08); bio \"National President, Bharatiya Janata Party\"; 177,612 followers"
+      }
+    ],
+    "rahul-gandhi": [
+      {
+        "platform": "x",
+        "handle": "RahulGandhi",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/RahulGandhi (read 2026-12-08); bio \"Leader of Opposition, Lok Sabha | Member of the Indian National Congress | Member of Parliament, Raebareli\"; 28,643,339 followers; X government badge"
+      }
+    ],
+    "mallikarjun-kharge": [
+      {
+        "platform": "x",
+        "handle": "kharge",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/kharge (read 2026-12-08); bio \"President, Indian National Congress | Leader of the Opposition, Rajya Sabha\"; 837,199 followers; X government badge"
+      }
+    ],
+    "mp-araku": [
+      {
+        "platform": "x",
+        "handle": "MP_Araku",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/MP_Araku (read 2026-12-08); bio \"Member of Parliament ( Lok Sabha ) 01-Araku , Andhra Pradesh\"; 6,055 followers"
+      }
+    ],
+    "mp-vizianagaram": [
+      {
+        "platform": "x",
+        "handle": "Kalisettitdp",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/Kalisettitdp (read 2026-12-08); bio \"Telugu DESAM Party. Member of the Lok Sabha, Vizianagaram, Andhra Pradesh..\"; 2,479 followers"
+      }
+    ],
+    "mp-visakhapatnam": [
+      {
+        "platform": "x",
+        "handle": "sribharatm",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/sribharatm (read 2026-12-08); bio \"President, GITAM; Visakhapatnam TDP 2024 Lok Sabha MP\"; 11,238 followers"
+      }
+    ],
+    "mp-amalapuram": [
+      {
+        "platform": "x",
+        "handle": "HarishBalayogi",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/HarishBalayogi (read 2026-12-08); bio \"Son of GMC Balayogi | TDP Parliamentary Whip | Member of Parliament - 18th Loksabha, Amalapuram | Parliament Incharge @JaiTDP | Proud Citizen of Konaseema | 🚲\"; 11,814 followers"
+      },
+      {
+        "platform": "youtube",
+        "handle": "HarishBalayogi",
+        "status": "LIKELY",
+        "source": "website field of the verified X profile https://api.fxtwitter.com/HarishBalayogi (read 2026-12-08)",
+        "note": "channel id not read"
+      }
+    ],
+    "mp-eluru": [
+      {
+        "platform": "x",
+        "handle": "MaheshKumarOfc",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/MaheshKumarOfc (read 2026-12-08); bio \"Member of Parliament, Eluru, Andhra Pradesh | Telugu Desam Party\"; 2,007 followers"
+      }
+    ],
+    "mp-vijayawada": [
+      {
+        "platform": "x",
+        "handle": "KesineniS",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/KesineniS (read 2026-12-08); bio \"Indian Politician | Member of Parliament from Vijayawada Lok Sabha constituency | @JaiTDP | #TDPTwitter\"; 7,782 followers; X government badge"
+      },
+      {
+        "platform": "facebook",
+        "handle": "KesineniSivanath",
+        "status": "LIKELY",
+        "source": "website field of the verified X profile https://api.fxtwitter.com/KesineniS (read 2026-12-08)"
+      }
+    ],
+    "mp-narasaraopet": [
+      {
+        "platform": "x",
+        "handle": "SriKrishnaLavu",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/SriKrishnaLavu (read 2026-12-08); bio \"Politician || Educationalist || Parliamentarian & TDP Parliamentary Chairperson || Working For Better Palnadu ll\"; 31,915 followers"
+      }
+    ],
+    "mp-nandyal": [
+      {
+        "platform": "x",
+        "handle": "ByreddyShabari",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/ByreddyShabari (read 2026-12-08); bio \"Doctor | Politician | National General Secretary, TDP | Member of Parliament, Nandyal, Andhra Pradesh | Telugu Desam Party. #TDPTwitter\"; 16,920 followers"
+      },
+      {
+        "platform": "facebook",
+        "handle": "byreddyshabari",
+        "status": "LIKELY",
+        "source": "website field of the verified X profile https://api.fxtwitter.com/ByreddyShabari (read 2026-12-08)"
+      }
+    ],
+    "mp-kadapa": [
+      {
+        "platform": "x",
+        "handle": "MP_YSRKADAPA",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/MP_YSRKADAPA (read 2026-12-08); bio \"YSR KADAPA\"; 12,744 followers",
+        "note": "Display name \"YS Avinash Reddy\", bio only \"YSR KADAPA\"; @ysavinashreddy does not exist and @YsAvinash is a fan club"
+      }
+    ],
+    "mp-tirupati": [
+      {
+        "platform": "x",
+        "handle": "GuruMYSRCP",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/GuruMYSRCP (read 2026-12-08); bio \"Member of Parliament, Tirupati Constituency, Andhra Pradesh. @YSRCParty\"; 18,292 followers; X government badge"
+      }
+    ],
+    "mp-rajampet": [
+      {
+        "platform": "x",
+        "handle": "MithunReddyYSRC",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/MithunReddyYSRC (read 2026-12-08); bio \"MP, Lok Sabha, Rajampet in AP & Floor Leader of YSRCP in Lok Sabha, Parliament of India, New Delhi\"; 61,491 followers"
+      }
+    ],
+    "mp-nellore": [
+      {
+        "platform": "facebook",
+        "handle": "Vemireddy-Prabhakar-Reddy-479787099071251",
+        "status": "LIKELY",
+        "source": "Wikidata (P2013 Facebook / P2003 Instagram), read 2026-12-08",
+        "note": "No X account found"
+      }
+    ],
+    "mla-nellimarla": [
+      {
+        "platform": "x",
+        "handle": "LokamMadhavi",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/LokamMadhavi (read 2026-12-09); api.fxtwitter.com/LokamMadhavi read 2026-12-09; bio: \"Member of Legislative Assembly From Nellimarla Constituency | JanaSenaParty...\"; reposted by JSP accounts"
+      }
+    ],
+    "mla-kakinada-rural": [
+      {
+        "platform": "x",
+        "handle": "pantham_nanaji",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/pantham_nanaji (read 2026-12-09); api.fxtwitter.com/pantham_nanaji read 2026-12-09; bio: \"Member Of Legislative Assembly, Kakinada Rural Constituency. State PAC Member, Janasena Party\"; reposted by JSP accounts. NOTE: older dormant @PanthamNanaji (1,344 followers, pre-2024 bio) exists - do not monitor"
+      }
+    ],
+    "mla-narasapuram": [
+      {
+        "platform": "x",
+        "handle": "BNayakar_JSP",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/BNayakar_JSP (read 2026-12-09); api.fxtwitter.com/BNayakar_JSP read 2026-12-09; bio: \"Member of Legislative Assembly - Narsapuram Constituency | @JanaSenaParty @PawanKalyan...\"; reposted by JSP accounts. NOTE: older @BommidiNayakar (42 followers, 1 post, pre-2024 bio) - do not monitor"
+      }
+    ],
+    "mla-tadepalligudem": [
+      {
+        "platform": "x",
+        "handle": "BolisettiSrinu",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/BolisettiSrinu (read 2026-12-09); api.fxtwitter.com/BolisettiSrinu read 2026-12-09; bio: \"Govt Whip & MLA, AP Legislative Assembly, JanaSena Party Incharge, Tadepalligudem\"; website = his Wikipedia page; 1,883 posts (last post date not returned)"
+      }
+    ],
+    "mla-avanigadda": [
+      {
+        "platform": "x",
+        "handle": "mbuddhaprasad",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/mbuddhaprasad (read 2026-12-09); api.fxtwitter.com/mbuddhaprasad read 2026-12-09; bio: \"Avanigadda constituency MLA, Chairman AP Assembly Ethics Committee, former Deputy Speaker\" (Telugu); reposted by JSP accounts"
+      }
+    ]
+  },
+  "parties": {
+    "jsp": [
+      {
+        "platform": "x",
+        "handle": "JanaSenaParty",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/JanaSenaParty (read 2026-12-08); bio \"Official Twitter Handle - JanaSena Party\"; 2,647,017 followers"
+      },
+      {
+        "platform": "x",
+        "handle": "JSPShatagniTeam",
+        "status": "LIKELY",
+        "source": "https://api.fxtwitter.com/JSPShatagniTeam (read 2026-12-08); bio \"Digital Regiment of @JanaSenaParty\"; 280,106 followers",
+        "note": "JSP \"Shatagni\" digital wing; runs the counter-campaigns against YSRCP"
+      },
+      {
+        "platform": "youtube",
+        "handle": "JanaSenaParty",
+        "status": "LIKELY",
+        "source": "https://www.youtube.com/@JanaSenaParty",
+        "note": "channel UCrKevLQTcgUp2kZ-WE0pWZQ \"JanaSena Party\""
+      },
+      {
+        "platform": "youtube",
+        "handle": "UCMhjNnGJL3xQCRq2hVfnjsw",
+        "status": "LIKELY",
+        "source": "https://www.youtube.com/channel/UCMhjNnGJL3xQCRq2hVfnjsw",
+        "note": "JSP Shatagni channel"
+      },
+      {
+        "platform": "x",
+        "handle": "JSPVeeraMahila",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/JSPVeeraMahila (read 2026-12-09); bio \"Official Twitter Handle Of @JanaSenaParty Women Wing\"; 201,429 followers",
+        "note": "JSP women wing (Veera Mahila)"
+      },
+      {
+        "platform": "facebook",
+        "handle": "JSPVeeraMahila",
+        "status": "CONFIRMED",
+        "source": "linked from the bio of the official X account @JSPVeeraMahila (read 2026-12-09)",
+        "note": "JSP women wing (Veera Mahila)"
+      }
+    ],
+    "tdp": [
+      {
+        "platform": "x",
+        "handle": "JaiTDP",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/JaiTDP (read 2026-12-08); bio \"Telugu Desam Party will strive to empower women, youth, and backward segments of the society in the two Telugu-speaking States http://t.me/Jai_TDP\"; 716,510 followers"
+      },
+      {
+        "platform": "facebook",
+        "handle": "TDP.Official",
+        "status": "LIKELY",
+        "source": "linked from https://telugudesam.org (read 2026-12-08)"
+      },
+      {
+        "platform": "instagram",
+        "handle": "jai_tdp",
+        "status": "LIKELY",
+        "source": "linked from https://telugudesam.org (read 2026-12-08)"
+      },
+      {
+        "platform": "youtube",
+        "handle": "TeluguDesamPartyOfficial",
+        "status": "LIKELY",
+        "source": "linked from https://telugudesam.org (read 2026-12-08)",
+        "note": "youtube.com/c/TeluguDesamPartyOfficial; channel id not read"
+      }
+    ],
+    "bjp": [
+      {
+        "platform": "x",
+        "handle": "BJP4Andhra",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/BJP4Andhra (read 2026-12-08); bio \"Official Twitter Handle of the Bharatiya Janata Party (BJP), Andhra Pradesh.\"; 138,487 followers"
+      }
+    ],
+    "ysrcp": [
+      {
+        "platform": "x",
+        "handle": "YSRCParty",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/YSRCParty (read 2026-12-08); bio \"Yuvajana Sramika Rythu Congress Party is a political party from Andhra Pradesh, founded by @ysjagan\"; 929,839 followers"
+      },
+      {
+        "platform": "facebook",
+        "handle": "ysrcpofficial",
+        "status": "LIKELY",
+        "source": "linked from https://www.ysrcongress.com (read 2026-12-08)"
+      },
+      {
+        "platform": "youtube",
+        "handle": "UC2asVumemMOELpHjmC9V7Dw",
+        "status": "LIKELY",
+        "source": "linked from https://www.ysrcongress.com (read 2026-12-08)",
+        "note": "YSRCP official channel"
+      }
+    ],
+    "inc": [
+      {
+        "platform": "x",
+        "handle": "INC_Andhra",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/INC_Andhra (read 2026-12-08); bio \"Official Twitter handle of APCC. Andhra Pradesh Congress Committee.\"; 40,831 followers"
+      }
+    ]
+  },
+  "government": {
+    "ipr-ap": [
+      {
+        "platform": "x",
+        "handle": "IPR_AP",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/IPR_AP (read 2026-12-08); bio \"Official Account of Information & Public Relations Department, Government of Andhra Pradesh.\"; 6,177 followers",
+        "note": "Information & Public Relations Dept (coalition government; minister is TDP's Kolusu Parthasarathy)"
+      }
+    ],
+    "ap-police": [
+      {
+        "platform": "x",
+        "handle": "dgpapofficial",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/dgpapofficial (read 2026-12-08); bio \"The official handle of DGP Andhra Pradesh\"; 17,279 followers; X government badge"
+      }
+    ],
+    "governor-ap": [
+      {
+        "platform": "x",
+        "handle": "governorap",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/governorap (read 2026-12-08); bio \"Official Twitter account of Lok Bhavan, Andhra Pradesh.\"; 46,672 followers; X government badge",
+        "note": "Lok Bhavan (Governor S. Abdul Nazeer)"
+      }
+    ],
+    "ceo-andhra": [
+      {
+        "platform": "x",
+        "handle": "CEOAndhra",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/CEOAndhra (read 2026-12-08); bio \"Official Twitter handle of Chief Electoral Officer, Andhra Pradesh. For any queries you can visit https://eci.gov.in/ or Call 1950\"; 22,634 followers; X government badge"
+      }
+    ]
+  }
+}
