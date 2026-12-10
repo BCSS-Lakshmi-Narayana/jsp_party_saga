@@ -562,7 +562,6 @@ const Dashboard = () => {
               onChange={(e) => { setPartyFilter(e.target.value); setMlaPage(1); }}
               className="text-[11px] border border-slate-200 rounded px-1.5 py-0.5 bg-white"
             >
-              <option value="ALL">All parties</option>
               {PARTY_ORDER.map((code) => (
                 <option key={code} value={code === 'VACANT' ? 'Vacant' : code}>{code === 'VACANT' ? 'Vacant' : code}</option>
               ))}
@@ -599,24 +598,24 @@ const Dashboard = () => {
               </div>
             ) : (() => {
                             const withStats = mlaLeaderboard
-                .filter((r) => partyFilter === 'ALL' || r.party === partyFilter)
+                .filter((r) => r.party === partyFilter)
                 .map((r) => {
                   const total = r.grievances || 0;
                   const posShare = total > 0 ? (r.positive || 0) / total : 0;
                   return { ...r, posShare, total };
                 });
 
-              // Pin the Deputy Chief Minister (MLA for Pithapuram) to position #1, then
-              // Nadendla Manohar (Tenali), regardless of mention count. Only pins
-              // entries that survive the current party filter. Names match
-              // src/data/stateMLAs.js; both common spellings of Pawan Kalyan are listed.
-              const PINNED_MLA_ORDER = ['Pawan Kalyan', 'Konidela Pawan Kalyan', 'Nadendla Manohar'];
+              // Pin Pawan Kalyan (Pithapuram) to position #1 regardless of mention
+              // count; everyone else is ranked by content. Only pins entries that
+              // survive the current party filter. Names match src/data/stateMLAs.js;
+              // both common spellings of Pawan Kalyan are listed.
+              const PINNED_MLA_ORDER = ['Pawan Kalyan', 'Konidela Pawan Kalyan'];
               const pinned = PINNED_MLA_ORDER
                 .map((name) => withStats.find((r) => r.mla === name))
                 .filter(Boolean);
               const pinnedKeys = new Set(pinned.map((r) => r.key || r.constituency));
 
-              // Everyone else (rank 3+) is ranked purely by mention volume —
+              // Everyone else (rank 2+) is ranked purely by mention volume —
               // higher total mentions ranks higher — ties broken by positive
               // share then sentiment_index.
               const rest = withStats

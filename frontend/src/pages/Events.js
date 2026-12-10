@@ -17,7 +17,6 @@ import { Separator } from '../components/ui/separator';
 import { Switch } from '../components/ui/switch';
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '../components/ui/table';
 import { toast } from 'sonner';
-import { IncidentBadges, IncidentFooter, IncidentAnalysisDialog, downloadIncidentPdf, downloadIncidentBriefPdf, incidentBucket, incidentEdge } from '../components/events/IncidentPanel';
 import {
   CalendarDays, Loader2, Play, Download, RefreshCw, ExternalLink,
   Youtube, Facebook, Radio,Instagram, Pause, Trash2, Plus, MapPin, Clock,
@@ -36,7 +35,7 @@ import { BCSS_MARK as SANKET_MARK } from '../lib/bcssLogo';
 
 /* ── helpers ─────────────────────────────────────────── */
 // The forms edit Telugu / Hindi / English keywords. Keywords in any other
-// language (e.g. the Telugu ones of the Mahesh Babu Foundation event) are kept
+// language are kept
 // as they are when such an event is edited, not dropped.
 const FORM_KEYWORD_LANGS = new Set(['te', 'hi', 'en', 'all']);
 const keptKeywords = (evt) => (evt?.keywords || [])
@@ -371,9 +370,6 @@ const Events = () => {
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
-  // Incident events: the analysis dialog, and the feed filter (null = negative if there is any, else all).
-  const [incidentDialogOpen, setIncidentDialogOpen] = useState(false);
-  const [incidentFilter, setIncidentFilter] = useState(null);
 
   // ── HCP Master Calendar state ──
   const [hcpOpen, setHcpOpen] = useState(false);
@@ -731,30 +727,12 @@ const Events = () => {
     };
   }, [events, eventsForYear, selectedMonth, selectedYear]);
 
-  const isIncident = dashboard?.event?.analysis?.mode === 'incident';
-  useEffect(() => { setIncidentFilter(null); }, [dashboard?.event?.id]);
-
   const platformContent = useMemo(() => {
     const arr = dashboard?.recent_content || [];
     return contentPlatform === 'all' ? arr : arr.filter((c) => c.platform === contentPlatform);
   }, [dashboard, contentPlatform]);
 
-  // Incident events: how many posts fall in each analysis bucket (for the filter bar).
-  const incidentCounts = useMemo(() => {
-    const out = { all: platformContent.length, negative: 0, supportive: 0, neutral: 0, pending: 0 };
-    if (isIncident) platformContent.forEach((c) => { out[incidentBucket(c)] += 1; });
-    return out;
-  }, [platformContent, isIncident]);
-  const activeIncidentFilter = incidentFilter || (incidentCounts.negative > 0 ? 'negative' : 'all');
-
-  const filteredRecentContent = useMemo(() => {
-    if (!isIncident) return platformContent;
-    const arr = activeIncidentFilter === 'all' ? platformContent : platformContent.filter((c) => incidentBucket(c) === activeIncidentFilter);
-    // Negative content: what spread furthest first.
-    return activeIncidentFilter === 'negative'
-      ? [...arr].sort((a, b) => (b.incident_score || 0) - (a.incident_score || 0))
-      : arr;
-  }, [platformContent, isIncident, activeIncidentFilter]);
+  const filteredRecentContent = platformContent;
 
   const filteredRecentAlerts = useMemo(() => {
     const arr = dashboard?.recent_alerts || [];
@@ -1423,22 +1401,6 @@ const Events = () => {
                             <FileSpreadsheet className="h-4 w-4 text-emerald-600" /> Export Excel
                           </button>
 
-                          {isIncident && selectedEvent && (
-                            <>
-                              <div className="my-1.5 border-t border-slate-100" />
-                              <div className="px-2 pb-1 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Incident Analysis</div>
-                              <button onClick={() => { setExportMenuOpen(false); setIncidentDialogOpen(true); }} className="flex items-center gap-2.5 w-full rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-slate-900 transition-colors">
-                                <BarChart3 className="h-4 w-4 text-blue-600" /> View analysis
-                              </button>
-                              <button onClick={() => { setExportMenuOpen(false); downloadIncidentPdf(selectedEvent.id); }} className="flex items-center gap-2.5 w-full rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-slate-900 transition-colors">
-                                <FileText className="h-4 w-4 text-red-500" /> Incident report (PDF)
-                              </button>
-                              <button onClick={() => { setExportMenuOpen(false); downloadIncidentBriefPdf(selectedEvent.id); }} className="flex items-center gap-2.5 w-full rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-slate-900 transition-colors">
-                                <FileText className="h-4 w-4 text-blue-600" /> Executive summary (2 pages)
-                              </button>
-                            </>
-                          )}
-
                           <div className="my-1.5 border-t border-slate-100" />
                           <div className="px-2 pb-1 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">All Events (Global)</div>
                           <button onClick={handleExportAllEventsPdf} disabled={(events?.length || 0) === 0} className="flex items-center gap-2.5 w-full rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-slate-900 transition-colors disabled:opacity-40">
@@ -1479,26 +1441,12 @@ const Events = () => {
           {selectedEvent && dashboard && (
             <div className="shrink-0 px-4 sm:px-6 py-3 border-b border-gray-100 dark:border-slate-800">
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                {(isIncident ? (() => {
-                  // Incident events: what the analysis found (posts + replies), in place of the alert cards.
-                  const s = dashboard?.incident?.sentiment || { posts: {}, comments: {} };
-                  const neg = (s.posts.negative || 0) + (s.comments.negative || 0);
-                  const sup = (s.posts.supportive || 0) + (s.comments.supportive || 0);
-                  const tot = (s.posts.total || 0) + (s.comments.total || 0);
-                  const pct = (v) => (tot ? ` · ${Math.round((v / tot) * 100)}%` : '');
-                  const col = dashboard?.incident?.collected || {};
-                  return [
-                    { label: `Total Content · ${col.comments || 0} replies`, value: dashboard?.stats?.content_total || 0, bg: 'bg-white dark:bg-slate-900', borderColor: 'border-amber-200 dark:border-amber-800', iconBg: 'bg-amber-100 dark:bg-amber-950', iconColor: 'text-amber-600 dark:text-amber-400', valueColor: 'text-gray-900 dark:text-white', icon: BarChart3 },
-                    { label: `Negative${pct(neg)}`, value: neg, bg: 'bg-white dark:bg-slate-900', borderColor: 'border-red-200 dark:border-red-800', iconBg: 'bg-red-50 dark:bg-red-950', iconColor: 'text-red-500 dark:text-red-400', valueColor: 'text-red-600 dark:text-red-400', icon: AlertTriangle },
-                    { label: `Supportive${pct(sup)}`, value: sup, bg: 'bg-white dark:bg-slate-900', borderColor: 'border-emerald-200 dark:border-emerald-800', iconBg: 'bg-emerald-50 dark:bg-emerald-950', iconColor: 'text-emerald-600 dark:text-emerald-400', valueColor: 'text-emerald-700 dark:text-emerald-400', icon: Shield },
-                    { label: 'Still to analyse', value: col.pending || 0, bg: 'bg-white dark:bg-slate-900', borderColor: 'border-amber-200 dark:border-amber-800', iconBg: 'bg-amber-50 dark:bg-amber-950', iconColor: 'text-amber-500 dark:text-amber-400', valueColor: 'text-amber-600 dark:text-amber-400', icon: Activity },
-                  ];
-                })() : [
+                {[
                   { label: 'Total Content', value: dashboard?.stats?.content_total || 0, bg: 'bg-white dark:bg-slate-900', borderColor: 'border-amber-200 dark:border-amber-800', iconBg: 'bg-amber-100 dark:bg-amber-950', iconColor: 'text-amber-600 dark:text-amber-400', valueColor: 'text-gray-900 dark:text-white', icon: BarChart3 },
                   { label: 'Priority Alerts', value: dashboard?.stats?.alerts_priority || 0, bg: 'bg-white dark:bg-slate-900', borderColor: 'border-red-200 dark:border-red-800', iconBg: 'bg-red-50 dark:bg-red-950', iconColor: 'text-red-500 dark:text-red-400', valueColor: 'text-red-600 dark:text-red-400', icon: AlertTriangle },
                   { label: 'Recent Alerts', value: filteredRecentAlerts.length, bg: 'bg-white dark:bg-slate-900', borderColor: 'border-amber-200 dark:border-amber-800', iconBg: 'bg-amber-50 dark:bg-amber-950', iconColor: 'text-amber-500 dark:text-amber-400', valueColor: 'text-gray-900 dark:text-white', icon: Activity },
                   { label: 'Platforms', value: (selectedEvent.platforms || []).length, bg: 'bg-white dark:bg-slate-900', borderColor: 'border-emerald-200 dark:border-emerald-800', iconBg: 'bg-emerald-50 dark:bg-emerald-950', iconColor: 'text-emerald-600 dark:text-emerald-400', valueColor: 'text-gray-900 dark:text-white', icon: Globe }
-                ]).map((card) => (
+                ].map((card) => (
                   <div key={card.label} className={`rounded-xl border ${card.borderColor} ${card.bg} p-4 shadow-sm`}>
                     <div className="flex items-center justify-between">
                       <div>
@@ -1567,46 +1515,23 @@ const Events = () => {
                   {/* Content feed */}
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider">
-                      {isIncident && activeIncidentFilter === 'negative' ? 'Negative content, most spread first' : 'Detected Content'} ({filteredRecentContent.length})
+                      Detected Content ({filteredRecentContent.length})
                     </h3>
                   </div>
-
-                  {/* Incident events: filter the feed by what the analysis found. */}
-                  {isIncident && (
-                    <div className="flex items-center gap-1.5 flex-wrap mb-3">
-                      {[
-                        ['negative', 'Negative', 'bg-red-600 text-white', 'text-red-700 bg-red-50 ring-red-200'],
-                        ['supportive', 'Supportive', 'bg-green-600 text-white', 'text-green-700 bg-green-50 ring-green-200'],
-                        ['neutral', 'Neutral', 'bg-slate-600 text-white', 'text-slate-700 bg-slate-50 ring-slate-200'],
-                        ['pending', 'Not analysed yet', 'bg-amber-500 text-white', 'text-amber-700 bg-amber-50 ring-amber-200'],
-                        ['all', 'All', 'bg-gray-900 text-white', 'text-gray-700 bg-white ring-gray-200'],
-                      ].map(([key, label, on, off]) => (
-                        <button key={key} onClick={() => setIncidentFilter(key)}
-                          className={cn('px-2.5 py-1 rounded-lg text-[11px] font-semibold ring-1 ring-transparent transition-colors', activeIncidentFilter === key ? on : off)}>
-                          {label} · {incidentCounts[key]}
-                        </button>
-                      ))}
-                    </div>
-                  )}
 
                   {filteredRecentContent.length === 0 ? (
                     <div className="py-16 text-center">
                       <div className="h-14 w-14 rounded-2xl bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 flex items-center justify-center mx-auto mb-3">
                         <ScanLine className="h-7 w-7 text-amber-400" />
                       </div>
-                      <p className="text-sm font-medium text-gray-500 dark:text-gray-400">{isIncident && activeIncidentFilter !== 'all' ? 'Nothing in this group yet' : 'No content detected yet'}</p>
-                      <p className="text-xs text-gray-400 mt-1">{isIncident ? 'Posts are analysed as they are collected — try "All" or check back shortly.' : 'Click "Fetch Now" to scan for new content.'}</p>
+                      <p className="text-sm font-medium text-gray-500 dark:text-gray-400">No content detected yet</p>
+                      <p className="text-xs text-gray-400 mt-1">Click "Fetch Now" to scan for new content.</p>
                     </div>
                   ) : (
                     <div className="flex flex-col gap-3 max-w-3xl">
                       {filteredRecentContent.map((c, idx) => (
                         <div key={c.id || idx}>
-                          {isIncident ? (
-                            <ContentCard item={c} index={idx} onAddSource={handleOpenAddSource}
-                              className={incidentEdge(c)} topRight={<IncidentBadges item={c} />} footer={<IncidentFooter item={c} />} />
-                          ) : (
-                            <ContentCard item={c} index={idx} onAddSource={handleOpenAddSource} />
-                          )}
+                          <ContentCard item={c} index={idx} onAddSource={handleOpenAddSource} />
                         </div>
                       ))}
                     </div>
@@ -1619,10 +1544,6 @@ const Events = () => {
       </div>
 
       {/* ══════ DIALOGS ══════ */}
-
-      {isIncident && selectedEvent && (
-        <IncidentAnalysisDialog eventId={selectedEvent.id} open={incidentDialogOpen} onOpenChange={setIncidentDialogOpen} />
-      )}
 
       {/* Create/Edit Event */}
       <Dialog open={eventFormOpen} onOpenChange={(open) => { setEventFormOpen(open); if (!open) { setEditingEvent(null); resetForm(); } }}>

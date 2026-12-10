@@ -61,7 +61,7 @@
     "test:rotation": "node scripts/test_tenant_rotation.js",
     "verify:rotation": "node scripts/verify_rotation_live.js",
     "test:pdf": "node scripts/test_brief_pdf.js",
-    "test:incident": "node scripts/test_incident_event.js"
+    "test:events": "node scripts/test_event_collection.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.983.0",

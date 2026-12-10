@@ -50,6 +50,20 @@
         "status": "CONFIRMED",
         "source": "https://api.fxtwitter.com/APDeputyCMO (read 2026-12-08); bio \"Office of the Deputy CM of Andhra Pradesh, Sri Konidala Pawan Kalyan | Panchayat Raj, Rural Development and Rural Water Supply; Environment, Forests, Sci & Tech\"; 164,634 followers",
         "note": "Deputy CM's Office account (JSP-run; posts the Deputy CM's departmental and party messaging)"
+      },
+      {
+        "platform": "facebook",
+        "handle": "100044434506290",
+        "status": "CONFIRMED",
+        "source": "facebook.com page checked 2026-12-10 (title, followers, bio naming the seat/role) and its recent posts read via BluGate; Mentions source",
+        "note": "facebook.com/PawanKalyan, 1.39M followers"
+      },
+      {
+        "platform": "facebook",
+        "handle": "61561910614984",
+        "status": "CONFIRMED",
+        "source": "facebook.com page checked 2026-12-10 (title, followers, bio naming the seat/role) and its recent posts read via BluGate; Mentions source",
+        "note": "facebook.com/APDeputyCMO, Deputy CM Office"
       }
     ],
     "satya-kumar-yadav": [
@@ -88,6 +102,13 @@
         "handle": "mnadendla",
         "status": "CONFIRMED",
         "source": "https://api.fxtwitter.com/mnadendla (read 2026-12-08); bio \"Minister for Civil Supplies, Food and Consumer affairs Govt. of Andhra Pradesh, Chairman, Political Affairs Committee, JanaSena Party, MLA Tenali.\"; 147,787 followers"
+      },
+      {
+        "platform": "facebook",
+        "handle": "100044426598767",
+        "status": "CONFIRMED",
+        "source": "facebook.com page checked 2026-12-10 (title, followers, bio naming the seat/role) and its recent posts read via BluGate; Mentions source",
+        "note": "facebook.com/NadendlaManoharOnline, linked from en.wikipedia"
       }
     ],
     "ponguru-narayana": [
@@ -184,6 +205,13 @@
         "handle": "kanduladurgesh",
         "status": "CONFIRMED",
         "source": "https://api.fxtwitter.com/kanduladurgesh (read 2026-12-08); bio \"Minister For Tourism, Culture and Cinematography - Government of AP | Member of Legislative Assembly - Nidadavole Constituency | @JanaSenaParty @PawanKalyan\"; 23,218 followers"
+      },
+      {
+        "platform": "facebook",
+        "handle": "100044236703479",
+        "status": "CONFIRMED",
+        "source": "facebook.com page checked 2026-12-10 (title, followers, bio naming the seat/role) and its recent posts read via BluGate; Mentions source",
+        "note": "facebook.com/kanduladurgesh.official, 68K followers. The slug resolves to a clothing shop (61572597092502) through BluGate: use the id"
       }
     ],
     "gummadi-sandhya-rani": [
@@ -773,6 +801,13 @@
         "handle": "LokamMadhavi",
         "status": "CONFIRMED",
         "source": "https://api.fxtwitter.com/LokamMadhavi (read 2026-12-09); api.fxtwitter.com/LokamMadhavi read 2026-12-09; bio: \"Member of Legislative Assembly From Nellimarla Constituency | JanaSenaParty...\"; reposted by JSP accounts"
+      },
+      {
+        "platform": "facebook",
+        "handle": "100063478159416",
+        "status": "CONFIRMED",
+        "source": "facebook.com page checked 2026-12-10 (title, followers, bio naming the seat/role) and its recent posts read via BluGate; Mentions source",
+        "note": "facebook.com/MadhaviLokamm, linked from lokammadhavi.com"
       }
     ],
     "mla-kakinada-rural": [
@@ -781,6 +816,13 @@
         "handle": "pantham_nanaji",
         "status": "CONFIRMED",
         "source": "https://api.fxtwitter.com/pantham_nanaji (read 2026-12-09); api.fxtwitter.com/pantham_nanaji read 2026-12-09; bio: \"Member Of Legislative Assembly, Kakinada Rural Constituency. State PAC Member, Janasena Party\"; reposted by JSP accounts. NOTE: older dormant @PanthamNanaji (1,344 followers, pre-2024 bio) exists - do not monitor"
+      },
+      {
+        "platform": "facebook",
+        "handle": "100044776536700",
+        "status": "CONFIRMED",
+        "source": "facebook.com page checked 2026-12-10 (title, followers, bio naming the seat/role) and its recent posts read via BluGate; Mentions source",
+        "note": "facebook.com/PanthamNanaji, 42K followers"
       }
     ],
     "mla-narasapuram": [
@@ -789,6 +831,13 @@
         "handle": "BNayakar_JSP",
         "status": "CONFIRMED",
         "source": "https://api.fxtwitter.com/BNayakar_JSP (read 2026-12-09); api.fxtwitter.com/BNayakar_JSP read 2026-12-09; bio: \"Member of Legislative Assembly - Narsapuram Constituency | @JanaSenaParty @PawanKalyan...\"; reposted by JSP accounts. NOTE: older @BommidiNayakar (42 followers, 1 post, pre-2024 bio) - do not monitor"
+      },
+      {
+        "platform": "facebook",
+        "handle": "100080220229758",
+        "status": "CONFIRMED",
+        "source": "facebook.com page checked 2026-12-10 (title, followers, bio naming the seat/role) and its recent posts read via BluGate; Mentions source",
+        "note": "facebook.com/BommidiNayakaroffl, 16.7K followers"
       }
     ],
     "mla-tadepalligudem": [
@@ -797,6 +846,13 @@
         "handle": "BolisettiSrinu",
         "status": "CONFIRMED",
         "source": "https://api.fxtwitter.com/BolisettiSrinu (read 2026-12-09); api.fxtwitter.com/BolisettiSrinu read 2026-12-09; bio: \"Govt Whip & MLA, AP Legislative Assembly, JanaSena Party Incharge, Tadepalligudem\"; website = his Wikipedia page; 1,883 posts (last post date not returned)"
+      },
+      {
+        "platform": "facebook",
+        "handle": "100051055316843",
+        "status": "CONFIRMED",
+        "source": "facebook.com page checked 2026-12-10 (title, followers, bio naming the seat/role) and its recent posts read via BluGate; Mentions source",
+        "note": "facebook.com/SrinivasBolisettiOfficial, 51K followers"
       }
     ],
     "mla-avanigadda": [
@@ -805,6 +861,37 @@
         "handle": "mbuddhaprasad",
         "status": "CONFIRMED",
         "source": "https://api.fxtwitter.com/mbuddhaprasad (read 2026-12-09); api.fxtwitter.com/mbuddhaprasad read 2026-12-09; bio: \"Avanigadda constituency MLA, Chairman AP Assembly Ethics Committee, former Deputy Speaker\" (Telugu); reposted by JSP accounts"
+      },
+      {
+        "platform": "facebook",
+        "handle": "100063588556259",
+        "status": "CONFIRMED",
+        "source": "facebook.com page checked 2026-12-10 (title, followers, bio naming the seat/role) and its recent posts read via BluGate; Mentions source",
+        "note": "facebook.com/buddhaprasadmandali, 10K followers"
+      }
+    ],
+    "mla-yelamanchili": [
+      {
+        "platform": "x",
+        "handle": "vijaysundarapu",
+        "status": "CONFIRMED",
+        "source": "https://api.fxtwitter.com/vijaysundarapu (read 2026-12-10); bio \"MLA - Elamanchili Constituency, 2024. @JanaSenaParty\"; 11.3K followers"
+      },
+      {
+        "platform": "facebook",
+        "handle": "100070830520324",
+        "status": "CONFIRMED",
+        "source": "facebook.com page checked 2026-12-10 (title, followers, bio naming the seat/role) and its recent posts read via BluGate; Mentions source",
+        "note": "facebook.com/SundarapuVijayJsp, linked from sundarapuvijaykumar.com"
+      }
+    ],
+    "mla-railway-kodur": [
+      {
+        "platform": "facebook",
+        "handle": "61557779925681",
+        "status": "CONFIRMED",
+        "source": "facebook.com page checked 2026-12-10 (title, followers, bio naming the seat/role) and its recent posts read via BluGate; Mentions source",
+        "note": "facebook profile.php?id=61557779925681, bio \"Official Account | MLA, Railway Koduru | JanaSena Party\""
       }
     ]
   },

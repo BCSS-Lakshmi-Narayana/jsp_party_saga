@@ -14,7 +14,6 @@ const Comment = require('../models/Comment');
 const { analyzeContent, isAnalysisComplete } = require('./analysisService');
 const { sendAlertEmail } = require('./emailService');
 const { getActiveEvents, autoArchiveEndedEvents, scanEventOnce, shouldPollEvent } = require('./eventMonitorService');
-const { analyseEventBacklog } = require('./eventIncidentAnalysisService');
 const { checkAndCreateVelocityAlerts, createNewPostAlert, updateEngagementHistory, checkVelocity } = require('./velocityAlertService');
 const { queueUrlEnrichment } = require('./urlEnrichmentService');
 const rapidApiInstagramService = require('./rapidApiInstagramService');
@@ -2279,16 +2278,6 @@ const startMonitoring = async () => {
             await scanEventOnce({ event, settings });
           } catch (err) {
             console.error(`[Monitor] Event scan failed for "${event.name}": ${err.message}`);
-          }
-        }
-        // An incident event's posts and comments are analysed every cycle, a
-        // bounded batch at a time, whether or not it was due for a scan.
-        if (event.analysis?.mode === 'incident') {
-          try {
-            const r = await analyseEventBacklog(event);
-            if (r.analysed) console.log(`[EventAnalysis] "${event.name}": ${r.analysed} items analysed`);
-          } catch (err) {
-            console.error(`[EventAnalysis] "${event.name}" failed: ${err.message}`);
           }
         }
       }

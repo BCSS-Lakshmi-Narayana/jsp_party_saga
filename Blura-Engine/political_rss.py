@@ -881,9 +881,11 @@ def process_feed(feed_cfg: dict) -> int:
 
             relevance_score, keywords_matched = get_relevance_score(full_text)
             location = detect_district(full_text)
-            # AP-only outlets and stories that name an Andhra Pradesh town are relevant
-            # even when no party or leader keyword appears.
-            if relevance_score < 1 and not state_only and not location.get('location_found'):
+            # JSP (10 Dec 2026): a keyword from rsskeywords must match, even for
+            # AP-only outlets and stories naming an AP town. Those used to pass
+            # without one and flooded the shared LLM with every AP story; the
+            # client is Pawan Kalyan / Jana Sena only.
+            if relevance_score < 1:
                 continue
 
             # Skip already-seen articles BEFORE the costly page fetch below — this

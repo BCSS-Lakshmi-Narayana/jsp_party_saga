@@ -6,9 +6,8 @@ const { createAuditLog } = require('../services/auditService');
 const { scanEventOnce } = require('../services/eventMonitorService');
 const { generateEventKeywords } = require('../services/keywordGenService');
 // An event may keep its content in another vertical (Event.data_vertical, e.g. 'ext'); its reads go there.
-const { inEventData } = require('../services/eventIncidentAnalysisService');
-const { incidentSummary, incidentFeed } = require('../services/eventIncidentReportService');
-const { incidentMonitoringReport } = require('../services/eventIncidentMonitoringReport');
+const { runWithVerticals } = require('../config/verticals');
+const inEventData = (event, fn) => runWithVerticals([event.data_vertical || event.vertical || 'cg'], fn);
 
 const normalizeEventPayload = (body) => {
   const payload = { ...body };
@@ -257,55 +256,16 @@ module.exports = {
   deleteEvent,
   // Extra endpoints for dashboard
 
-  /**
-   * GET /api/events/:id/incident?from=YYYY-MM-DD&to=YYYY-MM-DD
-   * The analysis of an incident event (Event.analysis.mode 'incident'): sentiment
-   * towards its subject, by platform, category and day, and the negative posts
-   * and comments behind it. Feeds the event's dashboard panel and its report.
-   */
-  getEventIncident: async (req, res) => {
-    try {
-      const event = await Event.findOne({ id: req.params.id });
-      if (!event) return res.status(404).json({ message: 'Event not found' });
-      if (event.analysis?.mode !== 'incident') return res.status(400).json({ message: 'This event has no incident analysis' });
-      const day = (v) => (v && /^\d{4}-\d{2}-\d{2}$/.test(String(v)) ? String(v) : null);
-      const data = await incidentSummary(event, { from: day(req.query.from), to: day(req.query.to) });
-      res.json({ success: true, data });
-    } catch (error) {
-      console.error('[events] incident summary failed:', error.message);
-      res.status(500).json({ message: 'Failed to load the incident analysis' });
-    }
-  },
-
-  /**
-   * GET /api/events/:id/incident-report
-   * An incident event as the public discussion monitoring report (same template
-   * as the leader reports, frontend lib/monitoringReport.js).
-   */
-  getEventIncidentReport: async (req, res) => {
-    try {
-      const event = await Event.findOne({ id: req.params.id });
-      if (!event) return res.status(404).json({ message: 'Event not found' });
-      if (event.analysis?.mode !== 'incident') return res.status(400).json({ message: 'This event has no incident analysis' });
-      res.json({ success: true, data: await incidentMonitoringReport(event) });
-    } catch (error) {
-      console.error('[events] incident report failed:', error.message);
-      res.status(500).json({ message: 'Failed to build the incident report' });
-    }
-  },
-
   getEventDashboard: async (req, res) => {
     try {
       const event = await Event.findOne({ id: req.params.id });
       if (!event) return res.status(404).json({ message: 'Event not found' });
 
-      // Incident events: only what was posted inside the event (searches also
-      // return old posts), and all of it, each with its analysis.
-      const incident = event.analysis?.mode === 'incident';
-      const since = incident && event.start_date ? { published_at: { $gte: event.start_date } } : {};
+      // Only what was posted inside the event's window (searches also return old posts).
+      const since = event.start_date ? { published_at: { $gte: event.start_date } } : {};
       const content = await inEventData(event, () => Content.find({ event_ids: event.id, ...since })
         .sort({ published_at: -1 })
-        .limit(incident ? 1000 : 200));
+        .limit(1000));
 
       // Backfill Facebook content that was saved without media — extract from raw_data
       const fbEmptyMedia = content.filter(c => c.platform === 'facebook' && (!c.media || c.media.length === 0) && c.raw_data);
@@ -355,13 +315,7 @@ module.exports = {
       const priorityAlerts = alerts.filter((a) => a.is_priority).length;
       const activeAlerts = alerts.filter((a) => a.status === 'active').length;
 
-      let recentContent = content.slice(0, 50);
-      let incidentStats = null;
-      if (incident) {
-        recentContent = await incidentFeed(event, content.map((c) => c.toJSON()));
-        const s = await incidentSummary(event);
-        incidentStats = { collected: s.collected, sentiment: s.sentiment, negative_share: s.negative_share };
-      }
+      const recentContent = content.slice(0, 50);
 
       res.status(200).json({
         event,
@@ -373,8 +327,7 @@ module.exports = {
           content_by_platform: byPlatform
         },
         recent_content: recentContent,
-        recent_alerts: alerts.slice(0, 50),
-        ...(incidentStats ? { incident: incidentStats } : {})
+        recent_alerts: alerts.slice(0, 50)
       });
     } catch (error) {
       res.status(500).json({ message: error.message });

@@ -32,7 +32,7 @@ const youtubeSearchDue = (event) => {
   return !last || Date.now() - last >= YT_INTERVAL_MINUTES * 60 * 1000;
 };
 
-// Incident events: on X most of the conversation is in REPLIES to a few posts,
+// Events: on X most of the conversation is in REPLIES to a few posts,
 // and most replies never repeat a keyword ("trolls ki kuda limit untundi ra"),
 // so search alone misses them. Each scan fetches the replies of the event's
 // most-replied X posts (up to EVENT_X_REPLY_POSTS posts, each refreshed at most
@@ -41,11 +41,11 @@ const X_REPLY_POSTS = Number(process.env.EVENT_X_REPLY_POSTS || 5);
 const X_REPLY_REFRESH_MINUTES = Number(process.env.EVENT_X_REPLY_REFRESH_MINUTES || 30);
 const lastRepliesAt = new Map();
 
-// Incident events: deeper X search (Top + several pages of Latest per query),
-// and the threads the incident started from (Event.analysis.x_threads, tweet
+// Dated events (with a start_date): deeper X search (Top + several pages of
+// Latest per query), and the threads the event started from (Event.analysis.x_threads, tweet
 // ids): every reply (conversation_id:) is stored as a reply of that post and
 // every quote tweet (quoted_tweet_id:) as a post, with no keyword needed —
-// they are the incident by definition. Threads are re-read at most every
+// they are the event by definition. Threads are re-read at most every
 // EVENT_X_THREAD_REFRESH_MINUTES.
 const X_SEARCH_PAGES = Number(process.env.EVENT_X_SEARCH_PAGES || 2);
 const X_THREAD_PAGES = Number(process.env.EVENT_X_THREAD_PAGES || 6);
@@ -309,12 +309,12 @@ const maybeCreatePriorityAlert = async ({ event, content, analysis, analysisData
 };
 
 /**
- * Incident events can add all-words rules (Event.analysis.match_all), e.g.
- * "mahesh babu scam": a post is kept when it contains every word, in any order
- * ("TRUST MUSUGU LO MAHESH BABU GADU CHESE SCAM"), which a phrase cannot catch.
+ * An event can add all-words rules (Event.analysis.match_all), e.g.
+ * "rukmini scam": a post is kept when it contains every word, in any order
+ * ("SCAM CHESINA KOTA RUKMINI"), which a phrase cannot catch.
  * On X each rule is also searched as an unquoted query (all words, anywhere).
  */
-const matchAllRules = (event) => (event.analysis?.mode === 'incident' ? (event.analysis.match_all || []) : [])
+const matchAllRules = (event) => (event.analysis?.match_all || [])
   .map((r) => String(r || '').toLowerCase().normalize('NFKC').split(/\s+/).filter(Boolean))
   .filter((words) => words.length > 0);
 const matchesAllWords = (text, rules) => {
@@ -402,9 +402,9 @@ const scanEventOnce = async ({ event, settings }) => {
 
   const platforms = event.platforms && event.platforms.length > 0 ? event.platforms : ['youtube', 'x', 'facebook'];
 
-  // Incident events keep only what was posted inside the event's window: search
+  // An event with a start date keeps only what was posted since then: search
   // APIs (YouTube especially) also return years-old posts.
-  const windowStart = event.analysis?.mode === 'incident' && event.start_date ? new Date(event.start_date) : null;
+  const windowStart = event.start_date ? new Date(event.start_date) : null;
   const inWindow = (d) => !windowStart || !d || new Date(d) >= windowStart;
   let replies = 0;
 
@@ -433,7 +433,7 @@ const scanEventOnce = async ({ event, settings }) => {
 
           if (!shouldKeep(t.text, t.author_handle)) continue;
 
-          // (Not for incident events: one extra call + 1.5 s per kept post made a scan take an hour.)
+          // (Not for dated events: one extra call + 1.5 s per kept post made a scan take an hour.)
           if (!windowStart && (!t.media || t.media.length === 0) && t.author_handle) {
             await new Promise(r => setTimeout(r, 1500));
             const mediaMap = await getHandleMediaMap(t.author_handle);
@@ -461,7 +461,7 @@ const scanEventOnce = async ({ event, settings }) => {
     }
   }
 
-  if (platforms.includes('x') && event.analysis?.mode === 'incident' && (event.analysis.x_threads || []).length) {
+  if (platforms.includes('x') && (event.analysis?.x_threads || []).length) {
     const last = lastThreadsAt.get(event.id);
     if (!last || Date.now() - last >= X_THREAD_REFRESH_MINUTES * 60 * 1000) {
       lastThreadsAt.set(event.id, Date.now());
@@ -512,7 +512,7 @@ const scanEventOnce = async ({ event, settings }) => {
     }
   }
 
-  if (platforms.includes('x') && event.analysis?.mode === 'incident') {
+  if (platforms.includes('x')) {
     try {
       replies += await collectXReplies(event);
       if (replies) console.log(`[EventScan] "${event.name}": ${replies} new X replies`);
@@ -695,7 +695,7 @@ module.exports = {
   autoArchiveEndedEvents,
   scanEventOnce,
   shouldPollEvent,
-  upsertEventContent, // exported for scripts/test_incident_event.js
+  upsertEventContent,
   matchAllRules,
   matchesAllWords,
 };

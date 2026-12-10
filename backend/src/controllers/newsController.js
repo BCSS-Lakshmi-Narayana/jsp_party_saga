@@ -469,25 +469,9 @@ exports.getRssKeywords = async (req, res) => {
     const col = scopedCollection(mongoose.connection.db, 'rsskeywords');
     const metaCol = scopedCollection(mongoose.connection.db, 'rsskeywords_meta');
 
-    const defaultKeywordsList = [
-      // Full names only: bare 'pawan', 'reddy' or 'naidu' match thousands of
-      // unrelated people; bare జనసేన-less party words (కాంగ్రెస్, బీజేపీ) and
-      // bare "telugu" pull in Telangana and every other state's politics.
-      'pawan kalyan', 'deputy cm pawan kalyan', 'janasena', 'jana sena party', 'janasena party',
-      'nadendla manohar', 'kandula durgesh', 'konidela nagababu', 'pithapuram',
-      'chandrababu naidu', 'nara lokesh', 'ap cabinet', 'ap deputy cm',
-      'jagan mohan reddy', 'ys jagan', 'ysrcp', 'ys sharmila', 'ap congress',
-      'పవన్ కళ్యాణ్', 'జనసేన', 'జనసేనాని', 'నాదెండ్ల మనోహర్', 'కందుల దుర్గేష్', 'పిఠాపురం',
-      'డిప్యూటీ సీఎం పవన్', 'ఉపముఖ్యమంత్రి పవన్ కళ్యాణ్', 'చంద్రబాబు', 'నారా లోకేష్', 'జగన్', 'వైసీపీ',
-      'కూటమి ప్రభుత్వం', 'ఏపీ ప్రభుత్వం', 'ఏపీ కేబినెట్', 'ఏపీ అసెంబ్లీ',
-      'पवन कल्याण', 'जनसेना', 'आंध्र प्रदेश सरकार', 'चंद्रबाबू नायडू',
-      'andhra pradesh government', 'andhra pradesh politics', 'andhra pradesh assembly', 'nda andhra pradesh',
-      'super six', 'talliki vandanam', 'annadata sukhibhava', 'stree shakti', 'deepam scheme', 'mega dsc',
-      'panchayat raj andhra', 'palle panduga', 'amaravati capital', 'polavaram project', 'vizag steel plant',
-      'సూపర్ సిక్స్', 'తల్లికి వందనం', 'అన్నదాత సుఖీభవ', 'పల్లె పండుగ', 'పంచాయతీరాజ్', 'అమరావతి', 'పోలవరం',
-      'kakinada', 'visakhapatnam', 'vijayawada', 'guntur', 'tirupati', 'rajahmundry', 'nellore', 'kurnool',
-      'eluru', 'bhimavaram', 'tenali', 'anakapalli'
-    ];
+    // One list for the Keywords modal defaults and the engine's fallback:
+    // src/data/rss_keywords.json (Pawan Kalyan / Jana Sena only).
+    const defaultKeywordsList = require('../data/rss_keywords.json').keywords;
 
     // One-time bootstrap ONLY. Previously this default list was merged back in
     // on every fetch, so deleting a default keyword had no effect \u2014 the very
@@ -624,7 +608,8 @@ exports.getRssLanguages = async (req, res) => {
         const seededAt = new Date();
         await col.insertMany([
           { code: 'en', label: 'English', is_active: true, created_at: seededAt },
-          { code: 'hi', label: 'Hindi', is_active: true, created_at: new Date(seededAt.getTime() + 1) },
+          { code: 'te', label: 'Telugu', is_active: true, created_at: new Date(seededAt.getTime() + 1) },
+          { code: 'hi', label: 'Hindi', is_active: true, created_at: new Date(seededAt.getTime() + 2) },
         ]);
       }
       await metaCol.updateOne(

@@ -143,7 +143,6 @@ backend/scripts/review_tools/
 MONGODB_OPERATIONS.*
 # Another client's police brief and scraped-post review files (personal data)
 backend/DGP_Daily_Brief_*.pdf
-backend/scripts/incident_reviews/
 # Database dumps from another deployment (settings/policy exports)
 backend/data_export/
 backend/policy_mappings_export.json

@@ -88,32 +88,21 @@ RSS_FEEDS = [
     {"url": "https://www.thehindu.com/news/national/feeder/default.rss", "source_name": "The Hindu National", "language": "en"},
     {"url": "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml", "source_name": "Hindustan Times India", "language": "en"},
 
-    # ── Google News — English ──────────────────────────────────────
+    # ── Google News — Jana Sena / Pawan Kalyan only (user's rule, 10 Dec 2026:
+    # the app tracks PK and JSP; CBN, Lokesh, YSRCP, BJP, Congress and general
+    # AP-government queries were removed — they only pulled articles the
+    # relevance gate then had to drop). Nagababu is deliberately not queried.
     _gn(_GN_EN, "Pawan Kalyan", "Google News – Pawan Kalyan", "en"),
     _gn(_GN_EN, "\"Jana Sena\" OR Janasena", "Google News – Jana Sena", "en"),
-    _gn(_GN_EN, "Pithapuram -price -\"on road\"", "Google News – Pithapuram", "en"),
-    _gn(_GN_EN, "\"Nadendla Manohar\" OR \"Kandula Durgesh\" OR Nagababu", "Google News – JSP ministers", "en"),
-    _gn(_GN_EN, "Andhra Pradesh politics", "Google News – Andhra Pradesh Politics", "en"),
-    _gn(_GN_EN, "\"Chandrababu Naidu\" OR \"CM Naidu\"", "Google News – Chandrababu Naidu", "en"),
-    _gn(_GN_EN, "\"Nara Lokesh\"", "Google News – Nara Lokesh", "en"),
-    _gn(_GN_EN, "\"Andhra Pradesh government\" OR \"AP government\"", "Google News – AP Government", "en"),
-    _gn(_GN_EN, "Andhra Pradesh cabinet OR \"Andhra Pradesh assembly\"", "Google News – AP Cabinet / Assembly", "en"),
-    _gn(_GN_EN, "\"Super Six\" Andhra OR \"Talliki Vandanam\" OR \"Annadata Sukhibhava\" OR \"Stree Shakti\"", "Google News – Super Six", "en"),
-    _gn(_GN_EN, "\"Palle Panduga\" OR \"Panchayat Raj\" Andhra OR \"Jal Jeevan\" Andhra", "Google News – PR&RD (Deputy CM)", "en"),
-    _gn(_GN_EN, "YSRCP OR \"Jagan Mohan Reddy\"", "Google News – YSRCP / Jagan", "en"),
-    _gn(_GN_EN, "\"BJP Andhra\" OR \"Andhra Pradesh BJP\"", "Google News – BJP Andhra Pradesh", "en"),
-    _gn(_GN_EN, "\"YS Sharmila\" OR APCC", "Google News – AP Congress", "en"),
-    _gn(_GN_EN, "Amaravati capital OR Polavaram project", "Google News – Amaravati / Polavaram", "en"),
+    _gn(_GN_EN, "\"Nadendla Manohar\" OR \"Kandula Durgesh\"", "Google News – JSP ministers", "en"),
+    _gn(_GN_EN, "\"Palle Panduga\" OR \"Adavi Thalli Bata\" OR \"Deputy CM Pawan\"", "Google News – PR&RD (Deputy CM)", "en"),
 
     # ── Google News — Telugu edition (verified 2026-12-08: titles in Telugu) ──
     _gn(_GN_TE, "పవన్ కళ్యాణ్", "Google News (te) – Pawan Kalyan", "te"),
     _gn(_GN_TE, "జనసేన", "Google News (te) – Janasena", "te"),
-    _gn(_GN_TE, "పిఠాపురం", "Google News (te) – Pithapuram", "te"),
-    _gn(_GN_TE, "చంద్రబాబు", "Google News (te) – Chandrababu", "te"),
-    _gn(_GN_TE, "జగన్", "Google News (te) – Jagan", "te"),
-    _gn(_GN_TE, "సూపర్ సిక్స్", "Google News (te) – Super Six", "te"),
-    _gn(_GN_TE, "ఆంధ్రప్రదేశ్ ప్రభుత్వం", "Google News (te) – AP Government", "te"),
-    _gn(_GN_TE, "కూటమి ప్రభుత్వం", "Google News (te) – Coalition Government", "te"),
+    _gn(_GN_TE, "నాదెండ్ల మనోహర్", "Google News (te) – Nadendla Manohar", "te"),
+    _gn(_GN_TE, "కందుల దుర్గేష్", "Google News (te) – Kandula Durgesh", "te"),
+    _gn(_GN_TE, "పల్లె పండుగ", "Google News (te) – Palle Panduga", "te"),
 
     # ── Google News — Hindi (national Hindi press on Pawan Kalyan) ──
     _gn(_GN_HI, "पवन कल्याण", "Google News (hi) – Pawan Kalyan", "hi"),
@@ -172,8 +161,13 @@ def _district_feeds(canonical, query_en, query_te):
     ]
 
 
-for _canonical, _en, _te in DISTRICTS:
-    RSS_FEEDS += _district_feeds(_canonical, _en, _te)
+# Off for JSP (10 Dec 2026): 56 per-district Google News queries pulled every
+# district's news, and the relevance gate now keeps only PK/JSP stories, which
+# the queries above already find. Set True to bring district coverage back.
+INCLUDE_DISTRICT_FEEDS = False
+if INCLUDE_DISTRICT_FEEDS:
+    for _canonical, _en, _te in DISTRICTS:
+        RSS_FEEDS += _district_feeds(_canonical, _en, _te)
 
 # Fetch regional-language (Telugu) and district feeds FIRST each cycle. A
 # single run can be slow, so front-loading them guarantees that coverage is
@@ -190,50 +184,16 @@ RSS_FEEDS.sort(key=lambda f: 0 if (f.get('language') in PRIORITY_LANGUAGES or f.
 # suffix changes the ending (పిఠాపురం → పిఠాపురానికి: stem పిఠాపుర). Zero-width
 # non-joiners, which Telugu newspapers put after a final virama ("పవన్‌ కళ్యాణ్"),
 # are removed from the text before matching (political_rss._fold).
-POLITICAL_RELEVANCE_KEYWORDS = [
-    # Jana Sena Party (client)
-    "pawan kalyan", "pawankalyan", "deputy cm pawan", "dy cm pawan", "power star pawan", "janasena", "jana sena",
-    "jsp", "janasainik", "janasainiks", "jana sainik", "nadendla manohar", "kandula durgesh", "nagababu",
-    "naga babu", "konidela", "vallabhaneni balashowry", "balashowry", "tangella uday srinivas", "uday srinivas",
-    "bolisetty srinivas", "pantham nanaji", "arava sridhar", "arava sreedhar", "lokam naga madhavi",
-    "konathala ramakrishna", "panchakarla ramesh babu", "mandali buddha prasad", "arani srinivasulu",
-    "chirri balaraju", "deva varaprasad", "giddi satyanarayana", "bathula balaramakrishna",
-    "bommidi narayana nayakar", "pulaparthi ramanjaneyulu", "patsamatla dharmaraju", "sundarapu vijay kumar",
-    "nimmaka jaya krishna", "vamsi krishna srinivas",
-    # Coalition partners (allies)
-    "chandrababu naidu", "chandrababu", "cbn", "nara lokesh", "lokesh", "tdp", "telugu desam",
-    "bjp andhra", "andhra pradesh bjp", "purandeswari", "pvn madhav", "nda alliance", "kutami",
-    "coalition government", "svsn varma",
-    # Opposition
-    "jagan mohan reddy", "ys jagan", "y.s. jagan", "jagan", "ysrcp", "ysr congress", "ycp",
-    "botcha satyanarayana", "sajjala ramakrishna reddy", "ambati rambabu", "perni nani", "kodali nani",
-    "rk roja", "vanga geetha", "mithun reddy", "peddireddy", "vijayasai reddy", "sharmila", "ys sharmila",
-    "apcc", "andhra congress",
-    # Telugu names (stems where a suffix changes the ending)
-    "పవన్ కళ్యాణ్", "పవన్ కల్యాణ్", "పవన్‌కళ్యాణ్", "డిప్యూటీ సీఎం పవన్", "జనసేన", "జనసైనిక", "జనసేనాని",
-    "నాదెండ్ల మనోహర్", "కందుల దుర్గేష్", "నాగబాబు", "బాలశౌరి", "ఉదయ్ శ్రీనివాస్",
-    "చంద్రబాబు", "నారా లోకేష్", "లోకేష్", "టీడీపీ", "తెలుగుదేశం", "కూటమి", "బీజేపీ", "పురందేశ్వరి",
-    "జగన్", "వైఎస్ జగన్", "వైసీపీ", "వైఎస్సార్‌సీపీ", "వైఎస్ఆర్ కాంగ్రెస్", "షర్మిల", "బొత్స", "సజ్జల",
-    "అంబటి రాంబాబు", "పేర్ని నాని", "కొడాలి నాని", "వంగా గీత", "పెద్దిరెడ్డి", "కాంగ్రెస్",
-    # Parties, government, institutions
-    "andhra pradesh government", "ap government", "ap govt", "andhra government", "andhra pradesh assembly",
-    "ap assembly", "andhra pradesh cabinet", "ap cabinet", "andhra pradesh high court", "ap high court",
-    "appsc", "apsrtc", "ttd", "amaravati", "andhra pradesh", "andhra",
-    "ఆంధ్రప్రదేశ్", "ఏపీ ప్రభుత్వం", "రాష్ట్ర ప్రభుత్వం", "కూటమి ప్రభుత్వం", "ముఖ్యమంత్రి", "ఉప ముఖ్యమంత్రి",
-    "డిప్యూటీ సీఎం", "మంత్రివర్గ", "కేబినెట్", "శాసనసభ", "అసెంబ్లీ", "శాసనమండలి", "హైకోర్టు", "ప్రతిపక్ష",
-    "पवन कल्याण", "चंद्रबाबू नायडू", "जगन मोहन रेड्डी", "आंध्र प्रदेश",
-    # Welfare schemes and live issues
-    "super six", "talliki vandanam", "thalliki vandanam", "annadata sukhibhava", "deepam 2", "deepam-2",
-    "stree shakti", "free bus travel", "aadabidda nidhi", "nirudyoga bruthi", "unemployment allowance",
-    "ntr bharosa", "anna canteen", "mega dsc", "p4 zero poverty", "palle panduga", "adavi thalli bata",
-    "amarajeevi jaladhara", "jal jeevan mission", "vb-g ram g", "red book", "polavaram", "banakacherla",
-    "vizag steel", "visakhapatnam steel plant", "rinl", "tirupati laddu", "laddu adulteration",
-    "local body elections", "bc reservation", "delimitation",
-    "సూపర్ సిక్స్", "తల్లికి వందనం", "అన్నదాత సుఖీభవ", "దీపం-2", "దీపం 2", "స్త్రీ శక్తి", "ఉచిత బస్సు", "ఆడబిడ్డ నిధి",
-    "నిరుద్యోగ భృతి", "ఎన్టీఆర్ భరోసా", "పింఛన్", "అన్న క్యాంటీన్", "మెగా డీఎస్సీ", "డీఎస్సీ", "పల్లె పండుగ",
-    "అడవి తల్లి బాట", "జల్ జీవన్", "రెడ్ బుక్", "అమరావతి", "పోలవర", "బనకచర్ల", "విశాఖ ఉక్కు", "స్టీల్ ప్లాంట్",
-    "లడ్డూ కల్తీ", "స్థానిక సంస్థల ఎన్నికల", "సర్పంచ్", "బీసీ రిజర్వేషన్", "నియోజకవర్గాల పునర్విభజన",
-]
+def _load_shared_keywords():
+    """The same list the backend seeds into rsskeywords (Pawan Kalyan / Jana
+    Sena only): backend/src/data/rss_keywords.json."""
+    import json, os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'backend', 'src', 'data', 'rss_keywords.json')
+    with open(path, encoding='utf-8') as fh:
+        return json.load(fh)['keywords']
+
+
+POLITICAL_RELEVANCE_KEYWORDS = _load_shared_keywords()
 
 # ── Category classification keywords ─────────────────────────────────────────
 CATEGORY_KEYWORDS = {

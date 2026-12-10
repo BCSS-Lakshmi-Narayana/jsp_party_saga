@@ -73,7 +73,8 @@ const LEADERSHIP_FILTER_ALIASES = {
     dks: PRIMARY_TARGET_KEY,
 };
 
-const MAX_SOURCES_PER_PLATFORM = 5;
+// 15 (JSP, 10 Dec 2026): room for the 10 focus leaders on X and Facebook.
+const MAX_SOURCES_PER_PLATFORM = 15;
 const TWILIO_ACK_XML = '<?xml version="1.0" encoding="UTF-8"?><Response></Response>';
 
 const invalidateGrievanceCaches = async () => {

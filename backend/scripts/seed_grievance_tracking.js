@@ -8,7 +8,7 @@
  * about the coalition government reach us):
  *
  *   1. Tracked accounts (Grievances → Sources) — posts that TAG or MENTION
- *      these are fetched. 5 per platform (the app's cap). Added the same way
+ *      these are fetched. 15 per platform (the app's cap). Added the same way
  *      the UI adds them: X handles are looked up through BluGate for the user
  *      id / name / avatar; Facebook pages are resolved to their numeric page id.
  *   2. Tracking keywords (Grievances → Tracking Keywords, also listed on the
@@ -36,7 +36,7 @@ const GrievanceSource = require('../src/models/GrievanceSource');
 const DRY = process.argv.includes('--dry-run');
 const ONLY_KW = process.argv.includes('--keywords-only');
 const ONLY_SRC = process.argv.includes('--sources-only');
-const MAX_SOURCES_PER_PLATFORM = 5; // mirrors grievanceController
+const MAX_SOURCES_PER_PLATFORM = 15; // mirrors grievanceController
 
 /* ─── 1. Tracked accounts ───────────────────────────────────────────
  * JSP-only (the client is the Jana Sena Party / Pawan Kalyan; TDP/BJP are
@@ -60,18 +60,50 @@ const MAX_SOURCES_PER_PLATFORM = 5; // mirrors grievanceController
  *   janasenaparty       linked from janasenaparty.org (read 2026-12-09)
  *   JSPVeeraMahila      linked in the bio of @JSPVeeraMahila (2026-12-09)
  *   NadendlaManoharOnline  en.wikipedia external links only (2026-12-09)
- * Not found anywhere authoritative: Pawan Kalyan's own page and a Deputy CMO
- * page (fake "Deputy CMO" accounts are known to exist — do not guess). */
+ *
+ * 10 focus leaders (user decision, 2026-12-10): Pawan Kalyan, Nadendla
+ * Manohar, Kandula Durgesh, Sundarapu Vijay Kumar, Bolisetti Srinivas, Pantham
+ * Nanaji, Lokam Naga Madhavi, Mandali Buddha Prasad, Arava Sreedhar, Bommidi
+ * Narayana Nayakar. Mentions only (public replies, comments, tags), not the
+ * profile monitor. Accounts checked 2026-12-10 — X on api.fxtwitter.com,
+ * Facebook on the page itself (title, followers, bio naming the seat / role),
+ * cross-checked with Wikipedia links and the MLAs' own sites
+ * (lokammadhavi.com, sundarapuvijaykumar.com). CONFIRMED accounts only:
+ *   Arava Sreedhar's X (@Arava_Sreedhar, 5 followers, created Oct 2026) is
+ *   only LIKELY and is left out; his FB page is confirmed.
+ *   Ignore look-alikes: @Kandula_Durgesh, @PanthamNanaji (dormant),
+ *   @BommidiNayakar, FB /BommidiNayakar (old personal), FB 100069280596975. */
 const SOURCES = [
     // X
     { platform: 'x', handle: 'PawanKalyan', display_name: 'Pawan Kalyan (Deputy CM)', designation: 'Deputy Chief Minister; JSP President; MLA, Pithapuram' },
     { platform: 'x', handle: 'JanaSenaParty', display_name: 'JanaSena Party', designation: 'Party' },
     { platform: 'x', handle: 'APDeputyCMO', display_name: 'Deputy CMO, Andhra Pradesh', designation: "Deputy Chief Minister's Office" },
     { platform: 'x', handle: 'mnadendla', display_name: 'Nadendla Manohar', designation: 'Minister, Food & Civil Supplies; JSP PAC Chairman' },
+    { platform: 'x', handle: 'kanduladurgesh', display_name: 'Kandula Durgesh', designation: 'Minister, Tourism; MLA, Nidadavole' },
+    { platform: 'x', handle: 'vijaysundarapu', display_name: 'Sundarapu Vijay Kumar', designation: 'MLA, Elamanchili' },
+    { platform: 'x', handle: 'BolisettiSrinu', display_name: 'Bolisetti Srinivas', designation: 'Govt Whip; MLA, Tadepalligudem' },
+    { platform: 'x', handle: 'pantham_nanaji', display_name: 'Pantham Nanaji', designation: 'MLA, Kakinada Rural' },
+    { platform: 'x', handle: 'LokamMadhavi', display_name: 'Lokam Naga Madhavi', designation: 'MLA, Nellimarla' },
+    { platform: 'x', handle: 'mbuddhaprasad', display_name: 'Mandali Buddha Prasad', designation: 'MLA, Avanigadda' },
+    { platform: 'x', handle: 'BNayakar_JSP', display_name: 'Bommidi Narayana Nayakar', designation: 'Govt Whip; MLA, Narasapuram' },
     // Facebook
     { platform: 'facebook', handle: 'janasenaparty', display_name: 'JanaSena Party', designation: 'Party' },
     { platform: 'facebook', handle: 'JSPVeeraMahila', display_name: 'JanaSena Veera Mahila', designation: 'Party' },
     { platform: 'facebook', handle: 'NadendlaManoharOnline', display_name: 'Nadendla Manohar', designation: 'Minister, Food & Civil Supplies; JSP PAC Chairman' },
+    // Numeric ids, not slugs: BluGate resolved the slug "PawanKalyan" to an
+    // unrelated 0-follower profile (61594265151186) and "kanduladurgesh.official"
+    // to a clothing shop (61572597092502). Both ids below checked 2026-12-10
+    // against the pages' own recent posts.
+    { platform: 'facebook', handle: '100044434506290', display_name: 'Pawan Kalyan', designation: 'Deputy Chief Minister; JSP President; MLA, Pithapuram' },
+    { platform: 'facebook', handle: 'APDeputyCMO', display_name: 'Deputy CMO, Andhra Pradesh', designation: "Deputy Chief Minister's Office" },
+    { platform: 'facebook', handle: '100044236703479', display_name: 'Kandula Durgesh', designation: 'Minister, Tourism; MLA, Nidadavole' },
+    { platform: 'facebook', handle: 'SundarapuVijayJsp', display_name: 'Sundarapu Vijay Kumar', designation: 'MLA, Elamanchili' },
+    { platform: 'facebook', handle: 'SrinivasBolisettiOfficial', display_name: 'Bolisetti Srinivas', designation: 'Govt Whip; MLA, Tadepalligudem' },
+    { platform: 'facebook', handle: 'PanthamNanaji', display_name: 'Pantham Nanaji', designation: 'MLA, Kakinada Rural' },
+    { platform: 'facebook', handle: 'MadhaviLokamm', display_name: 'Lokam Naga Madhavi', designation: 'MLA, Nellimarla' },
+    { platform: 'facebook', handle: 'buddhaprasadmandali', display_name: 'Mandali Buddha Prasad', designation: 'MLA, Avanigadda' },
+    { platform: 'facebook', handle: '61557779925681', display_name: 'Arava Sreedhar', designation: 'MLA, Railway Kodur' },
+    { platform: 'facebook', handle: 'BommidiNayakaroffl', display_name: 'Bommidi Narayana Nayakar', designation: 'Govt Whip; MLA, Narasapuram' },
 ];
 
 /* ─── 2. Tracking keywords ────────────────────────────────────────── */

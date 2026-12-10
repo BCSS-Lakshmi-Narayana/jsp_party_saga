@@ -54,7 +54,7 @@ const VERTICALS = {
     },
     /**
      * Incidents monitored for someone other than either client (an event such
-     * as "Mahesh Babu Foundation — negative coverage"). The EVENT itself lives
+     * about an outside person or organisation). The EVENT itself lives
      * in the client's vertical, so it is created and run from the normal
      * Events page; the posts, comments and analyses it collects are stamped
      * `ext` (Event.data_vertical), which no account is given — so none of it

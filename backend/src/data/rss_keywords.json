@@ -1,0 +1,24 @@
+{
+  "_meta": "Web-article (RSS) relevance keywords for JSP Political Watch, 10 Dec 2026. An article is kept only if one of these appears. Pawan Kalyan / Jana Sena only, the same rules as the social keywords (src/data/active_keywords.json): no CBN/Jagan/TDP/YSRCP terms, no bare place names (the 10 focus leaders' seats appear only as seat + MLA phrases, 10 Dec 2026), no Nagababu. Latin terms match whole words; Telugu terms match at a word start, so suffixed forms (పవన్ కళ్యాణ్‌కు, జనసేనాని) are covered. Read by newsController (Keywords modal defaults) and Blura-Engine/political_config.py (fallback).",
+  "keywords": [
+    "pawan kalyan", "pawankalyan", "janasena", "jana sena", "janasainik", "janasainiks", "jana sainik", "jana sainiks",
+    "nadendla manohar", "kandula durgesh", "package star", "pithapuram peethadhipathi",
+    "kota rukmini", "dharani krishna", "palle panduga", "adavi thalli bata", "amarajeevi jaladhara",
+    "vallabhaneni balashowry", "balashowry", "tangella uday srinivas", "lingamaneni ramesh", "pidugu hari prasad", "ram talluri",
+    "nimmaka jaya krishna", "lokam naga madhavi", "vamsi krishna srinivasa yadav", "vamsi krishna yadav", "konathala ramakrishna",
+    "panchakarla ramesh babu", "sundarapu vijay kumar", "pantham nanaji", "pantham venkateswara rao", "deva varaprasad",
+    "giddi satyanarayana", "bathula balaramakrishna", "bommidi narayana nayakar", "pulaparthi ramanjaneyulu", "bolisetti srinivas",
+    "patsamatla dharmaraju", "chirri balaraju", "mandali buddha prasad", "arava sreedhar", "arava sridhar", "arani srinivasulu",
+    "పవన్ కళ్యాణ్", "పవన్ కల్యాణ్", "పవన్కళ్యాణ్", "పవన్కల్యాణ్", "జనసేన", "జనసైనిక", "నాదెండ్ల మనోహర్", "కందుల దుర్గేష్",
+    "ప్యాకేజీ స్టార్", "దత్తపుత్రుడు", "దత్త పుత్ర", "కోట రుక్మిణి", "ధరణి కృష్ణ", "పల్లె పండుగ", "అడవి తల్లి బాట",
+    "వీరమహిళ", "వీర మహిళ", "బాలశౌరి", "సుందరపు విజయ్", "లోకం మాధవి", "బొలిశెట్టి",
+    "bolisetti srinu", "lokam madhavi", "bommidi nayakar", "mandali buddhaprasad",
+    "pithapuram mla", "tenali mla", "nidadavole mla", "elamanchili mla", "yelamanchili mla", "tadepalligudem mla",
+    "kakinada rural mla", "nellimarla mla", "avanigadda mla", "railway kodur mla", "narasapuram mla",
+    "లోకం నాగ మాధవి", "పంతం నానాజీ", "మండలి బుద్ధ", "అరవ శ్రీధర్", "బొమ్మిడి నారాయణ నాయకర్", "బొమ్మిడి నాయకర్",
+    "పిఠాపురం ఎమ్మెల్యే", "తెనాలి ఎమ్మెల్యే", "నిడదవోలు ఎమ్మెల్యే", "ఎలమంచిలి ఎమ్మెల్యే", "యలమంచిలి ఎమ్మెల్యే",
+    "తాడేపల్లిగూడెం ఎమ్మెల్యే", "కాకినాడ రూరల్ ఎమ్మెల్యే", "నెల్లిమర్ల ఎమ్మెల్యే", "అవనిగడ్డ ఎమ్మెల్యే",
+    "రైల్వే కోడూరు ఎమ్మెల్యే", "నరసాపురం ఎమ్మెల్యే", "నర్సాపురం ఎమ్మెల్యే",
+    "पवन कल्याण", "जनसेना"
+  ]
+}

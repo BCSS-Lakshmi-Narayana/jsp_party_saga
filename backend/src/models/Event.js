@@ -6,7 +6,7 @@ const eventKeywordSchema = new mongoose.Schema(
     keyword: { type: String, required: true },
     language: {
       type: String,
-      // te: Telugu, for incidents outside the host state (e.g. the Mahesh Babu Foundation event).
+      // te: Telugu (Andhra Pradesh posts).
       enum: ['en', 'kn', 'hi', 'hne', 'te', 'all'],
       default: 'all'
     }
@@ -117,21 +117,13 @@ const eventSchema = new mongoose.Schema({
   },
 
   /**
-   * Incident analysis (eventIncidentAnalysisService). With mode 'incident',
-   * every post and comment the event collects is read by the LLM for its
-   * sentiment TOWARDS `subject`, the kind of allegation, and the words that
-   * show it — the client-politics analysis does not apply to such an event.
+   * Collection settings (eventMonitorService). Events only collect posts: there
+   * is no analysis of them. (The path is still "analysis" so stored events load.)
    */
   analysis: {
-    mode: { type: String, enum: ['none', 'incident'], default: 'none' },
-    subject: { type: String, default: '' },            // e.g. "the Mahesh Babu Foundation"
-    context: { type: String, default: '' },            // background the model needs to judge relevance
-    categories: { type: [String], default: [] },       // allegation types to classify negative items into
-    // All-words rules, e.g. "mahesh babu scam": a post is kept when every word appears (eventMonitorService).
+    // All-words rules, e.g. "rukmini scam": a post is kept when every word appears, in any order; each is also searched on X.
     match_all: { type: [String], default: [] },
-    // Worked examples for the prompt, one per line: '"text" → about true, negative, ...'.
-    examples: { type: [String], default: [] },
-    // X posts the incident started from (tweet ids): all their replies and quote tweets are collected.
+    // X posts the event started from (tweet ids): all their replies and quote tweets are collected.
     x_threads: { type: [String], default: [] }
   }
 });

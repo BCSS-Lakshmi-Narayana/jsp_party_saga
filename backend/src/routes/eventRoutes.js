@@ -11,8 +11,6 @@ const {
   resumeEvent,
   deleteEvent,
   getEventDashboard,
-  getEventIncident,
-  getEventIncidentReport,
   runEventScan,
   generateKeywords,
   getMonitoringInterval,
@@ -30,8 +28,6 @@ router.get('/', listEvents);
 router.get('/report', getEventsReport);
 router.get('/:id', getEvent);
 router.get('/:id/dashboard', getEventDashboard);
-router.get('/:id/incident', getEventIncident);
-router.get('/:id/incident-report', getEventIncidentReport);
 
 router.post('/', authorize('superadmin', 'analyst', 'level-1'), createEvent);
 router.get('/monitoring-interval', getMonitoringInterval);
