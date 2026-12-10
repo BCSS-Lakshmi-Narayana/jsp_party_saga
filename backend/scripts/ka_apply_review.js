@@ -92,6 +92,7 @@ const buildAnswer = (L, text) => {
             grievance_reasoning: L.why,
             campaign_topic: L.topic,
             sentiment: L.gen,
+            tone: L.gen,
             target_party: targetParty(L.tgt),
             risk_level: risk,
             risk_score: RISK_SCORE[risk],

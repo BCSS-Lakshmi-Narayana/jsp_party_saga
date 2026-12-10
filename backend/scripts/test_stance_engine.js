@@ -105,13 +105,14 @@ t('ctx fallback: neutral actors, opposition in mentioned_entities',
     }),
     'pro_target_indirect', 'ours');
 
-t('civic grievance, nobody named, negative → anti_target',
+// JSP rule: an unnamed complaint is the TDP-led government's, not the client's.
+t('civic grievance, nobody named, negative → neutral (coalition govt, not JSP)',
     compute({ resolvedActors: [], candidateSubjects: [{ text: 'farmers' }], generic_sentiment: 'negative', ctx: ctxWith([], 'civic_grievance') }),
-    'anti_target', 'opposition');
+    'neutral', 'none');
 
-t('civic improvement, nobody named, positive → pro_target',
+t('civic improvement, nobody named, positive → neutral (coalition govt, not JSP)',
     compute({ resolvedActors: [], candidateSubjects: [{ text: 'farmers' }], generic_sentiment: 'positive', ctx: ctxWith([], 'civic_grievance') }),
-    'pro_target', 'ours');
+    'neutral', 'none');
 
 t('NO TONE MIRRORING: general_politics, nothing resolvable, negative → neutral',
     compute({ resolvedActors: [neut()], generic_sentiment: 'negative', ctx: ctxWith([], 'general_politics') }),
@@ -136,8 +137,9 @@ t('ally named, target tone neutral, raw positive → pro_target',
     compute({ resolvedActors: [ally()], generic_sentiment: 'neutral', raw_sentiment: 'positive', ctx: ctxWith() }),
     'pro_target', 'ours');
 
-t('civic grievance, target tone neutral, raw negative → anti_target',
-    compute({ resolvedActors: [], candidateSubjects: ['residents'], generic_sentiment: 'neutral', raw_sentiment: 'negative', ctx: ctxWith([], 'civic_grievance') }),
+t('civic grievance about a JSP department, target tone neutral, raw negative → anti_target',
+    compute({ resolvedActors: [], candidateSubjects: ['residents'], generic_sentiment: 'neutral', raw_sentiment: 'negative',
+        ctx: { ...ctxWith([], 'civic_grievance'), client_department: { minister: 'Pawan Kalyan', department: 'Panchayat Raj' } } }),
     'anti_target', 'opposition');
 
 // A clear target tone always wins over the raw mood (mixed posts).
@@ -145,8 +147,13 @@ t('explicit negative target tone beats positive raw mood',
     compute({ resolvedActors: [ally()], generic_sentiment: 'negative', raw_sentiment: 'positive', ctx: ctxWith() }),
     'anti_target', 'opposition');
 
-t('civic grievance naming nobody, negative → anti_target',
+t('civic grievance naming nobody, negative → neutral',
     compute({ resolvedActors: [], candidateSubjects: [], generic_sentiment: 'negative', ctx: ctxWith([], 'civic_grievance') }),
+    'neutral', 'none');
+
+t('ration-mafia complaint naming nobody → anti_target on Nadendla Manohar (Civil Supplies)',
+    compute({ resolvedActors: [], candidateSubjects: [], generic_sentiment: 'negative',
+        ctx: { ...ctxWith([], 'civic_grievance'), client_department: { minister: 'Nadendla Manohar', department: 'Food & Civil Supplies' } } }),
     'anti_target', 'opposition');
 
 t('completely empty input → unrelated',
@@ -452,6 +459,30 @@ t('legacy stored key "bsk" still resolves to the primary target',
         ctx: ctxWith(),
     }),
     'anti_target', 'opposition');
+
+/* ═══ G. JSP rule: only Pawan Kalyan / JSP can be hurt ══════════════════ */
+console.log('\n=== G. JSP rule: coalition partners (TDP, BJP, govt) score neutral ===');
+const cbn = { text: 'Chandrababu', key: 'n-chandrababu-naidu', canonical: 'N. Chandrababu Naidu', affiliation: 'ally' };
+const tdp = { text: 'TDP', key: 'tdp', canonical: POLITICAL_ENTITIES.tdp.canonical, affiliation: 'ally' };
+const pk = { text: 'Pawan', key: 'pawan-kalyan', canonical: 'Pawan Kalyan', affiliation: 'ally' };
+
+t('attack on CBN → neutral', compute({ resolvedActors: [cbn], resolvedTarget: cbn, generic_sentiment: 'negative', ctx: ctxWith() }), 'neutral', 'none');
+t('praise of CBN → neutral', compute({ resolvedActors: [cbn], resolvedTarget: cbn, generic_sentiment: 'positive', ctx: ctxWith() }), 'neutral', 'none');
+t('attack on TDP via actor fallback → neutral', compute({ resolvedActors: [tdp], generic_sentiment: 'negative', ctx: ctxWith() }), 'neutral', 'none');
+t('attack on the state government → neutral',
+    compute({ resolvedActors: [], resolvedTarget: { key: 'state_government', canonical: POLITICAL_ENTITIES.state_government.canonical, affiliation: 'ally' }, generic_sentiment: 'negative', ctx: ctxWith() }),
+    'neutral', 'none');
+t('TDP-run scheme complaint (context rule) → neutral',
+    compute({ generic_sentiment: 'negative', ctx: ctxWith([{ key: 'scheme-talliki-vandanam', canonical: POLITICAL_ENTITIES['scheme-talliki-vandanam'].canonical, alignment: 'ally' }], 'about_target') }),
+    'neutral', 'none');
+t('JSP-run scheme complaint (Palle Panduga) → anti_target',
+    compute({ generic_sentiment: 'negative', ctx: ctxWith([{ key: 'scheme-palle-panduga', canonical: POLITICAL_ENTITIES['scheme-palle-panduga'].canonical, alignment: 'ally' }], 'about_target') }),
+    'anti_target', 'opposition');
+t('attack on Pawan Kalyan → anti_target', compute({ resolvedActors: [pk], resolvedTarget: pk, generic_sentiment: 'negative', ctx: ctxWith() }), 'anti_target', 'opposition');
+t('CBN and Pawan both named, no target, negative → the JSP actor is scored',
+    compute({ resolvedActors: [cbn, pk], generic_sentiment: 'negative', ctx: ctxWith() }), 'anti_target', 'opposition');
+t('attack on YSRCP is still pro_target_indirect',
+    compute({ resolvedActors: [opp()], resolvedTarget: opp(), generic_sentiment: 'negative', ctx: ctxWith() }), 'pro_target_indirect', 'ours');
 
 /* ─── report ────────────────────────────────────────────────────────── */
 console.log(`\n================  ${pass} passed, ${fail} failed  ================\n`);

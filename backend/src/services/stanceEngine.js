@@ -22,6 +22,53 @@
  */
 
 const { POLITICAL_ENTITIES, resolveEntityKey } = require('../config/politicalEntities');
+const { OUR_PARTY } = require('../config/politicalData');
+
+/**
+ * ═══ JSP RULE: ONLY THE CLIENT'S OWN SIDE CAN BE HURT ═══════════════════
+ * The client is Jana Sena, the junior partner of the TDP-led coalition.
+ * Only attacks on Pawan Kalyan, JSP leaders and JSP-run departments/schemes
+ * are negative for the client. TDP, BJP and the coalition government stay
+ * `ally` for the dashboards, but an attack on them, or praise of them, is
+ * NEUTRAL here: it is neither the client's problem nor the client's credit.
+ * An unnamed civic complaint is also neutral, unless it is about a department
+ * a JSP minister runs (ctx.client_department, from politicalContextService).
+ * ════════════════════════════════════════════════════════════════════════
+ */
+const CLIENT_PARTY = String(OUR_PARTY.id || '').toLowerCase();
+
+const CANONICAL_TO_KEY = new Map(
+    Object.entries(POLITICAL_ENTITIES).map(([k, e]) => [String(e.canonical || '').toLowerCase(), k]),
+);
+
+/** Roster entity for an actor object, a key or a canonical label. */
+const entityFor = (ref) => {
+    if (!ref) return null;
+    if (typeof ref === 'string') {
+        const key = resolveEntityKey(ref) || CANONICAL_TO_KEY.get(ref.toLowerCase());
+        return key ? POLITICAL_ENTITIES[key] : null;
+    }
+    const key = resolveEntityKey(ref.key || ref.canonical)
+        || CANONICAL_TO_KEY.get(String(ref.canonical || ref.text || '').toLowerCase());
+    return key ? POLITICAL_ENTITIES[key] : null;
+};
+
+/**
+ * True when an ALLY-side entity is a coalition partner rather than the client
+ * (TDP, BJP, the state/union government, a TDP-run scheme). Unknown entities
+ * are not treated as partners, so the matrix behaves as before for them.
+ */
+const isCoalitionPartner = (ref) => {
+    const ent = entityFor(ref);
+    if (!ent || ent.alignment !== 'ally') return false;
+    if (String(ent.party || '').toLowerCase() !== CLIENT_PARTY) return true;
+    return ent.type === 'scheme' && ent.client_owned === false;
+};
+
+const isClientEntity = (ref) => {
+    const ent = entityFor(ref);
+    return !!ent && ent.alignment === 'ally' && !isCoalitionPartner(ref);
+};
 
 /**
  * Alignment for a resolved actor. Prefers the affiliation the resolver already
@@ -72,6 +119,12 @@ const canonicalOf = (resolvedActor) => {
  */
 const findCtxHit = (ctx, alignment) => {
     const list = ctx && Array.isArray(ctx.mentioned_entities) ? ctx.mentioned_entities : [];
+    // On the ally side, a JSP entity outranks a coalition partner named
+    // alongside it: "CBN and Pawan failed the farmers" is about the client.
+    if (alignment === 'ally') {
+        const own = list.find((e) => e.alignment === 'ally' && isClientEntity(e));
+        if (own) return own;
+    }
     return list.find((e) => e.alignment === alignment) || null;
 };
 
@@ -97,6 +150,16 @@ const applyMatrix = (side, entityLabel, tone, rationale) => ({
 });
 
 const applyMatrixCore = (side, entityLabel, tone, rationale) => {
+    if (side === 'ally' && isCoalitionPartner(entityLabel)) {
+        // JSP rule (top of file): a coalition partner is neither the client's
+        // problem nor the client's credit.
+        return {
+            stance: 'neutral',
+            beneficiary: 'none',
+            attack_target: '',
+            rationale: `${rationale} — coalition partner, not ${OUR_PARTY.name} (neutral)`,
+        };
+    }
     if (side === 'ally') {
         if (tone === 'negative') {
             return { stance: 'anti_target', beneficiary: 'opposition', attack_target: entityLabel || '', rationale };
@@ -124,14 +187,29 @@ const applyMatrixCore = (side, entityLabel, tone, rationale) => {
  * implicates the RULING government by default, and a civic improvement
  * credits it.
  */
-const civicVerdict = (tone) => {
-    if (tone === 'negative') {
-        return { stance: 'anti_target', beneficiary: 'opposition', attack_target: '', rationale: 'civic grievance (unnamed)' };
+const civicVerdict = (tone, ctx) => {
+    // JSP rule: an unnamed complaint is the coalition government's (TDP-led)
+    // problem — neutral for the client — UNLESS it is about a department a
+    // JSP minister runs (Panchayat Raj/MGNREGA/rural water/forests → Pawan
+    // Kalyan; ration/civil supplies → Nadendla Manohar; tourism → Kandula
+    // Durgesh). Then it lands on that minister.
+    const dept = ctx && ctx.client_department;
+    if (dept && dept.minister) {
+        const why = `civic grievance about a JSP-run department (${dept.department})`;
+        if (tone === 'negative') {
+            return { stance: 'anti_target', beneficiary: 'opposition', attack_target: dept.minister, rationale: why, scored_entity: dept.minister, scored_side: 'ally' };
+        }
+        if (tone === 'positive') {
+            return { stance: 'pro_target', beneficiary: 'ours', attack_target: '', rationale: why, scored_entity: dept.minister, scored_side: 'ally' };
+        }
+        return { stance: 'neutral', beneficiary: 'none', attack_target: '', rationale: `${why}, neutral tone` };
     }
-    if (tone === 'positive') {
-        return { stance: 'pro_target', beneficiary: 'ours', attack_target: '', rationale: 'civic improvement (unnamed)' };
-    }
-    return { stance: 'neutral', beneficiary: 'none', attack_target: '', rationale: 'civic grievance (unnamed, neutral tone)' };
+    return {
+        stance: 'neutral',
+        beneficiary: 'none',
+        attack_target: '',
+        rationale: `civic grievance (unnamed${tone === 'neutral' ? ', neutral tone' : ''}) — coalition government, not ${OUR_PARTY.name} (neutral)`,
+    };
 };
 
 /**
@@ -168,19 +246,21 @@ const compute = ({
     // implicates the government even when nobody is named ("no water in
     // Porvorim for 4 days").
     if (!resolvedActors.length && !candidateSubjects.length && !resolvedTarget) {
-        if (ctx && ctx.mode === 'civic_grievance') return civicVerdict(civicTone);
+        if (ctx && ctx.mode === 'civic_grievance') return civicVerdict(civicTone, ctx);
         // The extractor named nobody, but the post itself names roster entities
         // of ONE camp only (a tagged handle, 'सुशासन सरकार') and has a clear tone:
         // that camp is what the tone is about.
         const ctxSides = [...new Set((ctx?.mentioned_entities || []).map((e) => e.alignment).filter((a) => a === 'ally' || a === 'opposition'))];
         if (ctxSides.length === 1 && (tone === 'positive' || tone === 'negative')) {
-            const named = ctx.mentioned_entities.find((e) => e.alignment === ctxSides[0]);
+            const named = findCtxHit(ctx, ctxSides[0]);
             return applyMatrix(ctxSides[0], canonicalOf(named), tone, 'context rule (one camp named)');
         }
         return { stance: 'unrelated', beneficiary: 'none', attack_target: '', rationale: 'no actors/subjects' };
     }
 
-    const allyHit = resolvedActors.find((r) => alignmentOf(r) === 'ally');
+    // A JSP actor outranks a coalition partner named in the same post.
+    const allyHit = resolvedActors.find((r) => alignmentOf(r) === 'ally' && isClientEntity(r))
+        || resolvedActors.find((r) => alignmentOf(r) === 'ally');
     const oppHit = resolvedActors.find((r) => alignmentOf(r) === 'opposition');
 
     // Stage 2 found nothing political, but the extractor resolved a rostered
@@ -330,7 +410,7 @@ const compute = ({
      * any leader was named.
      */
     if (ctx && ctx.mode === 'civic_grievance') {
-        return civicVerdict(civicTone);
+        return civicVerdict(civicTone, ctx);
     }
 
     /**
@@ -349,4 +429,4 @@ const compute = ({
     };
 };
 
-module.exports = { compute, applyMatrix, alignmentOf };
+module.exports = { compute, applyMatrix, alignmentOf, isCoalitionPartner, isClientEntity };

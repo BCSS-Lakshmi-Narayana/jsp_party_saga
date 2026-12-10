@@ -18,7 +18,8 @@ const Source = require('../src/models/Source');
 
 const argv = process.argv.slice(2);
 const BATCH = Number((argv[argv.indexOf('--batch') + 1]) || 100) || 100;
-const OUT = path.join(__dirname, 'ka_reviews');
+// --out <dir>: write the queue OUTSIDE backend/ (it holds scraped posts). Default kept for old habits.
+const OUT = argv.includes('--out') ? path.resolve(argv[argv.indexOf('--out') + 1]) : path.join(__dirname, 'ka_reviews');
 const clip = (s, n) => { const t = String(s || '').replace(/\s+/g, ' ').trim(); return t.length > n ? `${t.slice(0, n)}…` : t; };
 
 async function main() {
@@ -58,7 +59,7 @@ async function main() {
         fs.writeFileSync(path.join(OUT, `queue_${String(n).padStart(2, '0')}.json`), JSON.stringify(items.slice(i, i + BATCH), null, 1));
     }
     const k = items.reduce((o, x) => { o[x.kind] = (o[x.kind] || 0) + 1; return o; }, {});
-    console.log(`[ka_review_queue] ${items.length} pending (${JSON.stringify(k)}) → ${n} file(s) in scripts/ka_reviews/`);
+    console.log(`[ka_review_queue] ${items.length} pending (${JSON.stringify(k)}) → ${n} file(s) in ${OUT}`);
     await mongoose.disconnect();
     process.exit(0);
 }

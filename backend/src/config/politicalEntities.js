@@ -268,7 +268,7 @@ const STATE_GOVERNMENT_ENTITY = {
     priority: PRIORITY.RULING_PARTY,
     aliases: [
         'government of andhra pradesh', 'andhra pradesh government', 'govt of andhra pradesh', 'andhra pradesh govt',
-        'ap government', 'ap govt', 'ap state government', 'ap sarkar', 'kootami government',
+        'ap government', 'ap govt', 'ap state government', 'ap sarkar', 'kootami government', 'coalition government', 'coalition govt', 'alliance government',
         'kootami prabhutvam', 'nda government in andhra pradesh', 'nda govt in ap',
         'ap i&pr', 'i&pr andhra pradesh',
         'ఏపీ ప్రభుత్వం', 'ఆంధ్రప్రదేశ్ ప్రభుత్వం', 'రాష్ట్ర ప్రభుత్వం', 'కూటమి ప్రభుత్వం', 'కూటమి సర్కార్', 'ఎన్డీఏ ప్రభుత్వం',
@@ -508,6 +508,10 @@ const GOVERNMENT_SCHEMES = {
     },
 };
 
+// Schemes run by a JSP minister: Deepam-2 (Food & Civil Supplies, Nadendla
+// Manohar) and Palle Panduga (Panchayat Raj, Deputy CM Pawan Kalyan).
+const CLIENT_OWNED_SCHEMES = new Set(['scheme-deepam', 'scheme-palle-panduga']);
+
 for (const [key, scheme] of Object.entries(GOVERNMENT_SCHEMES)) {
     POLITICAL_ENTITIES[key] = {
         canonical: scheme.canonical,
@@ -520,6 +524,10 @@ for (const [key, scheme] of Object.entries(GOVERNMENT_SCHEMES)) {
         alignment: 'ally',
         priority: 55,
         derived: false,
+        // Run by a Jana Sena minister's department? Only those count as the
+        // client's own record in the stance engine; the rest are coalition
+        // (TDP-run) schemes and score neutral, like TDP itself.
+        client_owned: CLIENT_OWNED_SCHEMES.has(key),
         aliases: [...new Set(scheme.aliases.map((a) => String(a).toLowerCase().trim()).filter(Boolean))],
     };
 }

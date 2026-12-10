@@ -216,6 +216,46 @@ const mhEntities = require('../config/mhPoliticalEntities');
 
 const CEREMONIAL_RX = /(నివాళులు|నివాళి|జయంతి|వర్ధంతి|సంతాపం|అమరవీరులకు|మరణం|श्रद्धांजलि|श्रद्धा सुमन|जयंती|पुण्यतिथि|पुण्य तिथि|बलिदान दिवस|शहादत दिवस|शोक संवेदना|निधन|tribute|condolence|birth anniversary|death anniversary|jayanti|punyatithi|homage|rest in peace|\brip\b)/i;
 
+/**
+ * Departments run by Jana Sena ministers. An unnamed complaint about one of
+ * these lands on the JSP minister (stanceEngine.civicVerdict); any other
+ * unnamed civic complaint is the TDP-led government's and scores neutral.
+ * Specific phrases only — the same substring rules as the civic list above.
+ */
+const CLIENT_DEPARTMENTS = [
+    {
+        minister: 'Pawan Kalyan',
+        department: 'Panchayat Raj, Rural Development, Rural Water Supply, Environment & Forests',
+        tokens: [
+            'panchayat raj', 'panchayati raj', 'gram panchayat', 'rural development', 'mgnrega', 'mgnregs', 'nrega',
+            'upadhi hami', 'upadi hami', 'employment guarantee', 'job card', 'rural water supply', 'jal jeevan',
+            'forest department', 'forest officials', 'forest land', 'red sanders', 'pollution control board', 'appcb',
+            'పంచాయతీరాజ్', 'పంచాయతీ రాజ్', 'గ్రామ పంచాయతీ', 'ఉపాధి హామీ', 'గ్రామీణ నీటి సరఫరా', 'జల్ జీవన్',
+            'అటవీ శాఖ', 'ఎర్రచందనం', 'కాలుష్య నియంత్రణ',
+        ],
+    },
+    {
+        minister: 'Nadendla Manohar',
+        department: 'Food & Civil Supplies',
+        tokens: [
+            'ration mafia', 'ration rice', 'pds rice', 'ration shop', 'ration card', 'ration dealer', 'civil supplies',
+            'paddy procurement', 'grain procurement', 'free gas cylinder', 'free cylinder', 'ఉచిత గ్యాస్', 'రేషన్', 'పౌరసరఫరా', 'పౌర సరఫరా', 'ధాన్యం కొనుగోలు',
+        ],
+    },
+    {
+        minister: 'Kandula Durgesh',
+        department: 'Tourism, Culture & Cinematography',
+        tokens: ['tourism department', 'ap tourism', 'aptdc', 'cinema ticket', 'movie ticket', 'పర్యాటక శాఖ', 'టికెట్ ధరల'],
+    },
+];
+
+const findClientDepartment = (lowerText) => {
+    for (const d of CLIENT_DEPARTMENTS) {
+        if (d.tokens.some((t) => tokenOccurs(lowerText, t))) return { minister: d.minister, department: d.department };
+    }
+    return null;
+};
+
 const containsCivicSignal = (lowerText) => {
     if (ACCIDENT_RX.test(lowerText) && !ADMIN_BLAME_RX.test(lowerText)) return false;
     return CIVIC_GRIEVANCE_TOKENS.some((token) => tokenOccurs(lowerText, token));
@@ -454,7 +494,8 @@ const buildPoliticalContext = (text, { taggedKeyword = '', authorHandle = '', pl
     // Babush Monserrate and @sardesairajdeep Vijai Sardesai.
     const authorEntity = resolveAuthorEntity(authorHandle, vertical);
 
-    const hasCivic = containsCivicSignal(lower);
+    const clientDepartment = findClientDepartment(lower);
+    const hasCivic = containsCivicSignal(lower) || !!clientDepartment;
     // Tributes, condolences, anniversaries: praise there is courtesy, not a
     // political position (see the ceremonial guard in politicalSentimentService).
     const ceremonial = CEREMONIAL_RX.test(raw);
@@ -487,6 +528,8 @@ const buildPoliticalContext = (text, { taggedKeyword = '', authorHandle = '', pl
         has_ally_mention: hasAlly,
         has_opposition_mention: hasOpposition,
         has_civic_signal: hasCivic,
+        // { minister, department } when the post is about a JSP-run department.
+        client_department: clientDepartment,
         ceremonial,
         // false ⇒ the post is not about this state at all (no state name,
         // place or in-state roster entity) and can only be `unrelated`.

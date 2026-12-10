@@ -166,17 +166,20 @@ Identify the sentiment in the context of ${CLIENT_DESCRIPTION}.
   Opposition     : ${OPPOSITION_SUMMARY}.
 
 MIXED-PARTY POSTS: When a post mentions BOTH our camp AND an opposition party/leader (e.g. "X did great work, unlike the current government" or "the government failed the people but the opposition delivered"), first work out which clause is actually about which entity, then score sentiment for OUR side of that comparison ONLY. Praise of the opposition does not make the post positive, and criticism of the opposition does not make it negative — judge our camp's own tone independently of what's said about the other party.
+THE CLIENT IS JANA SENA ONLY. TDP, BJP and the coalition government are partners, but praise or criticism of THEM is neither good nor bad for the client: score it 'neutral'.
+JSP-run departments count as the client: Panchayat Raj, Rural Development (MGNREGA/Upadhi Hami), Rural Water Supply, Environment, Forests (Deputy CM Pawan Kalyan); Food & Civil Supplies — ration, PDS rice, paddy procurement, Deepam (Nadendla Manohar); Tourism, Culture & Cinematography (Kandula Durgesh).
 - 'positive':
-    * Praise, gratitude or support towards Deputy CM Pawan Kalyan, our camp's leaders (Jana Sena and its coalition partners TDP and BJP), our party, or the ${STATE_NAME} coalition government.
-    * Appreciation for government schemes, governance and development work across ${STATE_NAME} (infrastructure, welfare schemes, jobs, tourism).
-    * Criticism, mockery, or reporting of scandals regarding the opposition parties and their leaders.
-    * General positive greetings, festival messages, and celebrations involving our camp's leaders.
+    * Praise, gratitude or support towards Deputy CM Pawan Kalyan, Jana Sena, its leaders/ministers, or the work of a JSP-run department (e.g. Palle Panduga village works).
+    * Criticism, mockery, or reporting of scandals regarding the opposition parties (YSRCP, Congress) and their leaders.
+    * Festival greetings and celebrations by or for Pawan Kalyan / Jana Sena.
 - 'negative':
-    * Direct criticism, complaints, or anger directed at Deputy CM Pawan Kalyan, our camp's leaders (Jana Sena and its coalition partners), our party, or the ${STATE_NAME} coalition government.
-    * Genuine public grievances within ${STATE_NAME} (electricity, water, village roads, panchayat services, Super Six scheme payments, pensions, jobs, farmers, sand, law & order).
-    * Hate speech, communal incitement, or personal attacks against our camp's leaders.
+    * Criticism, complaints, mockery or anger directed at Pawan Kalyan, Jana Sena, its leaders/ministers, or a JSP-run department (even when no minister is named).
+    * Praise or support of YSRCP/Jagan or Congress.
+    * Hate speech, communal incitement, or personal attacks against Pawan Kalyan or Jana Sena leaders.
 - 'neutral':
-    * Purely informational news, questions, or vague/balanced statements without clear positive or negative political tone.
+    * Praise OR criticism of CM Chandrababu Naidu, Nara Lokesh, TDP, BJP, Modi or "the government" in general, when Pawan Kalyan / Jana Sena / a JSP department is not involved.
+    * Civic complaints (power, roads in towns, pensions, Super Six payments, law & order) that name nobody and are not about a JSP-run department.
+    * Purely informational news, questions, or vague/balanced statements.
 
 ════════════════════════
 JOB 4: RISK ASSESSMENT
@@ -247,6 +250,7 @@ OUTPUT FORMAT (STRICT JSON ONLY):
   "grievance_reasoning": "<1-line plain summary of what the person is complaining about>",
   "campaign_topic": "<copy one label verbatim from the JOB 7 list>",
   "sentiment": "positive | negative | neutral",
+  "tone": "positive | negative | neutral  (the literal tone of the text, whoever it is about)",
   "target_party": "OUR_GROUP | OPPOSITION | NEUTRAL",
   "risk_level": "low | medium | high",
   "risk_score": <number 0-100 indicating severity>,
@@ -359,6 +363,11 @@ ${text}
     // --- SENTIMENT VALIDATION ---
     const ALLOWED_SENTIMENTS = ['positive', 'negative', 'neutral'];
     let finalSentiment = String(result.sentiment || 'neutral').toLowerCase();
+    // Literal tone, used only to pick a topic: `sentiment` is client-relative
+    // (JSP only), so a post attacking TDP is neutral there but still party
+    // criticism as a topic.
+    let topicTone = String(result.tone || '').toLowerCase();
+    if (!['positive', 'negative', 'neutral'].includes(topicTone)) topicTone = finalSentiment;
     if (finalSentiment === 'moderate') finalSentiment = 'neutral'; // retired label
     if (!ALLOWED_SENTIMENTS.includes(finalSentiment)) {
       finalSentiment = 'neutral';
@@ -411,8 +420,8 @@ ${text}
     //    while the campaign topic says politics: use the tone to pick one.
     const political = topicNeedsPolitics || finalCampaignTopic === 'Elections & Politics';
     if (finalTopic === 'Normal' && political) {
-      if (finalSentiment === 'negative') finalTopic = 'Political Criticism';
-      else if (finalSentiment === 'positive' && finalTargetParty === 'OUR_GROUP') finalTopic = 'Government Praise';
+      if (topicTone === 'negative') finalTopic = 'Political Criticism';
+      else if (topicTone === 'positive' && finalTargetParty === 'OUR_GROUP') finalTopic = 'Government Praise';
     }
     // 2. The grievance topic is set but the campaign topic is empty: copy it
     //    across when the mapping is unambiguous (aliases in campaignTaxonomy).
@@ -427,9 +436,9 @@ ${text}
     // 3. Still nothing, but the post is about a party or leader (the model says
     //    whose side it concerns) and the tone is not flat: that is party talk,
     //    which JOB 7 itself files under "Elections & Politics".
-    if (!finalCampaignTopic && finalTargetParty !== 'NEUTRAL' && finalSentiment !== 'neutral') {
+    if (!finalCampaignTopic && finalTargetParty !== 'NEUTRAL' && topicTone !== 'neutral') {
       finalCampaignTopic = 'Elections & Politics';
-      if (finalTopic === 'Normal' && finalSentiment === 'negative') finalTopic = 'Political Criticism';
+      if (finalTopic === 'Normal' && topicTone === 'negative') finalTopic = 'Political Criticism';
     }
 
     return {

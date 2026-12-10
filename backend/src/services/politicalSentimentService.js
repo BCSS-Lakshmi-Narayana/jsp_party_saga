@@ -36,7 +36,7 @@
 
 const { chatJson } = require('./llmProvider');
 const { resolve: resolveEntities } = require('./entityResolver');
-const { compute: computeStance } = require('./stanceEngine');
+const { compute: computeStance, isCoalitionPartner } = require('./stanceEngine');
 const { fuse: fuseConfidence } = require('./confidenceGate');
 const {
     POLITICAL_ENTITIES,
@@ -143,6 +143,8 @@ const HOST_PROMPT_PROFILE = {
   • Headline idioms: "B slams / hits back at / counters A" = POSITIVE to B, NEGATIVE to A. "A exposed", "A rattled", "A humiliated", "A silenced" = NEGATIVE to A. "Psycho", "Jalaga" mock Jagan = NEGATIVE to YSRCP; "Red Book" threats are argued by both sides — read who is accused.
   • Sakshi (TV/paper) is owned by Jagan's family and pro-YSRCP; Eenadu/ETV and ABN Andhra Jyothy lean TDP. A media outlet's slant is not the target — read what the text says.
   • If a post praises one leader and attacks another, sentiment_target = the ATTACKED one, target_tone "negative".
+  • Jana Sena ministers' departments: Panchayat Raj, Rural Development (MGNREGA / Upadhi Hami), Rural Water Supply, Environment, Forests and Science & Technology are Deputy CM Pawan Kalyan's; Food & Civil Supplies (ration, PDS rice, "ration mafia", paddy procurement, Deepam gas cylinders) is Nadendla Manohar's; Tourism, Culture & Cinematography is Kandula Durgesh's. A complaint or praise about one of these departments that names no leader → sentiment_target = that minister.
+  • If a post criticises both a TDP/BJP leader and Pawan Kalyan or Jana Sena, sentiment_target = Pawan Kalyan / Jana Sena.
   • About Telangana (Revanth Reddy, KCR, KTR, BRS, GHMC, Hyderabad civic issues) or another state, with no Andhra Pradesh leader, party or issue: sentiment_target null — Telugu text is not by itself about Andhra Pradesh.`,
     pairExample: `      → "Jagan gave a fiery speech and exposed the government" ⇒ EITHER sentiment_target = Jagan with target_tone "positive", OR sentiment_target = the government with target_tone "negative". NOT Jagan with "negative".`,
 };
@@ -553,6 +555,11 @@ const analyzePoliticalSentiment = async (text, politicalContext, options = {}) =
              */
             let guardSettled = false;
             {
+                // A coalition-partner / unnamed-civic NEUTRAL (stanceEngine JSP rule)
+                // would have been sided before that rule, so it gets the same
+                // no-state-context guard: an off-state post stays `unrelated`.
+                const partnerNeutral = stanceResult.stance === 'neutral'
+                    && /coalition (partner|government)|JSP-run department/.test(String(stanceResult.rationale || ''));
                 const sided = /^(pro|anti)_target/.test(String(stanceResult.stance || ''));
                 const settle = (stance, why) => {
                     guardSettled = true;
@@ -561,7 +568,7 @@ const analyzePoliticalSentiment = async (text, politicalContext, options = {}) =
                     stanceResult.attack_target = '';
                     stanceResult.rationale = `${stanceResult.rationale || ''} → ${why}`.trim();
                 };
-                if (sided && ctx.has_state_signal === false) {
+                if ((sided || partnerNeutral) && ctx.has_state_signal === false) {
                     settle('unrelated', 'no state context: unrelated');
                 } else if (sided && ctx.ceremonial && String(stanceResult.stance).startsWith('anti_target')
                     && (toneTarget === 'positive' || genericSentiment === 'positive')) {
@@ -690,15 +697,17 @@ const analyzePoliticalSentiment = async (text, politicalContext, options = {}) =
                         (e) => String(e.canonical || '').toLowerCase() === wanted
                             || String(e.key || '').toLowerCase() === wanted,
                     );
-                    if (attacked && attacked.alignment === 'ally') {
+                    // JSP rule: only the client's own side can be attacked — a
+                    // coalition partner (TDP/BJP/govt) stays neutral (stanceEngine).
+                    if (attacked && attacked.alignment === 'ally' && !isCoalitionPartner(attacked)) {
                         console.warn(`[politicalSentiment] Consistency enforcer: attack on ally "${verdict.attack_target}" in ${ctx.mode} mode cannot be neutral/unrelated. Correcting stance → anti_target.`);
                         verdict.stance = 'anti_target';
                         verdict.beneficiary = 'opposition';
                     }
                 } else if (verdict.target_tone === 'negative') {
                     const targetEntity = String(verdict.target_entity || '').toLowerCase().trim();
-                    const targetIsAlly = (ctx.mentioned_entities || []).some(
-                        (e) => e.alignment === 'ally'
+                    const targetIsAlly = !isCoalitionPartner(verdict.target_entity) && (ctx.mentioned_entities || []).some(
+                        (e) => e.alignment === 'ally' && !isCoalitionPartner(e)
                             && (String(e.canonical || '').toLowerCase() === targetEntity
                                 || String(e.key || '').toLowerCase() === targetEntity),
                     );
