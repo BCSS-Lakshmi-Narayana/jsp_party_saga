@@ -194,8 +194,11 @@ const upsertDefaultUser = async ({ email, password, full_name, role, previousEma
 const createDefaultUsers = async () => {
   try {
     const defaultUsers = [
+      // Created only when DEFAULT_ADMIN_EMAIL is set. There is no fallback
+      // address: the old 'admin@kawatch.local' default (from the Karnataka copy)
+      // re-created an unwanted superadmin on every boot.
       {
-        email: process.env.DEFAULT_ADMIN_EMAIL || 'admin@kawatch.local',
+        email: process.env.DEFAULT_ADMIN_EMAIL,
         password: process.env.DEFAULT_ADMIN_PASSWORD,
         full_name: process.env.DEFAULT_ADMIN_NAME || 'JSP Political Watch Super Admin',
         role: 'superadmin'

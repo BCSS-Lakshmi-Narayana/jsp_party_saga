@@ -2,7 +2,7 @@
  * seed_rbac_users.js
  * ─────────────────────────────────────────────────────────────────────
  * Idempotent seed for the RBAC rollout. Creates / updates:
- *   1. Super admin    (SUPERADMIN_EMAIL, default admin@kawatch.local)
+ *   1. Super admin    (only when SUPERADMIN_EMAIL is set; no default address)
  *   2. Optionally, one constituency-scoped senior-leader login, when
  *      SENIOR_LEADER_EMAIL + SENIOR_LEADER_CONSTITUENCY are set in .env
  *      (e.g. a leader who should see only their own seat's data).
@@ -58,12 +58,17 @@ const main = async () => {
   const dbName = process.env.DB_NAME ? String(process.env.DB_NAME).trim() : undefined;
   await mongoose.connect(uri, dbName ? { dbName } : undefined);
   try {
-    await upsertUser({
-      email: process.env.SUPERADMIN_EMAIL || 'admin@kawatch.local',
-      password: process.env.SUPERADMIN_PASSWORD,
-      full_name: 'JSP Political Watch Super Admin',
-      role: 'superadmin',
-    });
+    // No fallback address: a superadmin is created only when SUPERADMIN_EMAIL is set.
+    if (process.env.SUPERADMIN_EMAIL) {
+      await upsertUser({
+        email: process.env.SUPERADMIN_EMAIL,
+        password: process.env.SUPERADMIN_PASSWORD,
+        full_name: 'JSP Political Watch Super Admin',
+        role: 'superadmin',
+      });
+    } else {
+      console.log('SUPERADMIN_EMAIL not set - no superadmin created or changed.');
+    }
 
     if (process.env.SENIOR_LEADER_EMAIL && process.env.SENIOR_LEADER_CONSTITUENCY) {
       await upsertUser({

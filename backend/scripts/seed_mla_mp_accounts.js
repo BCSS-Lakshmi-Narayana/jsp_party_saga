@@ -59,7 +59,7 @@ const MP_PARTY_BY_LS = Object.fromEntries(
 );
 const isTracked = (party) => ALL_PARTIES || TRACKED_MLA_PARTIES.has(String(party || '').toUpperCase());
 
-const EMAIL_DOMAIN = process.env.MLA_MP_EMAIL_DOMAIN || 'kawatch.local';
+const EMAIL_DOMAIN = process.env.MLA_MP_EMAIL_DOMAIN || 'jsp.blurasaga.com';
 
 /** Lok Sabha slug → display name, from the roster (e.g. janjgirchampa → Janjgir-Champa). */
 const LS_DISPLAY = Object.fromEntries(
