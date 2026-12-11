@@ -2,6 +2,7 @@ import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { RefreshCw, SlidersHorizontal, Calendar, X, ChevronDown } from 'lucide-react';
 import { STATE_MLAS, STATE_DISTRICTS } from '../../../data/stateMLAs';
 import { BRAND } from '../../../config/partyMedia';
+import { ALL_TIME_FROM } from './useDashboardData';
 
 // The state's current districts, from the generated roster data.
 const DISTRICTS = STATE_DISTRICTS;
@@ -35,6 +36,7 @@ const APDashboardHeader = ({ filters, onFiltersChange, onRefresh, loading }) => 
     const fromStr = filters.from;
     const toStr = filters.to;
     if (!fromStr || !toStr) return 'custom';
+    if (fromStr === ALL_TIME_FROM && toStr === getYYYYMMDD(new Date())) return 'all_time';
 
     const today = new Date();
     const getPresetDates = (presetKey) => {
@@ -94,6 +96,10 @@ const APDashboardHeader = ({ filters, onFiltersChange, onRefresh, loading }) => 
     let from, to;
 
     switch (presetKey) {
+      case 'all_time':
+        onFiltersChange({ from: ALL_TIME_FROM, to: getYYYYMMDD(today) });
+        setShowDatePickerDropdown(false);
+        return;
       case 'today':
         from = today;
         to = today;
@@ -149,10 +155,12 @@ const APDashboardHeader = ({ filters, onFiltersChange, onRefresh, loading }) => 
 
   const getFormattedLabel = () => {
     if (!filters.from || !filters.to) return 'Select Date Range';
+    if (activePreset === 'all_time') return 'All Time';
     return `${formatDateLabel(filters.from)} - ${formatDateLabel(filters.to)}`;
   };
 
   const PRESETS = [
+    { key: 'all_time', label: 'All Time' },
     { key: 'today', label: 'Today' },
     { key: 'yesterday', label: 'Yesterday' },
     { key: 'this_week', label: 'This Week' },

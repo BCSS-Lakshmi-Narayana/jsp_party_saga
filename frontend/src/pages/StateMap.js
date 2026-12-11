@@ -6,7 +6,7 @@ import { Card } from '../components/ui/card';
 import PortraitImg from '../components/PortraitImg';
 
 // Revamped Dashboard Component imports
-import { useDashboardData } from '../components/dashboard/apDashboard/useDashboardData';
+import { useDashboardData, ALL_TIME_FROM } from '../components/dashboard/apDashboard/useDashboardData';
 import APDashboardHeader from '../components/dashboard/apDashboard/APDashboardHeader';
 import APKpiRow from '../components/dashboard/apDashboard/APKpiRow';
 import APMap from '../components/dashboard/apDashboard/APMap';
@@ -120,6 +120,7 @@ const StateMap = ({ embedded = false }) => {
         data={data.kpis}
         loading={loading.kpis}
         compareLabel={getCompareLabel()}
+        hideCompare={filters.from === ALL_TIME_FROM}
         fromDate={filters.from}
         toDate={filters.to}
         district={filters.district}

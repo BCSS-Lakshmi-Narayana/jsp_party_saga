@@ -13,11 +13,11 @@ const formatLocalYYYYMMDD = (d) => {
   return `${year}-${month}-${day}`;
 };
 
-const defaultFrom = () => {
-  const d = new Date();
-  d.setDate(d.getDate() - 6); // 7 days total including today
-  return formatLocalYYYYMMDD(d);
-};
+// "All Time" is sent as an explicit early start date: the backend falls back
+// to the last 7 days when `from` is missing, so an empty range is not all time.
+export const ALL_TIME_FROM = '2015-01-01';
+
+const defaultFrom = () => ALL_TIME_FROM;
 
 const defaultTo = () => formatLocalYYYYMMDD(new Date());
 

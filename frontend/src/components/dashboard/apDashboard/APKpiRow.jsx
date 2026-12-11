@@ -9,7 +9,7 @@ import {
 /**
  * APKpiRow — 8-card KPI summary strip with horizontal layout and custom styles
  */
-const APKpiRow = ({ data, loading, compareLabel, fromDate, toDate, district, sentiment, platform }) => {
+const APKpiRow = ({ data, loading, compareLabel, hideCompare, fromDate, toDate, district, sentiment, platform }) => {
   const kpis = data?.kpis || {};
   const navigate = useNavigate();
 
@@ -151,7 +151,7 @@ const APKpiRow = ({ data, loading, compareLabel, fromDate, toDate, district, sen
             tooltip={card.tooltip}
             loading={loading}
             compareLabel={compareLabel}
-            hideCompare={card.hideCompare}
+            hideCompare={hideCompare || card.hideCompare}
             onClick={card.onClick}
           />
         );
