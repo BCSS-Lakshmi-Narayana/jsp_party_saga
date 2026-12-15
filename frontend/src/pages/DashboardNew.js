@@ -473,9 +473,12 @@ const Dashboard = () => {
 
   useEffect(() => {
     fetchDashboardData();
+    // Background refresh: once a minute, and not at all while the tab is
+    // hidden. This was every 15 s regardless, and each round is five API
+    // calls — enough to keep a busy server permanently behind.
     const timer = setInterval(() => {
-      refreshDashboard();
-    }, 15000);
+      if (!document.hidden) refreshDashboard();
+    }, 60000);
     return () => clearInterval(timer);
   }, [fetchDashboardData, refreshDashboard]);
 

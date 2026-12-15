@@ -61,6 +61,9 @@ export function useDashboardData() {
 
   const [errors, setErrors] = useState({});
   const abortRef = useRef(null);
+  // Latest request id per section. A slow response for old filters must not
+  // overwrite the data of a newer request (responses can take 10s+).
+  const requestSeq = useRef({});
 
   const buildParams = useCallback((extra = {}) => {
     const p = {};
@@ -73,32 +76,40 @@ export function useDashboardData() {
   }, [filters]);
 
   const fetchSection = useCallback(async (key, endpoint, params = {}) => {
+    const seq = (requestSeq.current[key] = (requestSeq.current[key] || 0) + 1);
+    const isLatest = () => requestSeq.current[key] === seq;
     setLoading(prev => ({ ...prev, [key]: true }));
     try {
       const res = await api.get(endpoint, { params: buildParams(params) });
+      if (!isLatest()) return;
       setData(prev => ({ ...prev, [key]: res.data }));
       setErrors(prev => ({ ...prev, [key]: null }));
     } catch (err) {
+      if (!isLatest()) return;
       setErrors(prev => ({ ...prev, [key]: err.message }));
     } finally {
-      setLoading(prev => ({ ...prev, [key]: false }));
+      if (isLatest()) setLoading(prev => ({ ...prev, [key]: false }));
     }
   }, [buildParams]);
 
   const fetchAll = useCallback(() => {
     // Critical path — fetch in parallel
-    fetchSection('kpis',               '/dashboard/ap-kpis');
-    fetchSection('sentimentTrend',     '/dashboard/ap-sentiment-trend');
-    fetchSection('mentionTrend',       '/dashboard/ap-mention-trend');
-    fetchSection('sourceDistribution', '/dashboard/ap-source-distribution');
-    fetchSection('districtPerformance','/dashboard/ap-district-performance');
-    fetchSection('topTopics',          '/dashboard/ap-top-topics', { limit: 10 });
-    fetchSection('alertsSummary',      '/dashboard/ap-alerts-summary');
-    fetchSection('recentActivity',     '/dashboard/ap-recent-activity', { limit: 8 });
-    fetchSection('mapData',            '/dashboard/ap-map-data');
-    fetchSection('geoHighlights',      '/dashboard/ap-geo-highlights');
-    // AI insights — lazy, slightly delayed to not block critical path
-    setTimeout(() => fetchSection('aiInsights', '/dashboard/ap-ai-insights'), 800);
+    const critical = [
+      fetchSection('kpis',               '/dashboard/ap-kpis'),
+      fetchSection('sentimentTrend',     '/dashboard/ap-sentiment-trend'),
+      fetchSection('mentionTrend',       '/dashboard/ap-mention-trend'),
+      fetchSection('sourceDistribution', '/dashboard/ap-source-distribution'),
+      fetchSection('districtPerformance','/dashboard/ap-district-performance'),
+      fetchSection('topTopics',          '/dashboard/ap-top-topics', { limit: 10 }),
+      fetchSection('alertsSummary',      '/dashboard/ap-alerts-summary'),
+      fetchSection('recentActivity',     '/dashboard/ap-recent-activity', { limit: 8 }),
+      fetchSection('mapData',            '/dashboard/ap-map-data'),
+      fetchSection('geoHighlights',      '/dashboard/ap-geo-highlights'),
+    ];
+    // AI insights can call an LLM, so it runs only after everything else on
+    // the page has settled (success or failure), not on a fixed 800 ms timer
+    // that fired while the other requests were still being served.
+    Promise.allSettled(critical).then(() => fetchSection('aiInsights', '/dashboard/ap-ai-insights'));
   }, [fetchSection]);
 
   useEffect(() => {

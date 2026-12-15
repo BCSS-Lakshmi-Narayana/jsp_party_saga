@@ -183,24 +183,99 @@ const toneTowardLeader = (analysis, ek) => {
     return 'neutral';
 };
 
-const computeLeaderMentionStats = async (GrievanceModel, match) => {
+/**
+ * Per-post association cache.
+ *
+ * Which seats a post mentions depends only on its text and author, not on the
+ * date/platform/tenant window being summarised. Fetching that text is the slow
+ * part (the DB round trip is long; ~13 MB for the corpus), and matching it is
+ * a further few seconds of CPU on the single Node thread. So the association
+ * is cached by post id, and a scan fetches full text ONLY for posts it has not
+ * matched yet. After the first (warm-up) scan a refresh pulls a thin record per
+ * post plus the text of whatever is new. The cache is bounded.
+ *
+ * Staleness: post ids never change when text is edited (the mojibake healer
+ * rewrites content.text in place with updateOne, and a translation can arrive
+ * after the first scan), so each entry also records a SIGNATURE of the text it
+ * was matched against: the lengths of content.text / full_text /
+ * translated_text plus the author handle. The thin pass computes the lengths
+ * ON THE SERVER ($strLenCP), so no text is transferred to learn whether it
+ * changed; a post whose signature differs is re-fetched and re-matched. Length
+ * catches the realistic edits (text added later, decoded mojibake, appended
+ * text). A same-length substitution is not detected, so entries still expire
+ * after HITS_TTL_MS as a fallback.
+ */
+const HITS_CACHE_MAX = 100000;
+const HITS_TTL_MS = 6 * 60 * 60 * 1000;
+const hitsCache = new Map();
+const TEXT_CHUNK = 500;
+const TEXT_PARALLEL = 4;
+
+// Server-side string length; non-string / missing / null counts as 0.
+const strLen = (path) => ({ $strLenCP: { $cond: [{ $eq: [{ $type: path }, 'string'] }, path, ''] } });
+const THIN_PROJECT = {
+    'posted_by.handle': 1,
+    'analysis.sentiment': 1,
+    'analysis.target_entity': 1,
+    'analysis.target_entity_canonical': 1,
+    'analysis.target_tone': 1,
+    'complaint.priority': 1,
+    _tl: strLen('$content.text'),
+    _fl: strLen('$content.full_text'),
+    _rl: strLen('$content.translated_text'),
+};
+const textSignature = (post) => `${post._tl || 0}:${post._fl || 0}:${post._rl || 0}:${post.posted_by?.handle || ''}`;
+const TEXT_SELECT = 'content.text content.full_text content.translated_text posted_by.handle';
+
+const computeLeaderMentionStatsUncached = async (GrievanceModel, match) => {
     const stats = new Map();
-    const cursor = GrievanceModel.find(match)
-        .select('content.text content.full_text content.translated_text posted_by.handle analysis.sentiment analysis.target_entity analysis.target_entity_canonical analysis.target_tone complaint.priority')
-        .lean()
-        .batchSize(1000)
-        .cursor();
-    for await (const post of cursor) {
-        const hits = candidatesInPost(post);
-        if (!hits.size) continue;
+
+    // 1. Thin pass: just what the tallies need plus the text signature. Small
+    //    payload. An aggregation (not find) so the lengths are computed on the
+    //    server; the model's tenant plugin prepends its $match to aggregates.
+    const posts = await GrievanceModel.aggregate([{ $match: match }, { $project: THIN_PROJECT }]);
+    const sigById = new Map();
+    for (const post of posts) sigById.set(String(post._id), textSignature(post));
+
+    // 2. Fetch text only for posts whose association we do not hold, or whose
+    //    text signature changed since it was matched, or that have aged out.
+    const now = Date.now();
+    const missing = [];
+    for (const post of posts) {
+        const id = String(post._id);
+        const hit = hitsCache.get(id);
+        if (!hit || hit.sig !== sigById.get(id) || now - hit.at > HITS_TTL_MS) missing.push(post._id);
+    }
+    // A few chunks in flight at once: the cost is round-trip latency, not bytes.
+    const chunks = [];
+    for (let i = 0; i < missing.length; i += TEXT_CHUNK) chunks.push(missing.slice(i, i + TEXT_CHUNK));
+    for (let i = 0; i < chunks.length; i += TEXT_PARALLEL) {
+        const batches = await Promise.all(chunks.slice(i, i + TEXT_PARALLEL).map((ids) =>
+            GrievanceModel.find({ _id: { $in: ids } }).select(TEXT_SELECT).lean()));
+        for (const rows of batches) {
+            for (const row of rows) {
+                if (hitsCache.size >= HITS_CACHE_MAX) hitsCache.delete(hitsCache.keys().next().value);
+                // Stored under the signature seen by the thin pass: if the text
+                // changed again in between, the next scan sees a new signature
+                // and re-matches, so this self-corrects.
+                const id = String(row._id);
+                hitsCache.set(id, { at: now, sig: sigById.get(id), hits: candidatesInPost(row) });
+            }
+        }
+    }
+
+    // 3. Tally from the cached associations.
+    for (const post of posts) {
+        const hits = hitsCache.get(String(post._id))?.hits;
+        if (!hits || !hits.size) continue;
         const hp = ['high', 'critical'].includes(post.complaint?.priority);
         for (const [seat, via] of hits) {
             const st = stats.get(seat) || { total: 0, positive: 0, negative: 0, neutral: 0, high_priority: 0, via_person: 0, via_seat: 0 };
             const ek = ENTITY_KEY_BY_SEAT[seat];
-            const s = ek ? toneTowardLeader(post.analysis, ek) : post.analysis?.sentiment;
+            const sent = ek ? toneTowardLeader(post.analysis, ek) : post.analysis?.sentiment;
             st.total += 1;
-            if (s === 'positive') st.positive += 1;
-            else if (s === 'negative') st.negative += 1;
+            if (sent === 'positive') st.positive += 1;
+            else if (sent === 'negative') st.negative += 1;
             else st.neutral += 1;
             if (hp) st.high_priority += 1;
             if (via.person) st.via_person += 1;
@@ -209,6 +284,115 @@ const computeLeaderMentionStats = async (GrievanceModel, match) => {
         }
     }
     return stats;
+};
+
+/**
+ * Memoised front for computeLeaderMentionStatsUncached.
+ *
+ * The uncached scan reads every matching post and text-matches it in-process
+ * (several seconds of fetch + CPU on the single Node thread). The dashboard map
+ * and the constituency leaderboard both call it per request, so a burst of
+ * requests used to repeat that scan and starve every other endpoint.
+ *
+ *  • Coalescing: concurrent callers with the same query share ONE scan.
+ *  • Stale-while-revalidate: a result older than STATS_TTL_MS is returned at
+ *    once and refreshed in the background; only the first call ever waits.
+ *  • The key includes the request's verticals (tenant) and the full match, so a
+ *    result is never served across tenants or across filters.
+ *
+ * Rolling windows: a caller whose date bound is derived from "now" (for
+ * example `days=365` -> new Date(Date.now() - 365d), accurate to the
+ * millisecond) would get a different hash on every request and never hit the
+ * memo. Such callers pass `opts.key`, a LOGICAL key naming the request (the
+ * controller's own cache key: basis, days, from, to, platform, sentiment,
+ * topic). With it the key is  tenant | logical key | hash(match with every Date
+ * masked), so:
+ *   - the rolling bound no longer changes the key (the point of the fix);
+ *   - date semantics are untouched: nothing is rounded, and every refresh
+ *     scans with the CURRENT caller's exact match, so the window moves forward;
+ *   - the rest of the match is still hashed, so a filter later added to the
+ *     match without updating the logical key still gets its own entry;
+ *   - the tenant prefix is unchanged.
+ * Without `opts.key` the key is exactly what it was before.
+ *
+ * Freshness: a served result can be up to STATS_TTL_MS (5 min) old, plus the
+ * duration of the background rescan, and its window boundary is where it was
+ * when that scan started. For a 365-day window that is immaterial; for a very
+ * short window (`days=1`) the boundary can lag by up to about 5 minutes.
+ */
+const crypto = require('crypto');
+const { currentVerticals } = require('../config/verticals');
+const STATS_TTL_MS = Number(process.env.LEADER_STATS_TTL_MS || 5 * 60 * 1000);
+const STATS_MAX_AGE_MS = Number(process.env.LEADER_STATS_MAX_AGE_MS || 60 * 60 * 1000);
+// Soft cap. Entries whose scan is still running are never evicted, so the map
+// can briefly exceed it when many distinct keys are in flight at once.
+const STATS_MAX_ENTRIES = 40;
+const statsMemo = new Map();
+
+// Least-recently-used eviction. Map iteration order is insertion order and a
+// hit re-inserts its key at the end, so the front of the map is the coldest
+// entry. An in-flight entry (`building`) is skipped: evicting it would let a
+// second caller for the same key start a duplicate scan, and when the orphaned
+// scan finished or failed it would act on an entry the map no longer holds.
+const evictStatsMemo = (keep) => {
+    if (statsMemo.size <= STATS_MAX_ENTRIES) return;
+    for (const [k, v] of statsMemo) {
+        if (statsMemo.size <= STATS_MAX_ENTRIES) break;
+        if (v !== keep && !v.building) statsMemo.delete(k);
+    }
+};
+
+const statsKey = (match, logicalKey) => {
+    const v = currentVerticals();
+    const tenant = v ? v.join('+') : '';
+    if (logicalKey == null) {
+        const body = JSON.stringify(match, (_k, val) => (val instanceof RegExp ? `re:${val}` : val));
+        return `${tenant}|${crypto.createHash('sha1').update(body).digest('hex')}`;
+    }
+    // JSON.stringify applies Date.toJSON before the replacer sees the value, so
+    // read the original through `this`.
+    const body = JSON.stringify(match, function maskDates(k, val) {
+        const raw = this[k];
+        if (raw instanceof Date) return '<date>';
+        return raw instanceof RegExp ? `re:${raw}` : val;
+    });
+    return `${tenant}|k:${String(logicalKey)}|${crypto.createHash('sha1').update(body).digest('hex')}`;
+};
+
+const computeLeaderMentionStats = async (GrievanceModel, match, opts = {}) => {
+    const key = statsKey(match, opts && opts.key);
+    let e = statsMemo.get(key);
+    const age = e && e.stats ? Date.now() - e.at : Infinity;
+    if (e) {
+        // Mark as most recently used. Same entry object, so any scan already
+        // running for it (and its `statsMemo.get(key) === e` check) is unaffected.
+        statsMemo.delete(key);
+        statsMemo.set(key, e);
+    } else {
+        e = { at: 0, stats: null, building: null };
+        statsMemo.set(key, e);
+    }
+    if (age >= STATS_TTL_MS && !e.building) {
+        e.building = computeLeaderMentionStatsUncached(GrievanceModel, match)
+            .then((stats) => { e.stats = stats; e.at = Date.now(); return stats; })
+            .catch((err) => {
+                console.error('[leaderMention] stats scan failed:', err.message);
+                // Drop the failed entry, but only if the map still holds THIS
+                // entry: an older scan failing late must not delete a newer
+                // entry that now owns the same key.
+                if (!e.stats && statsMemo.get(key) === e) statsMemo.delete(key);
+                return e.stats;
+            })
+            .finally(() => { e.building = null; });
+    }
+    // After the scan is registered (a new entry is `building`), so the entry we
+    // are about to serve is never the one evicted.
+    evictStatsMemo(e);
+    // Fresh or acceptably stale: answer now. Otherwise wait for the scan.
+    if (e.stats && age < STATS_MAX_AGE_MS) return e.stats;
+    const result = await e.building;
+    if (!result) throw new Error('leader mention stats unavailable');
+    return result;
 };
 
 /* ─── evidence index (for the candidate's detail page) ─────────────── */
@@ -331,4 +515,21 @@ const getAlertEvidenceIds = async (constituency) =>
 const getArticleEvidenceIds = async (constituency) =>
     (await cached('article', buildArticleIndex)).get(normalizeConstituencyKey(constituency)) || [];
 
-module.exports = { computeLeaderMentionStats, candidatesInPost, getGrievanceEvidenceIds, getAlertEvidenceIds, getArticleEvidenceIds, warmEvidenceIndexes, toneTowardLeader, ENTITY_KEY_BY_SEAT };
+/**
+ * Seed the per-post match cache after startup so the first dashboard load
+ * after a restart pays only for the fetch, not the matching. Runs through the
+ * memoised entry point, so it also primes that cache for context-free callers.
+ * Best-effort: failures are logged and never block startup.
+ */
+const warmLeaderStats = async () => {
+    try {
+        const Grievance = require('../models/Grievance');
+        const { grievanceGate, applyGate } = require('../config/displayGate');
+        await computeLeaderMentionStats(Grievance, applyGate({ is_active: true }, grievanceGate()));
+        console.log(`[leaderMention] stats warm-up complete (${hitsCache.size} posts matched)`);
+    } catch (err) {
+        console.warn('[leaderMention] stats warm-up failed (non-fatal):', err.message);
+    }
+};
+
+module.exports = { warmLeaderStats, computeLeaderMentionStats, candidatesInPost, getGrievanceEvidenceIds, getAlertEvidenceIds, getArticleEvidenceIds, warmEvidenceIndexes, toneTowardLeader, ENTITY_KEY_BY_SEAT };
