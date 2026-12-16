@@ -136,12 +136,140 @@ const adaptTweet = (t) => {
     if (t.views && typeof t.views.count === 'number') t.views.count = String(t.views.count);
 };
 
+// ---------------------------------------------------------------------------
+// Flat layout (seen 16 Dec 2026 on twitter241 /search, /search-v2, /search-v3):
+//   { ok, count, next_cursor, previous_cursor, items: [{ id, url, text, lang, created_at (ISO),
+//     conversation_id, reply_to {post_id, user_id, username}, is_quote, is_repost,
+//     author {id, username, name, bio, location, avatar, banner, verified, protected,
+//             followers, following, posts_count, joined_at},
+//     stats {views, likes, reposts, replies, quotes, bookmarks},
+//     media [{type, url, preview_url, width, height, duration_ms}],
+//     tags {hashtags, cashtags, mentions, links}, quoted_post }] }
+// The parsers read a timeline, so it is rebuilt as result.timeline.instructions.
+// ---------------------------------------------------------------------------
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** ISO / epoch → X's legacy date string ("Wed Dec 16 12:17:15 +0000 2026"). */
+const legacyDate = (v) => {
+    const d = new Date(typeof v === 'number' && v < 1e12 ? v * 1000 : v);
+    if (Number.isNaN(d.getTime())) return undefined;
+    const p = (n) => String(n).padStart(2, '0');
+    return `${DOW[d.getUTCDay()]} ${MON[d.getUTCMonth()]} ${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())} +0000 ${d.getUTCFullYear()}`;
+};
+
+const isFlatPost = (x) => !!(x && typeof x === 'object' && x.id && typeof x.text === 'string' && x.author && x.author.username);
+
+const flatUser = (a = {}) => ({
+    __typename: 'User',
+    rest_id: a.id ? String(a.id) : undefined,
+    core: { screen_name: a.username, name: a.name || a.username },
+    legacy: {
+        id_str: a.id ? String(a.id) : undefined,
+        screen_name: a.username,
+        name: a.name || a.username,
+        description: a.bio || '',
+        location: a.location || '',
+        profile_image_url_https: a.avatar,
+        profile_banner_url: a.banner || undefined,
+        followers_count: a.followers || 0,
+        friends_count: a.following || 0,
+        statuses_count: a.posts_count || 0,
+        verified: !!a.verified,
+        protected: !!a.protected,
+        created_at: a.joined_at ? legacyDate(a.joined_at) : undefined,
+    },
+    is_blue_verified: !!a.verified,
+});
+
+const flatMedia = (m = {}, i = 0) => {
+    const type = m.type === 'video' ? 'video' : (m.type === 'gif' || m.type === 'animated_gif') ? 'animated_gif' : 'photo';
+    const out = {
+        id_str: m.id ? String(m.id) : undefined,
+        media_key: m.media_key || (m.id ? String(m.id) : `flat_${i}`),
+        type,
+        media_url_https: type === 'photo' ? (m.url || m.preview_url) : (m.preview_url || m.url),
+        original_info: m.width && m.height ? { width: m.width, height: m.height } : undefined,
+    };
+    if (type !== 'photo') {
+        out.video_info = {
+            duration_millis: m.duration_ms,
+            variants: m.url ? [{ content_type: 'video/mp4', bitrate: 0, url: m.url }] : [],
+        };
+    }
+    return out;
+};
+
+const tagText = (t) => (typeof t === 'string' ? t.replace(/^[#$@]/, '') : (t && (t.text || t.tag || t.username || t.screen_name)) || '');
+
+const flatTweet = (x, depth = 0) => {
+    const s = x.stats || {};
+    const tags = x.tags || {};
+    const media = (Array.isArray(x.media) ? x.media : []).map(flatMedia);
+    const legacy = {
+        id_str: String(x.id),
+        full_text: x.text,
+        created_at: legacyDate(x.created_at || x.timestamp),
+        lang: x.lang,
+        conversation_id_str: x.conversation_id ? String(x.conversation_id) : String(x.id),
+        favorite_count: s.likes || 0,
+        retweet_count: s.reposts || 0,
+        reply_count: s.replies || 0,
+        quote_count: s.quotes || 0,
+        bookmark_count: s.bookmarks || 0,
+        in_reply_to_status_id_str: x.reply_to?.post_id ? String(x.reply_to.post_id) : undefined,
+        in_reply_to_user_id_str: x.reply_to?.user_id ? String(x.reply_to.user_id) : undefined,
+        in_reply_to_screen_name: x.reply_to?.username || undefined,
+        is_quote_status: !!(x.is_quote || x.quoted_post),
+        entities: {
+            hashtags: (tags.hashtags || []).map((h) => ({ text: tagText(h) })),
+            symbols: (tags.cashtags || []).map((h) => ({ text: tagText(h) })),
+            user_mentions: (tags.mentions || []).map((h) => ({ screen_name: tagText(h) })),
+            urls: (tags.links || []).map((l) => (typeof l === 'string' ? { expanded_url: l, url: l } : { expanded_url: l.expanded_url || l.url, url: l.url })),
+            media,
+        },
+        extended_entities: media.length ? { media } : undefined,
+    };
+    const tweet = {
+        __typename: 'Tweet',
+        rest_id: String(x.id),
+        core: { user_results: { result: flatUser(x.author) } },
+        views: { count: String(s.views || 0) },
+        legacy,
+    };
+    if (x.quoted_post && isFlatPost(x.quoted_post) && depth < 2) {
+        const q = flatTweet(x.quoted_post, depth + 1);
+        legacy.quoted_status_id_str = q.rest_id;
+        tweet.quoted_status_result = { result: q };
+    }
+    const rp = x.reposted_post || x.retweeted_post || x.repost_of;
+    if (rp && isFlatPost(rp) && depth < 2) legacy.retweeted_status_result = { result: flatTweet(rp, depth + 1) };
+    return tweet;
+};
+
+/** Flat { items: [...] } response → adds result.timeline.instructions (items are kept). */
+const adaptFlatPayload = (data) => {
+    if (!Array.isArray(data.items) || !data.items.some(isFlatPost) || data.result?.timeline) return;
+    const entries = data.items.filter(isFlatPost).map((x) => ({
+        entryId: `tweet-${x.id}`,
+        sortIndex: String(x.id),
+        content: {
+            entryType: 'TimelineTimelineItem',
+            __typename: 'TimelineTimelineItem',
+            itemContent: { itemType: 'TimelineTweet', __typename: 'TimelineTweet', tweet_results: { result: flatTweet(x) } },
+        },
+    }));
+    if (data.previous_cursor) entries.unshift({ entryId: 'cursor-top-0', content: { entryType: 'TimelineTimelineCursor', cursorType: 'Top', value: data.previous_cursor } });
+    if (data.next_cursor) entries.push({ entryId: 'cursor-bottom-0', content: { entryType: 'TimelineTimelineCursor', cursorType: 'Bottom', value: data.next_cursor } });
+    data.result = { ...(data.result || {}), timeline: { instructions: [{ type: 'TimelineAddEntries', entries }] } };
+};
+
 /**
  * Rewrite a whole X response (any endpoint) in place. Returns the same object.
  * Safe to call on old-layout data and on non-X data (it only touches the shapes above).
  */
 const adaptXPayload = (data) => {
     if (!data || typeof data !== 'object') return data;
+    adaptFlatPayload(data);
     const seen = new WeakSet();
     const stack = [data];
     while (stack.length) {

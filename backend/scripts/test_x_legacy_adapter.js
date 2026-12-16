@@ -51,4 +51,34 @@ const before = JSON.stringify(old);
 adaptXPayload({ result: old });
 assert.strictEqual(JSON.stringify(old), before);
 
+// Flat layout (16 Dec 2026): { ok, count, next_cursor, items: [...] } → result.timeline entries.
+const flat = {
+    ok: true, count: 1, next_cursor: 'CUR2', previous_cursor: null,
+    items: [{
+        id: '2133174614721487072', url: 'https://x.com/fan/status/2133174614721487072', text: '@JanaSenaParty జనసేన #JSP', lang: 'te',
+        created_at: '2026-12-16T12:17:15.274Z', conversation_id: '2133174614721487072',
+        reply_to: { post_id: '99', user_id: null, username: 'JanaSenaParty' }, is_quote: false, is_repost: false,
+        author: { id: '7', username: 'fan', name: 'Fan', bio: 'bio', avatar: 'https://pbs.twimg.com/a.jpg', verified: false, followers: 3, following: 28, posts_count: 21, joined_at: '2023-04-02T13:38:33.000Z' },
+        stats: { views: 2, likes: 5, reposts: 1, replies: 0, quotes: 0, bookmarks: 0 },
+        media: [{ type: 'video', url: 'https://video.twimg.com/v.mp4', preview_url: 'https://pbs.twimg.com/v.jpg', width: 640, height: 360, duration_ms: 1000 }],
+        tags: { hashtags: ['JSP'], cashtags: [], mentions: ['JanaSenaParty'], links: [] },
+        quoted_post: null,
+    }],
+};
+adaptXPayload(flat);
+const fe = flat.result.timeline.instructions[0].entries;
+assert.strictEqual(fe[0].entryId, 'tweet-2133174614721487072');
+assert.strictEqual(fe[1].content.cursorType, 'Bottom');
+assert.strictEqual(fe[1].content.value, 'CUR2');
+const ft = fe[0].content.itemContent.tweet_results.result;
+assert.strictEqual(new Date(ft.legacy.created_at).getTime(), Date.parse('2026-12-16T12:17:15Z'));
+assert.strictEqual(ft.legacy.favorite_count, 5);
+assert.strictEqual(ft.legacy.in_reply_to_status_id_str, '99');
+assert.strictEqual(ft.legacy.entities.hashtags[0].text, 'JSP');
+assert.strictEqual(ft.core.user_results.result.legacy.screen_name, 'fan');
+const fn = require('../src/services/rapidApiXService').normalizeTweet(ft);
+assert.strictEqual(fn.author_handle, 'fan');
+assert.strictEqual(fn.media.length, 1);
+assert.strictEqual(flat.items.length, 1); // raw items are kept
+
 console.log('x legacy adapter: all checks passed');
