@@ -26,6 +26,15 @@ const zlib = require('zlib');
  * default 60; 10 minutes after an auth error), then tries BluGate again.
  * Per platform.
  *
+ * ── YouTube search cooldown ──────────────────────────────────────────────
+ * Every YouTube `search` call (and only those) is queued one at a time, with at
+ * least YOUTUBE_SEARCH_MIN_INTERVAL_MS (default 5000) between the end of one
+ * attempt and the start of the next. A 429 is retried after 15 s, then 30 s
+ * (or BluGate's retry delay when that is longer), at most twice; each retry
+ * waits in the same queue. This is PROCESS-LOCAL: separate processes, servers
+ * or clones each have their own queue, so it does not cap the combined rate on
+ * the shared BluGate keys.
+ *
  * BLUGATE_FALLBACK_ENABLED=false (default): BluGate only, as before.
  * Secrets are never logged, and every error leaving this module has its
  * credentials removed.
@@ -256,6 +265,70 @@ const withRateLimitRetry = async (fn, { retries = 2, maxWaitMs = 60000, label = 
     }
 };
 
+/* ── YouTube search cooldown (process-local) ─────────────────────────── */
+
+const ytMinIntervalMs = () => {
+    const v = Number(process.env.YOUTUBE_SEARCH_MIN_INTERVAL_MS);
+    return Number.isFinite(v) && v >= 0 ? v : 5000;
+};
+const YT_BACKOFF_MS = [15000, 30000];       // wait before retry 1 and retry 2 after a 429
+const YT_MAX_WAIT_MS = 60000;               // a longer BluGate retry delay is not slept through
+
+// Overridable in tests so no real time has to pass.
+const clock = { now: () => Date.now(), sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };
+const ytState = { tail: Promise.resolve(), lastEndAt: 0 };
+
+const isYoutubeSearch = (platform, path) => norm(platform) === 'youtube' && /^search\/?$/i.test(String(path || ''));
+
+/** Wait until the minimum interval since the previous YouTube search attempt has passed. */
+const waitYoutubeCooldown = async (why) => {
+    const wait = ytState.lastEndAt + ytMinIntervalMs() - clock.now();
+    if (wait > 0) {
+        console.log(`[BluGate youtube] search cooldown: waiting ${Math.ceil(wait)}ms before ${why}`);
+        await clock.sleep(wait);
+    }
+};
+
+/** One YouTube search attempt, spaced from the previous one. The slot is stamped when the attempt ends, success or not. */
+const youtubeAttempt = async (fn, why) => {
+    await waitYoutubeCooldown(why);
+    try {
+        return await fn();
+    } finally {
+        ytState.lastEndAt = clock.now();
+    }
+};
+
+/** Run `task` after every earlier YouTube search task has finished. A failure never blocks the next task. */
+const youtubeQueue = (task) => {
+    const run = ytState.tail.then(task);
+    ytState.tail = run.then(() => undefined, () => undefined);
+    return run;
+};
+
+/** Retry 429s with 15 s / 30 s backoff (longer if BluGate asks); every attempt goes through the cooldown. */
+const youtubeWithBackoff = async (fn) => {
+    for (let attempt = 0; ; attempt += 1) {
+        try {
+            return await youtubeAttempt(fn, attempt === 0 ? 'request' : `retry ${attempt}`);
+        } catch (error) {
+            if (!isRateLimited(error)) throw scrubError(error);
+            console.warn(`[BluGate youtube] 429 on /search (attempt ${attempt + 1}/${YT_BACKOFF_MS.length + 1})`);
+            if (attempt >= YT_BACKOFF_MS.length) {
+                console.error(`[BluGate youtube] giving up on /search after ${attempt + 1} attempts (429)`);
+                throw scrubError(error);
+            }
+            const wait = Math.max(YT_BACKOFF_MS[attempt], retryAfterMs(error, 0));
+            if (wait > YT_MAX_WAIT_MS) {
+                console.error(`[BluGate youtube] BluGate asked for ${Math.round(wait / 1000)}s; not waiting, failing /search`);
+                throw scrubError(error);
+            }
+            console.warn(`[BluGate youtube] retrying /search in ${Math.round(wait / 1000)}s (retry ${attempt + 1}/${YT_BACKOFF_MS.length})`);
+            await clock.sleep(wait);
+        }
+    }
+};
+
 /* ── the one place a platform call is made ───────────────────────────── */
 
 const viaBlugate = (platform, { method, path, params, data, headers, timeout }) => axios({
@@ -313,9 +386,15 @@ const call = async (platform, { method = 'get', path = '', params, data, headers
 
     try {
         // With a fallback available, don't sleep through BluGate 429s: fall back at once.
-        const res = canFallBack
-            ? await viaBlugate(p, opts)
-            : await withRateLimitRetry(() => viaBlugate(p, opts), { label: `BluGate ${p}` });
+        const send = () => viaBlugate(p, opts);
+        const ytSearch = isYoutubeSearch(p, opts.path);
+        let res;
+        if (ytSearch) {
+            // YouTube search: one at a time, spaced; 429 backoff only when there is no fallback.
+            res = await youtubeQueue(() => (canFallBack ? youtubeAttempt(send, 'request') : youtubeWithBackoff(send)));
+        } else {
+            res = canFallBack ? await send() : await withRateLimitRetry(send, { label: `BluGate ${p}` });
+        }
         statOf(p).blugate += 1;
         res.provider = 'blugate';
         return res;
@@ -369,4 +448,5 @@ module.exports = {
     scrubError,
     getFallbackStats,
     resetFallbackState,
+    __youtube: { isYoutubeSearch, clock, state: ytState, YT_BACKOFF_MS },
 };
