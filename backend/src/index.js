@@ -50,6 +50,17 @@ app.use(cors({
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'ngrok-skip-browser-warning']
 }));
+// gzip/deflate API responses. Dashboard payloads are large JSON that compresses
+// ~5-10x; without this they cross the network uncompressed unless the reverse
+// proxy happens to compress. Skips SSE (text/event-stream) so streaming
+// endpoints keep flushing chunk by chunk.
+app.use(require('compression')({
+  filter: (req, res) => {
+    const type = String(res.getHeader('Content-Type') || '');
+    if (type.includes('text/event-stream')) return false;
+    return require('compression').filter(req, res);
+  },
+}));
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
@@ -825,6 +836,9 @@ const startServer = async () => {
   // Warm the leader/constituency evidence indexes in the background: the CM
   // brief and every leader= filter read them, and a cold build takes minutes.
   require('./services/leaderMentionService').warmEvidenceIndexes();
+  // Seed the per-post leader-match cache so the first dashboard/map load after
+  // a restart does not pay for the text matching (about 3 s of CPU).
+  require('./services/leaderMentionService').warmLeaderStats();
 
   app.listen(PORT, () => {
     console.log(`╔══════════════════════════════════════════════════════════╗`);

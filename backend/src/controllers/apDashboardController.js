@@ -1084,7 +1084,7 @@ ALERTS: ${alertRows} alerts generated in this period.
     }
 
     const payload = { insights, aiProvider, generatedAt: new Date() };
-    await cacheService.set(ck, payload, 120); // 2 min cache for AI calls
+    await cacheService.set(ck, payload, 600); // 10 min cache: an LLM call is slow and costs money
     res.json(payload);
   } catch (err) {
     console.error('[ap-ai-insights]', err.message);

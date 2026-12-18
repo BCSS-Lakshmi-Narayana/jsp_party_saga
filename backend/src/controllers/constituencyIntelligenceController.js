@@ -161,7 +161,11 @@ const getLeaderboard = async (req, res) => {
     let agg = await cacheService.get(cacheKey);
     if (!agg && leaderBasis) {
       const { 'detected_location.constituency': _loc, ...match } = buildBaseMatch(req.query);
-      const stats = await computeLeaderMentionStats(Grievance, applyGate(match, grievanceGate()));
+      // `days` becomes new Date(Date.now() - days*24h) in buildBaseMatch, a
+      // different millisecond every request. Pass this request's logical cache
+      // key so concurrent / repeated calls share one scan (see statsKey). The
+      // leader stats memo may serve data up to ~5 min old.
+      const stats = await computeLeaderMentionStats(Grievance, applyGate(match, grievanceGate()), { key: cacheKey });
       agg = [...stats].map(([seat, st]) => ({ _id: seat, ...st }));
       await cacheService.set(cacheKey, agg, CONST_CACHE_TTL);
     }

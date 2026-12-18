@@ -312,7 +312,10 @@ const APMap = ({ mapData, loading: statsLoading, onConstituencyClick, filters })
     });
   }, [geojson, searchQuery, viewLevel]);
 
-  if (loadingGeo || statsLoading || !geojson || !path) {
+  // Only the map shapes block the first paint. Stats (statsLoading) arrive on
+  // their own schedule and colour the shapes when ready, so a slow API no
+  // longer hides an already-loaded map behind a "Loading GeoJSON" spinner.
+  if (loadingGeo || !geojson || !path) {
     return (
       <div className="h-full min-h-[500px] w-full flex flex-col items-center justify-center bg-slate-50 rounded-xl border border-slate-200">
         <Loader2 className="h-8 w-8 animate-spin text-yellow-600" />
@@ -323,6 +326,12 @@ const APMap = ({ mapData, loading: statsLoading, onConstituencyClick, filters })
 
   return (
     <Card className="relative h-full min-h-0 flex flex-col border border-slate-200 overflow-hidden bg-slate-50 select-none">
+      {statsLoading && (
+        <div className="absolute top-2 right-2 z-20 flex items-center gap-1.5 rounded-full bg-white/90 border border-slate-200 px-2.5 py-1 shadow-sm pointer-events-none">
+          <Loader2 className="h-3 w-3 animate-spin text-yellow-600" />
+          <span className="text-[10px] font-semibold text-slate-500">Loading sentiment data…</span>
+        </div>
+      )}
       {/* Top Map Controls */}
       <div className="px-2.5 py-2 bg-white border-b border-slate-100 flex flex-wrap items-center gap-2 z-10">
         <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-md px-2 py-1 flex-1 min-w-[120px] max-w-[190px]">
