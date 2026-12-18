@@ -2,6 +2,7 @@ const PagePermission = require('../models/PagePermission');
 const User = require('../models/User');
 const { ALL_PAGES, PAGE_FEATURES } = require('../config/rbacConfig');
 const { resolveScopeAssignment } = require('../middleware/scopeMiddleware');
+const { invalidateAuthUser } = require('../middleware/authMiddleware');
 const { normalizeRole } = require('../utils/authIdentity');
 
 // Constituency-scoped officer roles (MLA / MP / senior leader). These accounts
@@ -375,6 +376,7 @@ const updateUser = async (req, res) => {
     }
 
     await user.save();
+    invalidateAuthUser(userId);
 
     res.json({
       message: 'User updated successfully',
@@ -423,6 +425,7 @@ const deleteUser = async (req, res) => {
     }
 
     await User.findOneAndDelete({ id: userId });
+    invalidateAuthUser(userId);
 
     // Cleanup related permissions
     await PagePermission.findOneAndDelete({ user_id: userId });
