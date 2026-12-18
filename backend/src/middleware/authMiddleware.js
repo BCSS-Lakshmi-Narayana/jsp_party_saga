@@ -5,6 +5,31 @@ const { buildScope } = require('./scopeMiddleware');
 const { getJwtSecret } = require('../config/jwtSecret');
 const { verticalsForUser, setVerticals } = require('../config/verticals');
 
+// Short-lived cache of the logged-in user row. Every authenticated request used
+// to cost one round trip to the database just to load this, and the dashboard
+// fires 15-20 requests at once. Entries are stored as plain objects and turned
+// back into a fresh document per request, so no request shares or mutates
+// another's copy. A role change or deactivation takes effect within the TTL,
+// or immediately where invalidateAuthUser() is called.
+const AUTH_USER_TTL_MS = Number(process.env.AUTH_USER_CACHE_MS || 15000);
+const authUserCache = new Map();
+
+const invalidateAuthUser = (userId) => {
+  if (userId === undefined) authUserCache.clear();
+  else authUserCache.delete(String(userId));
+};
+
+const loadAuthUser = async (userId) => {
+  const key = String(userId);
+  const hit = authUserCache.get(key);
+  if (hit && hit.expiresAt > Date.now()) return User.hydrate(hit.doc);
+  const doc = await User.findOne({ id: userId }).select('-password').lean();
+  if (!doc) { authUserCache.delete(key); return null; }
+  if (authUserCache.size > 500) authUserCache.delete(authUserCache.keys().next().value);
+  authUserCache.set(key, { doc, expiresAt: Date.now() + AUTH_USER_TTL_MS });
+  return User.hydrate(doc);
+};
+
 const protect = async (req, res, next) => {
   let token;
 
@@ -20,7 +45,7 @@ const protect = async (req, res, next) => {
       const decoded = jwt.verify(token, getJwtSecret());
 
       // Get user from the token
-      req.user = await User.findOne({ id: decoded.user_id }).select('-password');
+      req.user = await loadAuthUser(decoded.user_id);
 
       if (!req.user) {
         return res.status(401).json({ message: 'Not authorized, user not found' });
@@ -61,4 +86,4 @@ const authorize = (...roles) => {
   };
 };
 
-module.exports = { protect, authorize };
+module.exports = { protect, authorize, invalidateAuthUser };

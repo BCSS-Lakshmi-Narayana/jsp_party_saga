@@ -8,5 +8,16 @@
       "source": "/location-api/:path*",
       "destination": "http://103.211.37.124:8000/api/location-extraction/:path*"
     }
+  ],
+  "headers": [
+    {
+      "source": "/:file(state_.*\\.geojson)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
   ]
 }
