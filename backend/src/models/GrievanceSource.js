@@ -82,6 +82,10 @@ const grievanceSourceSchema = new mongoose.Schema({
   last_fetched: {
     type: Date
   },
+  // Last fetch that really worked; the next one starts from this day
+  last_fetch_ok: {
+    type: Date
+  },
   created_at: {
     type: Date,
     default: Date.now

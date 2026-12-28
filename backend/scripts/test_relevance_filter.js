@@ -45,12 +45,12 @@ const irrelevant = (name, text) => {
 
 /* ─── A. clearly relevant ──────────────────────────────────────────── */
 
-relevant('entity + English criticism', 'Bhupesh Baghel is a liar and a fraud');
-relevant('entity + Hinglish criticism', 'Bhupesh Baghel chor hai');
+relevant('entity + English criticism', 'Jagan Mohan Reddy is a liar and a fraud');
+relevant('entity + Hinglish criticism', 'Jagan Mohan Reddy chor hai');
 relevant('government complaint, Hinglish (institution term, no entity)', 'sarkar kuch nahi kar rahi pani nahi mil raha');
 relevant('government complaint, Hindi (institution term)', 'सरकार कुछ नहीं कर रही है');
-relevant('praise/slogan (entity + zindabad)', 'Bhupesh Baghel zindabad');
-relevant('praise/slogan (entity + jai)', 'jai Vishnu Deo Sai');
+relevant('praise/slogan (entity + zindabad)', 'Pawan Kalyan zindabad');
+relevant('praise/slogan (entity + jai)', 'jai Pawan Kalyan');
 relevant('institution term alone (election)', 'next election everyone will see');
 relevant('Chhattisgarhi Devanagari election word', 'चुनाव म सबो देखहीं');
 relevant('civic + criticism', 'no water for a week in our ward, worst');
@@ -63,7 +63,7 @@ relevant('near-unconditional Chhattisgarh issue (Hasdeo)', 'Hasdeo forest is bei
 relevant('Naxal issue', 'another naxal IED blast on the road');
 relevant('"our cm" is relevant (non-numeric cm)', 'our cm did nothing for us');
 relevant('qualified "government scheme" phrase', 'we need a proper government scheme for tendu collectors');
-relevant('entity-qualified topic (budget + entity)', 'OP Choudhary presented the budget');
+relevant('entity-qualified topic (budget + entity)', 'Payyavula Keshav presented the budget');
 irrelevant('bare surname is not an entity (millions share it)', 'Sai budget');
 relevant('"opposition leader" phrase, no roster entity', 'the opposition leader demanded an inquiry into the land scam');
 relevant('price statement with institution term', 'the government increased fuel prices again');
@@ -106,14 +106,14 @@ irrelevant('"budget" without an entity', 'what is the budget for our trip');
 /* ─── D. regression: sentiment/tone unaffected by the relevance gate ── */
 
 (() => {
-    const { fields } = analyzeFast('jai Vishnu Deo Sai');
+    const { fields } = analyzeFast('jai Pawan Kalyan');
     const ok = fields.sentiment === 'positive' && fields.tone === 'positive';
     if (ok) pass += 1; else fail += 1;
     console.log(`${ok ? 'PASS' : '*** FAIL'}  [regression]  praise of the CM is client-positive (got sentiment=${fields.sentiment}, tone=${fields.tone})`);
 })();
 
 (() => {
-    const { fields } = analyzeFast('Bhupesh Baghel is a liar');
+    const { fields } = analyzeFast('Jagan Mohan Reddy is a liar');
     const ok = fields.sentiment === 'positive' && fields.tone === 'negative';
     if (ok) pass += 1; else fail += 1;
     console.log(`${ok ? 'PASS' : '*** FAIL'}  [regression]  attack on the opposition flips to client-positive (got sentiment=${fields.sentiment}, tone=${fields.tone})`);
