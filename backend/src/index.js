@@ -369,6 +369,20 @@ const startGrievanceScheduler = () => {
   }, GRIEVANCE_FETCH_INTERVAL);
 };
 
+// Keyword-based content from Facebook, Instagram, X and YouTube
+let keywordFetchRunning = false;
+const runKeywordFetch = async () => {
+  if (keywordFetchRunning) return;
+  keywordFetchRunning = true;
+  try {
+    await grievanceService.fetchKeywordGrievances();
+  } catch (kwErr) {
+    console.error('[Grievance Scheduler] Keyword fetch error:', kwErr.message);
+  } finally {
+    keywordFetchRunning = false;
+  }
+};
+
 const runGrievanceFetch = async () => {
   // Prevent concurrent runs
   if (grievanceSchedulerRunning) {
@@ -386,21 +400,16 @@ const runGrievanceFetch = async () => {
       return;
     }
 
+    // A keyword round can take hours: it runs beside the accounts, so neither waits for the other.
+    runKeywordFetch();
+
     //console.log(`[Grievance Scheduler] Auto-fetching grievances for ${activeSources} active sources...`);
     // Fetch grievances for today (no date filter = recent tweets)
     const today = new Date();
     const todayStr = today.toISOString().split('T')[0];
 
-    const result = await grievanceService.fetchAllGrievances(todayStr, todayStr);
+    const result = await grievanceService.fetchAllGrievances(todayStr, todayStr, { catchUp: true });
     //console.log(`[Grievance Scheduler] Auto-fetch complete: ${result.newGrievances} new grievances found`);
-
-    // Also fetch keyword-based content from Facebook, Instagram, YouTube
-    try {
-      const kwResult = await grievanceService.fetchKeywordGrievances();
-      //console.log(`[Grievance Scheduler] Keyword fetch complete: ${kwResult.newGrievances} new from keywords`);
-    } catch (kwErr) {
-      //console.error('[Grievance Scheduler] Keyword fetch error:', kwErr.message);
-    }
 
   } catch (error) {
     //console.error('[Grievance Scheduler] Error during auto-fetch:', error.message);

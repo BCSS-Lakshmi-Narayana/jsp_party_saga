@@ -81,4 +81,39 @@ assert.strictEqual(fn.author_handle, 'fan');
 assert.strictEqual(fn.media.length, 1);
 assert.strictEqual(flat.items.length, 1); // raw items are kept
 
+// "social_post" layout (28 Dec 2026): { data: { items: [...], pagination } } → result.timeline entries.
+const socialPost = (over) => ({
+    entity_type: 'social_post', id: '2137407764767051854', text: '@PawanKalyan జనసేన #JanaSena', username: 'fan', created_at: '2026-12-28T04:38:16.000Z',
+    metrics: { likes: 4, comments: 2, shares: 1, views: null, quotes: 0, bookmarks: 0 }, media: [], links: [],
+    user_mentions: [{ id: '1848033674', username: 'PawanKalyan', name: 'Pawan Kalyan' }],
+    attributes: { tags: ['JanaSena'], language: 'te', author_id: '7' },
+    author_name: 'Fan', author_verified: false, author_metrics: { followers: 30, following: 5, tweets: 9 }, author_avatar_url: 'https://pbs.twimg.com/a.jpg',
+    conversation_id: '2137227377017278634', in_reply_to_status_id: '2137227377017278634', in_reply_to_user_id: '1848033674', quoted_post: null, reposted_post: null, ...over,
+});
+const social = {
+    data: {
+        items: [socialPost({
+            media: [{ type: 'video', url: 'https://pbs.twimg.com/v.jpg', thumbnail_url: 'https://pbs.twimg.com/v.jpg', video_info: { duration_millis: 1000, variants: [{ url: 'https://video.twimg.com/v.mp4', content_type: 'video/mp4', bitrate: 832000 }] } }],
+            quoted_post: socialPost({ id: '2137398352669278236', text: 'quoted', username: 'other' }),
+        })],
+        pagination: { prev_cursor: null, next_cursor: 'CUR3', has_more: true },
+    },
+};
+adaptXPayload(social, '/search');
+const se = social.result.timeline.instructions[0].entries;
+assert.strictEqual(se.length, 2);
+assert.strictEqual(se[1].content.value, 'CUR3');
+const st = se[0].content.itemContent.tweet_results.result;
+assert.strictEqual(st.legacy.full_text, '@PawanKalyan జనసేన #JanaSena');
+assert.strictEqual(new Date(st.legacy.created_at).getTime(), Date.parse('2026-12-28T04:38:16Z'));
+assert.deepStrictEqual([st.legacy.favorite_count, st.legacy.retweet_count, st.legacy.reply_count], [4, 1, 2]);
+assert.strictEqual(st.legacy.entities.user_mentions[0].screen_name, 'PawanKalyan');
+assert.strictEqual(st.legacy.in_reply_to_status_id_str, '2137227377017278634');
+assert.strictEqual(st.legacy.in_reply_to_screen_name, 'PawanKalyan');
+assert.strictEqual(st.quoted_status_result.result.legacy.full_text, 'quoted');
+const sn = require('../src/services/rapidApiXService').normalizeTweet(st);
+assert.strictEqual(sn.author_handle, 'fan');
+assert.strictEqual(sn.media[0].video_url, 'https://video.twimg.com/v.mp4');
+assert.strictEqual(sn.media[0].preview_url, 'https://pbs.twimg.com/v.jpg');
+
 console.log('x legacy adapter: all checks passed');

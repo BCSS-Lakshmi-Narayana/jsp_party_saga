@@ -6,6 +6,7 @@
  * silently came back empty (no mentions were saved). This rewrites a response
  * in place, as soon as it arrives, into the old layout:
  *
+ *   instruction.__typename             → instruction.type
  *   entry.entry_id                     → entry.entryId
  *   entry.content.content              → entry.content.itemContent
  *   tweet.details.full_text / created_at_ms, tweet.counts.*,
@@ -23,6 +24,10 @@
  * Responses already in the old layout (e.g. user timelines) pass through unchanged:
  * a field is only filled when the old one is missing.
  */
+
+const fs = require('fs');
+const path = require('path');
+const { findPosts, findNextCursor, countPostIds } = require('./xAnyLayout');
 
 const fill = (obj, key, value) => {
     if (value === undefined || value === null) return;
@@ -193,7 +198,7 @@ const flatMedia = (m = {}, i = 0) => {
     if (type !== 'photo') {
         out.video_info = {
             duration_millis: m.duration_ms,
-            variants: m.url ? [{ content_type: 'video/mp4', bitrate: 0, url: m.url }] : [],
+            variants: m.variants || (m.url ? [{ content_type: 'video/mp4', bitrate: 0, url: m.url }] : []),
         };
     }
     return out;
@@ -263,11 +268,48 @@ const adaptFlatPayload = (data) => {
     data.result = { ...(data.result || {}), timeline: { instructions: [{ type: 'TimelineAddEntries', entries }] } };
 };
 
+// The places the parsers look for a timeline.
+const knownInstructions = (data) => data.result?.timeline?.instructions || data.timeline?.instructions
+    || data.data?.search_by_raw_query?.search_timeline?.timeline?.instructions || data.data?.user?.result?.timeline_response?.timeline?.instructions;
+const hasReadableTweet = (node, level = 0) => !!node && typeof node === 'object' && level < 16
+    && ((typeof node.legacy?.full_text === 'string' && !!node.legacy.id_str) || Object.values(node).some((v) => hasReadableTweet(v, level + 1)));
+
+const SAMPLE_DIR = path.resolve(__dirname, '../../logs');
+/** Loud, and with the answer kept, so a layout nobody can read is noticed and fixed the same day. */
+const reportUnreadable = (data, endpoint) => {
+    const file = path.join(SAMPLE_DIR, `x-unreadable-${endpoint}.json`);
+    try { fs.mkdirSync(SAMPLE_DIR, { recursive: true }); fs.writeFileSync(file, JSON.stringify(data)); } catch (_) { /* the message below is enough */ }
+    console.error(`[X] FORMAT NOT READABLE: /${endpoint} answered, but no post could be read from it. Nothing is lost: missed days are fetched again once it can be read. Sample: ${file}`);
+};
+
+/**
+ * Last step for searches and account timelines: when no post can be read the usual way, read the
+ * answer without assuming a layout (utils/xAnyLayout.js) and rebuild the timeline the parsers expect.
+ * When even that fails although the answer holds posts, `data.unreadable` is set.
+ */
+const readAnyLayout = (data, endpoint) => {
+    if (hasReadableTweet(knownInstructions(data) || (/^search/.test(endpoint) ? null : data))) return;
+    const items = findPosts(data);
+    if (items.length) {
+        data.result = undefined;
+        data.items = items;
+        data.next_cursor = findNextCursor(data);
+        adaptFlatPayload(data);
+        return;
+    }
+    const isEmptyAnswer = Array.isArray(knownInstructions(data)) || Array.isArray(data.items) || Array.isArray(data.data?.items);
+    if (countPostIds(data) >= 2 || (/^search/.test(endpoint) && !isEmptyAnswer)) {
+        reportUnreadable(data, endpoint);
+        data.unreadable = true;
+    }
+};
+
 /**
  * Rewrite a whole X response (any endpoint) in place. Returns the same object.
  * Safe to call on old-layout data and on non-X data (it only touches the shapes above).
+ * `endpoint` ('search', 'user-tweets', ...) lets searches and timelines be read in any layout.
  */
-const adaptXPayload = (data) => {
+const adaptXPayload = (data, endpoint = '') => {
     if (!data || typeof data !== 'object') return data;
     adaptFlatPayload(data);
     const seen = new WeakSet();
@@ -282,6 +324,9 @@ const adaptXPayload = (data) => {
             continue;
         }
 
+        // Timeline instruction: only __typename is sent now; the parsers look for `type`
+        if (/^Timeline/.test(node.__typename || '') && (Array.isArray(node.entries) || node.entry)) fill(node, 'type', node.__typename);
+
         // Timeline entry: entry_id → entryId; content.content → content.itemContent
         if (node.entry_id !== undefined && node.entryId === undefined) node.entryId = node.entry_id;
         if (node.sort_index !== undefined && node.sortIndex === undefined) node.sortIndex = node.sort_index;
@@ -295,6 +340,8 @@ const adaptXPayload = (data) => {
 
         for (const v of Object.values(node)) if (v && typeof v === 'object') stack.push(v);
     }
+    const name = String(endpoint).replace(/^\/+/, '').split('?')[0];
+    if (/^(search|user-tweets)/.test(name) && !Array.isArray(data)) readAnyLayout(data, name);
     return data;
 };
 
