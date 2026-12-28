@@ -15,6 +15,7 @@ const rapidApiFacebookService = require('./rapidApiFacebookService');
 const rapidApiInstagramService = require('./rapidApiInstagramService');
 const rapidApiXService = require('./rapidApiXService');
 const youtubeService = require('./youtube.service');
+const youtubeChannels = require('./youtubeChannelService');
 const blugateClient = require('./blugateClient');
 const { archiveTwitterMedia } = require('./contentS3Service');
 const { generateComplaintCode } = require('./complaintCodeService');
@@ -2102,6 +2103,75 @@ const createGrievanceFromPost = async (post, platform, taggedKeyword, forceLocat
     return grievance;
 };
 
+const saveYoutubeVideo = (video, kw) => {
+    const thumbnail = video.thumbnails?.high?.url || video.thumbnails?.medium?.url || video.thumbnails?.default?.url || '';
+    return createGrievanceFromPost({
+        tweet_id: `youtube: keyword:${video.id} `,
+        text: `${video.title || ''} \n\n${video.description || ''} `.trim(),
+        url: `https://www.youtube.com/watch?v=${video.id}`,
+        created_at: video.publishedAt,
+        author: { handle: video.channelId || 'youtube_channel', display_name: video.channelTitle || 'YouTube Channel', profile_image_url: '', is_verified: false, follower_count: 0 },
+        media: thumbnail ? [{ type: 'photo', url: thumbnail, preview_url: thumbnail }] : [],
+        engagement: { likes: video.statistics?.likeCount || 0, retweets: 0, replies: video.statistics?.commentCount || 0, views: video.statistics?.viewCount || 0, quotes: 0 }
+    }, 'youtube', kw.keyword.trim(), null, { vertical: kw.vertical });
+};
+
+const stopsChannelScan = (err) => err.code === 'BLUGATE_NOT_CONFIGURED' || [401, 403, 429].includes(err.response?.status);
+let lastChannelScanAt = 0;
+const checkedVideoIds = new Set();
+
+/**
+ * New videos of the YouTube channels that most often carry our keywords.
+ *
+ * Search is the scarce call (its own small daily quota); a channel's newest videos cost 1 unit and
+ * do not count as a search. The channels are not a fixed list: they are the ones whose videos were
+ * saved most often in the last 30 days (KEYWORD_YT_CHANNELS, default 100), so the list follows the
+ * keywords. Runs at most every KEYWORD_YT_CHANNEL_MINUTES (default 60).
+ */
+const fetchYoutubeChannelVideos = async () => {
+    if (Date.now() - lastChannelScanAt < Number(process.env.KEYWORD_YT_CHANNEL_MINUTES || 60) * 60 * 1000) return 0;
+    lastChannelScanAt = Date.now();
+
+    const DAY = 24 * 60 * 60 * 1000;
+    const channels = await Grievance.aggregate([
+        { $match: { platform: 'youtube', post_date: { $gte: new Date(Date.now() - 30 * DAY) }, 'posted_by.handle': youtubeChannels.CHANNEL_ID_RX } },
+        { $group: { _id: '$posted_by.handle', n: { $sum: 1 } } },
+        { $sort: { n: -1, _id: 1 } },
+        { $limit: Number(process.env.KEYWORD_YT_CHANNELS || 100) }
+    ]);
+
+    const ids = new Set();
+    let read = 0;
+    for (const { _id: channelId } of channels) {
+        try {
+            (await youtubeChannels.latestVideoIds(channelId, 50)).forEach((id) => ids.add(id));
+            read++;
+        } catch (err) {
+            console.warn(`[YouTubeChannels] ${channelId}: ${err.message}`);
+            if (stopsChannelScan(err)) break;   // a deleted channel (404) only skips itself
+        }
+    }
+
+    const unchecked = [...ids].filter((id) => !checkedVideoIds.has(id));
+    const stored = new Set((await Grievance.find({ tweet_id: { $in: unchecked.map((id) => `youtube: keyword:${id} `) } }).select('tweet_id').lean())
+        .map((g) => g.tweet_id.trim().split(':').pop()));
+    const fresh = unchecked.filter((id) => !stored.has(id));
+    const videos = fresh.length ? await youtubeService.getVideoDetails(fresh) : [];
+
+    const oldest = Date.now() - Number(process.env.KEYWORD_YT_LOOKBACK_DAYS || 7) * DAY;
+    const keywords = await getActiveKeywordsCached();
+    let count = 0;
+    for (const video of videos) {
+        const text = `${video.title || ''} \n\n${video.description || ''}`;
+        const kw = new Date(video.publishedAt).getTime() >= oldest
+            && keywords.find((k) => textMatchesAnyKeyword(text, [k]) && passesKeywordGate(text, video.channelTitle || '', k.keyword, k.vertical));
+        if (kw && await saveYoutubeVideo(video, kw)) count++;
+        checkedVideoIds.add(video.id);
+    }
+    console.log(`[YouTubeChannels] ${read} of ${channels.length} channels read, ${videos.length} new videos, ${count} saved`);
+    return count;
+};
+
 /**
  * Search YouTube once per keyword, newest videos first.
  *
@@ -2146,17 +2216,7 @@ const searchYoutubeKeywords = async (keywords, { keepOrder = false } = {}) => {
                 }
                 seen.add(videoId);
 
-                const thumbnail = video.thumbnails?.high?.url || video.thumbnails?.medium?.url || video.thumbnails?.default?.url || '';
-                const post = {
-                    tweet_id: `youtube: keyword:${videoId} `,
-                    text,
-                    url: `https://www.youtube.com/watch?v=${videoId}`,
-                    created_at: video.publishedAt,
-                    author: { handle: video.channelId || 'youtube_channel', display_name: video.channelTitle || 'YouTube Channel', profile_image_url: '', is_verified: false, follower_count: 0 },
-                    media: thumbnail ? [{ type: 'photo', url: thumbnail, preview_url: thumbnail }] : [],
-                    engagement: { likes: video.statistics?.likeCount || 0, retweets: 0, replies: video.statistics?.commentCount || 0, views: video.statistics?.viewCount || 0, quotes: 0 }
-                };
-                const created = await createGrievanceFromPost(post, 'youtube', rawKeyword, null, { vertical: kw.vertical });
+                const created = await saveYoutubeVideo(video, kw);
                 if (created) count++;
             }
             await Keyword.updateOne({ _id: kw._id }, { $set: { yt_searched_at: new Date() } });
@@ -2478,6 +2538,7 @@ module.exports = {
     retryPendingGrievanceAnalyses,
     extractAndSaveLocation,
     fetchKeywordGrievances,
+    fetchYoutubeChannelVideos,
     createGrievanceFromPost,
     textMatchesAnyKeyword,
     buildGrievanceAnalysisUpdate,
