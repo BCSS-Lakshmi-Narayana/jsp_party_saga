@@ -253,4 +253,7 @@ contentSchema.plugin(require('../utils/textEncoding').mojibakeGuardPlugin);
 // means this deployment's own Andhra Pradesh (JSP) client. See utils/verticalScope.js.
 contentSchema.plugin(require('../utils/verticalScope').verticalScopePlugin);
 
+// Facebook and Instagram picture links expire within days: keep a copy of the pictures.
+contentSchema.post('save', (doc) => { require('../utils/mediaCache').keepPictures(doc.media); });
+
 module.exports = mongoose.model('Content', contentSchema);

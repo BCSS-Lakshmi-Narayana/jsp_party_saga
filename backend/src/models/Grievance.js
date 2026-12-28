@@ -608,4 +608,7 @@ require('../services/rag/embedOnIngest').attach(grievanceSchema);
 // means this deployment's own Andhra Pradesh (JSP) client. See utils/verticalScope.js.
 grievanceSchema.plugin(require('../utils/verticalScope').verticalScopePlugin);
 
+// Facebook and Instagram picture links expire within days: keep a copy of the pictures.
+grievanceSchema.post('save', (doc) => { require('../utils/mediaCache').keepPictures(doc.content?.media); });
+
 module.exports = mongoose.model('Grievance', grievanceSchema);

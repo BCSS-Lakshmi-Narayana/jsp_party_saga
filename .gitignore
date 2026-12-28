@@ -105,6 +105,7 @@ backend/scripts/ka_reviews/**/*.json
 backend/scripts/ka_reviews/articles/
 backend/evaluation/
 backend/downloads/
+backend/media-cache/
 backend/BluGate_Provider_Endpoints.xlsx
 Blura-Engine/.env
 Blura-Engine/*.env*
