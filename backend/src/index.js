@@ -383,7 +383,22 @@ const runKeywordFetch = async () => {
   }
 };
 
+let channelFetchRunning = false;
+const runChannelFetch = async () => {
+  if (channelFetchRunning) return;
+  channelFetchRunning = true;
+  try {
+    await grievanceService.fetchYoutubeChannelVideos();
+  } catch (err) {
+    console.error('[Grievance Scheduler] YouTube channel fetch error:', err.message);
+  } finally {
+    channelFetchRunning = false;
+  }
+};
+
 const runGrievanceFetch = async () => {
+  runChannelFetch();
+
   // Prevent concurrent runs
   if (grievanceSchedulerRunning) {
     //console.log('[Grievance Scheduler] Previous fetch still running, skipping...');

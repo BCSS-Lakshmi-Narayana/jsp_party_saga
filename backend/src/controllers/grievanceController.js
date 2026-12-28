@@ -432,18 +432,18 @@ const buildListQuery = (params = {}, options = {}) => {
         if (toDate) query.post_date.$lte = toDate;
     }
 
-    if (search) {
-        const textRegex = normalizeSearchRegex(search);
-        const searchOr = [
+    // Every word must be found, in any order: "Bolisetti Srinivas MLA" also finds "MLA Bolisetti Srinivas".
+    const searchWords = String(search || '').split(/[\s,]+/).map((word) => word.replace(/^@/, '')).filter(Boolean);
+    for (const word of searchWords) {
+        const textRegex = normalizeSearchRegex(word);
+        addOrClause(query, [
             { complaint_code: textRegex },
             { 'content.text': textRegex },
             { 'content.full_text': textRegex },
             { 'posted_by.display_name': textRegex },
             { 'posted_by.handle': textRegex },
             { complainant_phone: textRegex }
-        ];
-
-        addOrClause(query, searchOr);
+        ]);
     }
 
     // ─── BSK relevance filter ────────────────────────────────────────────
@@ -452,7 +452,10 @@ const buildListQuery = (params = {}, options = {}) => {
     // query time so anything ingested by legacy paths (keyword sweeps, manual
     // imports, WhatsApp) is filtered out unless it mentions a hard BSK
     // token. Pass `bsk_only=false` explicitly to opt out (admin / audit).
+    // A search is not limited this way: someone looking for an MLA by name must
+    // also find the posts that do not name the leadership.
     const hasLocationOrTopic = !!(
+        searchWords.length ||
         params.leader_seat ||
         params.location ||
         params.location_city ||
