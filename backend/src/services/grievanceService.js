@@ -2054,6 +2054,75 @@ const createGrievanceFromPost = async (post, platform, taggedKeyword, forceLocat
 };
 
 /**
+ * Search YouTube once per keyword, newest videos first.
+ *
+ * A YouTube search costs 100 quota units, so each keyword is searched once (not
+ * as @kw, #kw and kw) and at most every KEYWORD_YT_INTERVAL_MINUTES. The keyword
+ * searched longest ago goes first and the time is saved on the keyword, so a
+ * restart or a used-up quota continues down the list instead of starting again
+ * at the top. A 429 or missing credentials ends the round: every later search
+ * would fail the same way.
+ *
+ * `keepOrder` is for callers that chose the keywords themselves: all are searched, as given.
+ */
+const searchYoutubeKeywords = async (keywords, { keepOrder = false } = {}) => {
+    const lookbackDays = Number(process.env.KEYWORD_YT_LOOKBACK_DAYS || 7);
+    const intervalMs = Number(process.env.KEYWORD_YT_INTERVAL_MINUTES || 120) * 60 * 1000;
+    const publishedAfter = new Date(Date.now() - lookbackDays * 24 * 60 * 60 * 1000).toISOString();
+    const searchedAt = (kw) => (kw.yt_searched_at ? new Date(kw.yt_searched_at).getTime() : 0);
+    const queue = keepOrder
+        ? keywords
+        : keywords.filter((kw) => Date.now() - searchedAt(kw) >= intervalMs).sort((a, b) => searchedAt(a) - searchedAt(b));
+
+    let count = 0;
+    let searched = 0;
+    const seen = new Set();
+    for (const kw of queue) {
+        const rawKeyword = (kw.keyword || '').trim();
+        const query = rawKeyword.replace(/^[@#]+/, '').trim();
+        if (!query) continue;
+        try {
+            const videos = (await youtubeService.searchVideos(query, { publishedAfter })) || [];
+            searched++;
+            console.log(`[KeywordFetch][YT] Found ${videos.length} for "${query}"`);
+
+            for (const video of videos) {
+                const videoId = video.id;
+                if (!videoId || seen.has(videoId)) continue;
+
+                const text = `${video.title || ''} \n\n${video.description || ''} `.trim();
+                if (!passesKeywordGate(text, video.channelTitle || video.channelId || '', rawKeyword, kw.vertical)) {
+                    console.log(`[KeywordFetch][YT] Skipping video ${videoId}: title/description does not contain "${rawKeyword}"`);
+                    continue;
+                }
+                seen.add(videoId);
+
+                const thumbnail = video.thumbnails?.high?.url || video.thumbnails?.medium?.url || video.thumbnails?.default?.url || '';
+                const post = {
+                    tweet_id: `youtube: keyword:${videoId} `,
+                    text,
+                    url: `https://www.youtube.com/watch?v=${videoId}`,
+                    created_at: video.publishedAt,
+                    author: { handle: video.channelId || 'youtube_channel', display_name: video.channelTitle || 'YouTube Channel', profile_image_url: '', is_verified: false, follower_count: 0 },
+                    media: thumbnail ? [{ type: 'photo', url: thumbnail, preview_url: thumbnail }] : [],
+                    engagement: { likes: video.statistics?.likeCount || 0, retweets: 0, replies: video.statistics?.commentCount || 0, views: video.statistics?.viewCount || 0, quotes: 0 }
+                };
+                const created = await createGrievanceFromPost(post, 'youtube', rawKeyword, null, { vertical: kw.vertical });
+                if (created) count++;
+            }
+            await Keyword.updateOne({ _id: kw._id }, { $set: { yt_searched_at: new Date() } });
+        } catch (err) {
+            console.error(`[KeywordFetch][YT] Error for "${query}": ${err.message}`);
+            if (err.response?.status === 429 || err.code === 'BLUGATE_NOT_CONFIGURED') {
+                console.warn(`[KeywordFetch][YT] Stopping this round after ${searched} of ${queue.length} keywords; the rest go first next time`);
+                break;
+            }
+        }
+    }
+    return count;
+};
+
+/**
  * Fetch content from Facebook, Instagram, and YouTube
  * matching keywords from the Keyword model.
  *
@@ -2127,6 +2196,10 @@ const fetchKeywordGrievances = async (platformFilter = null, opts = {}) => {
         let totalNew = 0;
         let keywordsSearched = 0;
         const seenTweetIds = new Set();
+
+        // YouTube runs beside this loop, so its long rate-limit waits don't hold up the other platforms.
+        const keepOrder = Boolean((opts.only && opts.only.length) || (opts.first && opts.first.length));
+        const youtubeRun = runYT ? searchYoutubeKeywords(keywords, { keepOrder }) : Promise.resolve(0);
 
         for (const kw of keywords) {
             const rawKeyword = (kw.keyword || '').trim();
@@ -2326,50 +2399,6 @@ const fetchKeywordGrievances = async (platformFilter = null, opts = {}) => {
                         console.error(`[KeywordFetch][IG] Error for "${igUsername}": ${err.message} `);
                     }
                     return count;
-                })(),
-
-                // ── YouTube (all 3 variants) ──
-                (async () => {
-                    if (!runYT) return 0;
-                    let count = 0;
-                    for (const variant of variants) {
-                        try {
-                            console.log(`[KeywordFetch][YT] Searching: "${variant}"`);
-                            const ytVideos = await youtubeService.searchVideos(variant);
-                            console.log(`[KeywordFetch][YT] Found ${(ytVideos || []).length} for "${variant}"`);
-
-                            for (const video of (ytVideos || [])) {
-                                const videoId = video.id;
-                                if (!videoId) continue;
-                                const canonicalId = `youtube: keyword:${videoId} `;
-                                if (seenTweetIds.has(canonicalId)) continue;
-                                seenTweetIds.add(canonicalId);
-
-                                const text = `${video.title || ''} \n\n${video.description || ''} `.trim();
-                                if (!passesKeywordGate(text, video.channelTitle || video.channelId || '', rawKeyword, kw.vertical)) {
-                                    console.log(`[KeywordFetch][YT] Skipping video ${videoId}: title/description does not contain "${rawKeyword}"`);
-                                    continue;
-                                }
-
-                                const thumbnail = video.thumbnails?.high?.url || video.thumbnails?.medium?.url || video.thumbnails?.default?.url || '';
-
-                                const post = {
-                                    tweet_id: canonicalId,
-                                    text,
-                                    url: `https://www.youtube.com/watch?v=${videoId}`,
-                                    created_at: video.publishedAt,
-                                    author: { handle: video.channelId || 'youtube_channel', display_name: video.channelTitle || 'YouTube Channel', profile_image_url: '', is_verified: false, follower_count: 0 },
-                                    media: thumbnail ? [{ type: 'photo', url: thumbnail, preview_url: thumbnail }] : [],
-                                    engagement: { likes: video.statistics?.likeCount || 0, retweets: 0, replies: video.statistics?.commentCount || 0, views: video.statistics?.viewCount || 0, quotes: 0 }
-                                };
-                                const created = await createGrievanceFromPost(post, 'youtube', rawKeyword, null, { vertical: kw.vertical });
-                                if (created) count++;
-                            }
-                        } catch (err) {
-                            console.error(`[KeywordFetch][YT] Error for "${variant}": ${err.message}`);
-                        }
-                    }
-                    return count;
                 })()
             ]);
 
@@ -2379,6 +2408,7 @@ const fetchKeywordGrievances = async (platformFilter = null, opts = {}) => {
             }
         }
 
+        totalNew += await youtubeRun;
         console.log(`[KeywordFetch] Complete: ${totalNew} new posts from ${keywordsSearched} keywords`);
         return { newGrievances: totalNew, keywordsSearched };
     } catch (error) {

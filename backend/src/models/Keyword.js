@@ -56,6 +56,11 @@ const keywordSchema = new mongoose.Schema({
     type: Number,
     default: 50
   },
+  // Last successful YouTube search; the keyword searched longest ago goes first.
+  yt_searched_at: {
+    type: Date,
+    default: null
+  },
   created_at: {
     type: Date,
     default: Date.now
