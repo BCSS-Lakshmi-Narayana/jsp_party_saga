@@ -2077,7 +2077,8 @@ const createGrievanceFromPost = async (post, platform, taggedKeyword, forceLocat
     }
 
     // Trigger background media archival if video exists
-    if (sanitizedMedia.some(m => m.type === 'video')) {
+    // (not for Facebook: every reel would be downloaded to the shared media server)
+    if (platform !== 'facebook' && sanitizedMedia.some(m => m.type === 'video')) {
         const mediaAnalyzerService = require('./mediaAnalyzerService');
         const firstVideo = sanitizedMedia.find(m => m.type === 'video');
         const downloadUrl = firstVideo.original_video_url || firstVideo.original_url;

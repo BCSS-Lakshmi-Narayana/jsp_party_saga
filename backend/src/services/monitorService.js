@@ -1395,12 +1395,7 @@ const monitorFacebookSource = async (source, accessToken, options = {}) => {
         await content.save();
       } else {
         // Create new content
-        const mediaItems = Array.isArray(post.media)
-          ? post.media.map(m => ({
-            url: m,
-            type: (String(m).toLowerCase().includes('video') || String(m).toLowerCase().includes('.mp4')) ? 'video' : 'image'
-          }))
-          : [];
+        const mediaItems = Array.isArray(post.media) ? post.media : [];
 
         content = new Content({
           source_id: source.id,
@@ -1409,7 +1404,7 @@ const monitorFacebookSource = async (source, accessToken, options = {}) => {
           content_id: post.id,
           content_url: post.url,
           text: post.text,
-          scraped_content: post.media.map(m => m).join(', '), // formatting media 
+          scraped_content: mediaItems.map(m => m.url).join(', '),
           media: mediaItems,
           author: post.author_name,
           author_handle: source.identifier,

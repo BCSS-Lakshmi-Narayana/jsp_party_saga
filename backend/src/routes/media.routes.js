@@ -5,6 +5,7 @@ const https = require('https');
 const path = require('path');
 const fs = require('fs');
 const mediaAnalyzerService = require('../services/mediaAnalyzerService');
+const mediaCache = require('../utils/mediaCache');
 const AuditLog = require('../models/AuditLog');
 const { protect } = require('../middleware/authMiddleware');
 const { requireAnyPageAccess, requirePlatformFeatureAccess } = require('../middleware/rbacMiddleware');
@@ -417,6 +418,10 @@ router.get('/stream', async (req, res) => {
     if (!isTwitterHost && !isInstagramHost && !isFacebookHost && !isYouTubeHost && !isS3Host) {
       return res.status(403).json({ error: 'Host not allowed' });
     }
+
+    // Facebook and Instagram pictures: from our own copy, which still works after the link has expired.
+    const copy = await mediaCache.fetchCopy(rawUrl);
+    if (copy) return res.sendFile(copy, { maxAge: '30d' });
 
     const range = req.headers.range;
 

@@ -8,7 +8,9 @@ import {
 import { Card, CardContent } from '../ui/card';
 import { Button } from '../ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
-import { normalizeMediaList, PostEngagersDialog } from '../AlertCards';
+import { normalizeMediaList, PostEngagersDialog, YouTubeMediaPreview } from '../AlertCards';
+import { orderMediaLinks } from '../../lib/mediaOrder';
+import { youtubeIdOf } from '../../lib/youtubeId';
 import { cn } from '../../lib/utils';
 // Shared resolver — the badge, the border and the analysis modal must agree.
 import { getGrievanceSentiment, getGrievanceStance, needsReview } from '../../lib/sentiment';
@@ -500,7 +502,7 @@ const buildMediaCandidates = (item, getProxiedMediaUrl, preferPoster = false) =>
 
     const seen = new Set();
     const out = [];
-    for (const u of [...raw, ...proxied]) {
+    for (const u of orderMediaLinks(raw, proxied)) {
         if (!u || seen.has(u)) continue;
         seen.add(u);
         out.push(u);
@@ -575,7 +577,7 @@ const VideoThumbnail = ({ item, getProxiedMediaUrl, className = '', grievance })
         const proxied = typeof getProxiedMediaUrl === 'function'
             ? raw.map(u => getProxiedMediaUrl(u)).filter(Boolean) : [];
         const seen = new Set();
-        return [...raw, ...proxied].filter(u => { if (!u || seen.has(u)) return false; seen.add(u); return true; });
+        return orderMediaLinks(raw, proxied).filter(u => { if (!u || seen.has(u)) return false; seen.add(u); return true; });
     }, [item, getProxiedMediaUrl, grievance]);
 
     const [imgIdx, setImgIdx] = useState(0);
@@ -677,7 +679,7 @@ const RobustVideo = ({ item, getProxiedMediaUrl, className = '', onPlay }) => {
             : [];
         const seen = new Set();
         const out = [];
-        for (const u of [...raw, ...proxied]) {
+        for (const u of orderMediaLinks(raw, proxied)) {
             if (!u || seen.has(u)) continue;
             seen.add(u);
             out.push(u);
@@ -740,6 +742,10 @@ const RobustVideo = ({ item, getProxiedMediaUrl, className = '', onPlay }) => {
 
 /* ─── Media Grid (Twitter style — rounded) ─── */
 const MediaGrid = ({ media, getProxiedMediaUrl, onAction, grievance }) => {
+    // A YouTube post stores only the picture of the video: play the video itself, in the card.
+    const youtubeId = grievance?.platform === 'youtube' && youtubeIdOf(grievance.tweet_url);
+    if (youtubeId) return <YouTubeMediaPreview videoId={youtubeId} watchUrl={grievance.tweet_url} className="rounded-2xl border border-slate-200 mt-3" />;
+
     const normalized = normalizeMediaList(media);
     if (!normalized.length) return null;
     const count = normalized.length;
