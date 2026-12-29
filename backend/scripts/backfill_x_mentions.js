@@ -6,7 +6,7 @@
  * windows and pages each window to the end with the search cursor.
  *
  * Every mention goes through the normal save path (upsertXGrievancesForSource):
- * skip if already saved, handle/keyword check, media archive, analysis, location.
+ * skip if already saved, handle/keyword check, media archive.
  * Saved mentions are then hand-reviewed like any new mention (ka_review_queue.js).
  *
  * Usage (cwd = backend/, BluGate keys on in .env):
@@ -18,7 +18,7 @@
  *   --window-hours 6               window size
  *   --max-pages 40                 page cap per window
  *   --handles @a,@b                only these sources
- *   --skip-analysis                save without the model pass (hand review re-runs it on apply)
+ * Mentions are saved as 'pending'; the running backend analyses them (hand review overrides it).
  */
 require('dotenv').config({ path: require('path').resolve(__dirname, '../.env') });
 const mongoose = require('mongoose');
@@ -32,7 +32,6 @@ const arg = (name, def) => {
     return i > -1 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : def;
 };
 const DRY = process.argv.includes('--dry');
-const SKIP_ANALYSIS = process.argv.includes('--skip-analysis');
 const SINCE = new Date(arg('since', '2026-12-03T07:00:00Z'));
 const UNTIL = new Date(arg('until', new Date().toISOString()));
 const WINDOW_H = Number(arg('window-hours', 6));
@@ -65,7 +64,7 @@ const searchWindow = async (handle, from, to, stats) => {
     await connectDB();
     const sources = (await GrievanceSource.find({ is_active: true, platform: 'x' }).lean())
         .filter((s) => !ONLY.length || ONLY.includes(String(s.handle).replace(/^@/, '').toLowerCase()));
-    console.log(`[backfill] ${DRY ? 'DRY RUN (nothing saved) ' : ''}${SKIP_ANALYSIS ? '[no model analysis] ' : ''}${fmt(SINCE)} → ${fmt(UNTIL)} UTC, ${WINDOW_H}h windows, sources: ${sources.map((s) => s.handle).join(', ')}`);
+    console.log(`[backfill] ${DRY ? 'DRY RUN (nothing saved) ' : ''}${fmt(SINCE)} → ${fmt(UNTIL)} UTC, ${WINDOW_H}h windows, sources: ${sources.map((s) => s.handle).join(', ')}`);
 
     const stats = { calls: 0 };
     const totals = [];
@@ -80,7 +79,7 @@ const searchWindow = async (handle, from, to, stats) => {
             let n = 0;
             if (!DRY && toSave.length) {
                 // Same save path as the scheduler; it re-checks duplicates and filters by handle/keyword.
-                const res = await upsertXGrievancesForSource(source, null, null, { searchMentionsFn: async () => toSave, ...(SKIP_ANALYSIS ? { analyzeFn: async () => null } : {}) });
+                const res = await upsertXGrievancesForSource(source, null, null, { searchMentionsFn: async () => toSave });
                 n = res.newCount; saved += n;
             }
             console.log(`  ${source.handle.padEnd(16)} ${fmt(from)} → ${fmt(to)}  found ${String(mentions.length).padStart(3)}  new ${String(toSave.length).padStart(3)}${DRY ? '' : `  saved ${n}`}`);

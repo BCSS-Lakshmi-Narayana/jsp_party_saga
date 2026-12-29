@@ -21,6 +21,7 @@
 
 const ConstituencyMaster = require('../models/ConstituencyMaster');
 const User = require('../models/User');
+const { isPlaceIn } = require('../utils/everydayPlaceNames');
 const {
     CABINET_MINISTERS, PRESIDING_OFFICERS, PARTY_ORG_LEADERS, OPPOSITION_LEADERS, acKey: rosterAcKey,
 } = require('../config/politicalData');
@@ -210,7 +211,7 @@ const matchAlias = async (haystack) => {
         const before = lower[i - 1];
         const after = lower[i + entry.token_lower.length];
         const isBoundary = (ch) => ch === undefined || /[^a-z0-9]/i.test(ch);
-        if (isBoundary(before) && isBoundary(after) && !hits.some((h) => h.ac_name === entry.ac_name)) {
+        if (isBoundary(before) && isBoundary(after) && isPlaceIn(lower, entry.token_lower) && !hits.some((h) => h.ac_name === entry.ac_name)) {
             hits.push({
                 ac_name: entry.ac_name,
                 matched_token: entry.token,

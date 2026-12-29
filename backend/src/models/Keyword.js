@@ -61,6 +61,11 @@ const keywordSchema = new mongoose.Schema({
     type: Date,
     default: null
   },
+  // Last complete X search; the next one reads back to this time.
+  x_searched_at: {
+    type: Date,
+    default: null
+  },
   created_at: {
     type: Date,
     default: Date.now
