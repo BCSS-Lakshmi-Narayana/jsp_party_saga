@@ -15,6 +15,7 @@
 const fs = require('fs');
 const path = require('path');
 const { STATE_NAME, STATE_NAME_NATIVE } = require('../config/deployment');
+const { isPlaceIn } = require('../utils/everydayPlaceNames');
 
 const GEO = (() => {
     for (const f of ['state_geo.json', 'goa_geo.json']) {
@@ -91,6 +92,7 @@ const locateDistrict = (text) => {
     const namesState = STATE_RX.test(String(text));
     for (const n of NEEDLES) {
         if (n.ambiguous && !namesState) continue;
+        if (!isPlaceIn(hay, n.token)) continue;
         let i = hay.indexOf(n.token);
         while (i >= 0) {
             const before = hay[i - 1];

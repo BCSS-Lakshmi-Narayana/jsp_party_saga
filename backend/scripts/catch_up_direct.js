@@ -20,7 +20,6 @@ process.env.BLUGATE_API_KEY = '';       // empty, not deleted: a later dotenv lo
 const mongoose = require('mongoose');
 const Grievance = require('../src/models/Grievance');
 const GrievanceSource = require('../src/models/GrievanceSource');
-const Keyword = require('../src/models/Keyword');
 const youtube = require('../src/services/youtube.service');
 const xService = require('../src/services/rapidApiXService');
 const { withCollectOnly } = require('../src/services/llmProvider');
@@ -58,15 +57,7 @@ const xMentions = async () => {
     }
 };
 
-const xKeywords = async () => {
-    // One paid search per keyword, newest first, instead of @kw, #kw and kw.
-    const wanted = new Set((await Keyword.find({ is_active: true })).map((k) => {
-        const base = k.keyword.trim().replace(/^[@#]+/, '').trim();
-        return k.keyword.trim().startsWith('#') ? `#${base}` : base;
-    }));
-    xService.searchTweets = async (q) => (wanted.has(q) ? xService.searchTweetsPaged(q, { since, pages: 2 }) : []);
-    await fetchKeywordGrievances('x');
-};
+const xKeywords = () => fetchKeywordGrievances('x');
 
 (async () => {
     if (process.argv.includes('--check')) { await check(); process.exit(0); }

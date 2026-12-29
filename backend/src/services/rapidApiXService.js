@@ -1161,8 +1161,12 @@ const searchTweets = async (query, since = null) => {
  * searchTweets reads a single page; an incident's conversation needs more
  * (e.g. conversation_id:<id> for every reply in a thread, quoted_tweet_id:<id>
  * for every quote of a post). X search operators pass straight through.
+ * `onPage(posts)` receives each page as it arrives.
+ * `stopBefore` (a time) ends the paging at the first page that is older. The
+ * list also says why it ended: `error` = a page failed, `capped` = `pages` were
+ * not enough.
  */
-const searchTweetsPaged = async (query, { since = null, type = 'Latest', pages = 3 } = {}) => {
+const searchTweetsPaged = async (query, { since = null, type = 'Latest', pages = 3, stopBefore = null, onPage = null } = {}) => {
     const q = String(query || '').trim();
     if (!q) return [];
     const full = since ? `${q} since:${since}` : q;
@@ -1179,6 +1183,7 @@ const searchTweetsPaged = async (query, { since = null, type = 'Latest', pages =
             });
         } catch (error) {
             console.warn(`[RapidAPI] Paged search "${full}" page ${page + 1} failed: ${error.message}`);
+            out.error = error;
             break;
         }
         const data = res.data || {};
@@ -1191,6 +1196,7 @@ const searchTweetsPaged = async (query, { since = null, type = 'Latest', pages =
             if (ins?.entry) entries.push(ins.entry);   // later pages send the cursor as a replace-entry
         }
         let added = 0;
+        let newest = 0;
         for (const entry of entries) {
             const raws = [
                 entry?.content?.itemContent?.tweet_results?.result,
@@ -1198,11 +1204,14 @@ const searchTweetsPaged = async (query, { since = null, type = 'Latest', pages =
             ].filter(Boolean);
             for (const raw of raws) {
                 const t = normalizeTweet(raw);
-                if (t?.id && !seen.has(t.id)) { seen.add(t.id); out.push(t); added += 1; }
+                if (t?.id && !seen.has(t.id)) { seen.add(t.id); out.push(t); added += 1; newest = Math.max(newest, new Date(t.created_at).getTime() || 0); }
             }
         }
+        if (onPage && added) await onPage(out.slice(-added));
         cursor = extractBottomCursor(entries);
         if (!cursor || added === 0) break;
+        if (stopBefore && newest && newest < new Date(stopBefore).getTime()) break;
+        if (page === pages - 1) out.capped = true;
     }
     console.log(`[RapidAPI] Paged search "${full}" (${type}): ${out.length} tweets`);
     return out;

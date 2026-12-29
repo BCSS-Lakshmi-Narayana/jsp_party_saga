@@ -369,36 +369,25 @@ const startGrievanceScheduler = () => {
   }, GRIEVANCE_FETCH_INTERVAL);
 };
 
-// Keyword-based content from Facebook, Instagram, X and YouTube
-let keywordFetchRunning = false;
-const runKeywordFetch = async () => {
-  if (keywordFetchRunning) return;
-  keywordFetchRunning = true;
-  try {
-    await grievanceService.fetchKeywordGrievances();
-  } catch (kwErr) {
-    console.error('[Grievance Scheduler] Keyword fetch error:', kwErr.message);
-  } finally {
-    keywordFetchRunning = false;
-  }
+// Keyword-based content. X has its own round: the others can take hours.
+const keywordRound = (platform, opts) => {
+  let running = false;
+  return async () => {
+    if (running) return;
+    running = true;
+    try {
+      await grievanceService.fetchKeywordGrievances(platform, opts);
+    } catch (kwErr) {
+      console.error('[Grievance Scheduler] Keyword fetch error:', kwErr.message);
+    } finally {
+      running = false;
+    }
+  };
 };
-
-let channelFetchRunning = false;
-const runChannelFetch = async () => {
-  if (channelFetchRunning) return;
-  channelFetchRunning = true;
-  try {
-    await grievanceService.fetchYoutubeChannelVideos();
-  } catch (err) {
-    console.error('[Grievance Scheduler] YouTube channel fetch error:', err.message);
-  } finally {
-    channelFetchRunning = false;
-  }
-};
+const runKeywordFetch = keywordRound(null, { skipX: true });
+const runXKeywordFetch = keywordRound('x');
 
 const runGrievanceFetch = async () => {
-  runChannelFetch();
-
   // Prevent concurrent runs
   if (grievanceSchedulerRunning) {
     //console.log('[Grievance Scheduler] Previous fetch still running, skipping...');
@@ -417,6 +406,7 @@ const runGrievanceFetch = async () => {
 
     // A keyword round can take hours: it runs beside the accounts, so neither waits for the other.
     runKeywordFetch();
+    runXKeywordFetch();
 
     //console.log(`[Grievance Scheduler] Auto-fetching grievances for ${activeSources} active sources...`);
     // Fetch grievances for today (no date filter = recent tweets)
@@ -452,10 +442,14 @@ const startAnalysisRetryScheduler = () => {
     try {
       const { retryPendingAnalyses } = require('./services/monitorService');
       const { retryPendingGrievanceAnalyses } = require('./services/grievanceService');
-      const alerts = await retryPendingAnalyses({ limit: BATCH });
-      const mentions = await retryPendingGrievanceAnalyses({ limit: BATCH });
-      if (alerts.picked || mentions.picked) {
-        console.log(`[AnalysisRetry] alerts: ${alerts.completed}/${alerts.picked} completed · mentions: ${mentions.completed}/${mentions.picked} completed`);
+      // New X mentions wait here too, so go on while whole batches are being completed.
+      for (let more = true; more;) {
+        const alerts = await retryPendingAnalyses({ limit: BATCH });
+        const mentions = await retryPendingGrievanceAnalyses({ limit: BATCH });
+        if (alerts.picked || mentions.picked) {
+          console.log(`[AnalysisRetry] alerts: ${alerts.completed}/${alerts.picked} completed · mentions: ${mentions.completed}/${mentions.picked} completed`);
+        }
+        more = mentions.picked === BATCH && mentions.completed > 0;
       }
     } catch (err) {
       console.warn('[AnalysisRetry] tick failed:', err.message);

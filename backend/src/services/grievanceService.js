@@ -15,7 +15,6 @@ const rapidApiFacebookService = require('./rapidApiFacebookService');
 const rapidApiInstagramService = require('./rapidApiInstagramService');
 const rapidApiXService = require('./rapidApiXService');
 const youtubeService = require('./youtube.service');
-const youtubeChannels = require('./youtubeChannelService');
 const blugateClient = require('./blugateClient');
 const { archiveTwitterMedia } = require('./contentS3Service');
 const { generateComplaintCode } = require('./complaintCodeService');
@@ -514,12 +513,15 @@ const retryPendingGrievanceAnalyses = async ({ limit = 25 } = {}) => {
               $or: [{ analysis_attempts: { $exists: false } }, { analysis_attempts: { $lt: MAX_ANALYSIS_ATTEMPTS } }],
             },
         ],
-    }).select('id platform content.text').sort({ analysis_last_attempt_at: 1 }).limit(limit).lean();
+    }).select('id platform content posted_by tagged_account detected_location').sort({ analysis_last_attempt_at: 1, post_date: -1 }).limit(limit).lean();
     let completed = 0;
     for (const g of pending) {
         await analyzeGrievanceContent(g.id, (g.content && g.content.text) || '', g.platform || 'x');
         const after = await Grievance.findOne({ id: g.id }).select('analysis_status').lean();
-        if (after && after.analysis_status === 'complete') completed += 1;
+        if (after && after.analysis_status === 'complete') {
+            completed += 1;
+            if (!g.detected_location?.location_found) await locateAndArchive(g);
+        }
     }
     return { picked: pending.length, completed, still_pending: pending.length - completed };
 };
@@ -1251,15 +1253,15 @@ const searchMentionPages = async (searchFn, handle, startDate, endDate, Grievanc
     return all;
 };
 
+/** One tweet has two possible ids: as found by a tagged account, and as found by a keyword. */
+const xStoredIds = (id) => { const bare = String(id).replace(/^x:keyword:/, ''); return [bare, `x:keyword:${bare}`]; };
+
 const upsertXGrievancesForSource = async (source, startDate = null, endDate = null, deps = {}) => {
     const searchMentionsFn = deps.searchMentionsFn || searchMentions;
     const GrievanceModel = deps.GrievanceModel || Grievance;
     const archiveMentionFn = deps.archiveMentionFn || archiveMentionMediaForStorage;
     const archiveMediaFn = deps.archiveMediaFn || archiveTwitterMedia;
     const complaintCodeFn = deps.complaintCodeFn || generateComplaintCode;
-    // Backfill can skip the model pass: hand review re-runs the analysis with the reviewed labels.
-    const analyzeFn = deps.analyzeFn || analyzeGrievanceContent;
-
     const keywords = await getActiveKeywordsCached();
     // Handle text, bare (no '@'), lower-case — a mention returned by
     // searchMentionsFn(source.handle, ...) already names this handle, so
@@ -1278,7 +1280,7 @@ const upsertXGrievancesForSource = async (source, startDate = null, endDate = nu
         const postDate = toSafeDate(mention.created_at);
         if ((startDate || endDate) && !isWithinDateRange(postDate, startDate, endDate)) continue;
 
-        const existing = await GrievanceModel.findOne({ tweet_id: mention.tweet_id });
+        const existing = await GrievanceModel.findOne({ tweet_id: { $in: xStoredIds(mention.tweet_id) } });
         if (existing) continue;
 
         const mentionsSourceHandle = sourceHandle && String(mention.text || '').toLowerCase().includes(sourceHandle);
@@ -1320,18 +1322,13 @@ const upsertXGrievancesForSource = async (source, startDate = null, endDate = nu
             workflow_timestamps: {
                 received_at: new Date()
             },
-            escalation_count: 0
+            escalation_count: 0,
+            analysis_status: 'pending'   // saved first; retryPendingGrievanceAnalyses labels and locates it
         });
 
         syncLegacyFieldsFromWorkflow(grievance, 'received');
 
         await grievance.save();
-        // Sequential analysis: complete before moving to next grievance
-        await analyzeFn(grievance.id, preparedMention.text, 'x');
-        // Extract and persist location from text
-        await extractAndSaveLocation(grievance.id, preparedMention.text, preparedMention.author, { tagged_account: source.handle });
-        // Stagger delay to reduce model load
-        if (mentions.length > 1) await new Promise(r => setTimeout(r, 2000));
         newCount += 1;
     }
 
@@ -1948,7 +1945,7 @@ const searchXByKeyword = async (query, limit = 50) => {
  * Create a Grievance doc from a generic post object (platform-agnostic).
  */
 const createGrievanceFromPost = async (post, platform, taggedKeyword, forceLocation = null, options = {}) => {
-    const existing = await Grievance.findOne({ tweet_id: post.tweet_id });
+    const existing = await Grievance.findOne({ tweet_id: platform === 'x' ? { $in: xStoredIds(post.tweet_id) } : post.tweet_id });
     if (existing) return null;
 
     // Keyword searches must match a tracking keyword. `skipKeywordGate` is for
@@ -2031,7 +2028,8 @@ const createGrievanceFromPost = async (post, platform, taggedKeyword, forceLocat
         detected_date: new Date(),
         workflow_status: 'received',
         workflow_timestamps: { received_at: new Date() },
-        escalation_count: 0
+        escalation_count: 0,
+        ...(options.analyzeLater ? { analysis_status: 'pending' } : {})
     });
 
     syncLegacyFieldsFromWorkflow(grievance, 'received');
@@ -2069,18 +2067,26 @@ const createGrievanceFromPost = async (post, platform, taggedKeyword, forceLocat
         }
         throw err;
     }
+    // Saved first: retryPendingGrievanceAnalyses does the rest.
+    if (options.analyzeLater) return grievance;
     await analyzeGrievanceContent(grievance.id, post.text || '', platform);
-    
-    // Extract and persist location only if NOT forced
-    if (!forceLocation) {
-        await extractAndSaveLocation(grievance.id, post.text || '', post.author || {}, { tagged_account: grievance.tagged_account });
+    await locateAndArchive(grievance, { author: post.author, locate: !forceLocation });
+    return grievance;
+};
+
+/** After the analysis: where the post is from, and a copy of its video. */
+const locateAndArchive = async (grievance, { author = grievance.posted_by, locate = true } = {}) => {
+    const { platform } = grievance;
+    const media = grievance.content?.media || [];
+    if (locate) {
+        await extractAndSaveLocation(grievance.id, grievance.content?.text || '', author || {}, { tagged_account: grievance.tagged_account });
     }
 
     // Trigger background media archival if video exists
     // (not for Facebook: every reel would be downloaded to the shared media server)
-    if (platform !== 'facebook' && sanitizedMedia.some(m => m.type === 'video')) {
+    if (platform !== 'facebook' && !grievance.content?.archived_video_url && media.some(m => m.type === 'video')) {
         const mediaAnalyzerService = require('./mediaAnalyzerService');
-        const firstVideo = sanitizedMedia.find(m => m.type === 'video');
+        const firstVideo = media.find(m => m.type === 'video');
         const downloadUrl = firstVideo.original_video_url || firstVideo.original_url;
         if (firstVideo && downloadUrl) {
             console.log(`[MediaArchival] Triggering archival for grievance ${grievance.id} with URL: ${downloadUrl}`);
@@ -2100,8 +2106,6 @@ const createGrievanceFromPost = async (post, platform, taggedKeyword, forceLocat
             });
         }
     }
-
-    return grievance;
 };
 
 const saveYoutubeVideo = (video, kw) => {
@@ -2115,62 +2119,6 @@ const saveYoutubeVideo = (video, kw) => {
         media: thumbnail ? [{ type: 'photo', url: thumbnail, preview_url: thumbnail }] : [],
         engagement: { likes: video.statistics?.likeCount || 0, retweets: 0, replies: video.statistics?.commentCount || 0, views: video.statistics?.viewCount || 0, quotes: 0 }
     }, 'youtube', kw.keyword.trim(), null, { vertical: kw.vertical });
-};
-
-const stopsChannelScan = (err) => err.code === 'BLUGATE_NOT_CONFIGURED' || [401, 403, 429].includes(err.response?.status);
-let lastChannelScanAt = 0;
-const checkedVideoIds = new Set();
-
-/**
- * New videos of the YouTube channels that most often carry our keywords.
- *
- * Search is the scarce call (its own small daily quota); a channel's newest videos cost 1 unit and
- * do not count as a search. The channels are not a fixed list: they are the ones whose videos were
- * saved most often in the last 30 days (KEYWORD_YT_CHANNELS, default 100), so the list follows the
- * keywords. Runs at most every KEYWORD_YT_CHANNEL_MINUTES (default 60).
- */
-const fetchYoutubeChannelVideos = async () => {
-    if (Date.now() - lastChannelScanAt < Number(process.env.KEYWORD_YT_CHANNEL_MINUTES || 60) * 60 * 1000) return 0;
-    lastChannelScanAt = Date.now();
-
-    const DAY = 24 * 60 * 60 * 1000;
-    const channels = await Grievance.aggregate([
-        { $match: { platform: 'youtube', post_date: { $gte: new Date(Date.now() - 30 * DAY) }, 'posted_by.handle': youtubeChannels.CHANNEL_ID_RX } },
-        { $group: { _id: '$posted_by.handle', n: { $sum: 1 } } },
-        { $sort: { n: -1, _id: 1 } },
-        { $limit: Number(process.env.KEYWORD_YT_CHANNELS || 100) }
-    ]);
-
-    const ids = new Set();
-    let read = 0;
-    for (const { _id: channelId } of channels) {
-        try {
-            (await youtubeChannels.latestVideoIds(channelId, 50)).forEach((id) => ids.add(id));
-            read++;
-        } catch (err) {
-            console.warn(`[YouTubeChannels] ${channelId}: ${err.message}`);
-            if (stopsChannelScan(err)) break;   // a deleted channel (404) only skips itself
-        }
-    }
-
-    const unchecked = [...ids].filter((id) => !checkedVideoIds.has(id));
-    const stored = new Set((await Grievance.find({ tweet_id: { $in: unchecked.map((id) => `youtube: keyword:${id} `) } }).select('tweet_id').lean())
-        .map((g) => g.tweet_id.trim().split(':').pop()));
-    const fresh = unchecked.filter((id) => !stored.has(id));
-    const videos = fresh.length ? await youtubeService.getVideoDetails(fresh) : [];
-
-    const oldest = Date.now() - Number(process.env.KEYWORD_YT_LOOKBACK_DAYS || 7) * DAY;
-    const keywords = await getActiveKeywordsCached();
-    let count = 0;
-    for (const video of videos) {
-        const text = `${video.title || ''} \n\n${video.description || ''}`;
-        const kw = new Date(video.publishedAt).getTime() >= oldest
-            && keywords.find((k) => textMatchesAnyKeyword(text, [k]) && passesKeywordGate(text, video.channelTitle || '', k.keyword, k.vertical));
-        if (kw && await saveYoutubeVideo(video, kw)) count++;
-        checkedVideoIds.add(video.id);
-    }
-    console.log(`[YouTubeChannels] ${read} of ${channels.length} channels read, ${videos.length} new videos, ${count} saved`);
-    return count;
 };
 
 /**
@@ -2232,6 +2180,131 @@ const searchYoutubeKeywords = async (keywords, { keepOrder = false } = {}) => {
     return count;
 };
 
+const saveXPost = async (tweet, kw) => {
+    // Build a thread/quote context object so the
+    // grievance popup can render the parent tweet
+    // and any quoted snapshot the search response
+    // already carries. The reply parent is a stub
+    // here (only id + handle) — the UI may resolve
+    // its full body lazily; ingestion stays cheap.
+    const ctx = {};
+    if (tweet.in_reply_to_id) {
+        ctx.in_reply_to = {
+            tweet_id: String(tweet.in_reply_to_id),
+            tweet_url: tweet.in_reply_to_handle
+                ? `https://x.com/${tweet.in_reply_to_handle}/status/${tweet.in_reply_to_id}`
+                : `https://x.com/i/web/status/${tweet.in_reply_to_id}`,
+            posted_by: { handle: tweet.in_reply_to_handle || undefined },
+            content: {},
+            post_date: null,
+        };
+    }
+    if (tweet.quoted_content) {
+        const qc = tweet.quoted_content;
+        ctx.quoted = {
+            tweet_id: qc.tweet_id || null,
+            tweet_url: qc.url || (qc.author_handle && qc.tweet_id
+                ? `https://x.com/${qc.author_handle}/status/${qc.tweet_id}` : null),
+            posted_by: {
+                handle: qc.author_handle || null,
+                display_name: qc.author_name || null,
+                profile_image_url: qc.profile_image_url || null,
+            },
+            content: { text: qc.text || '', media: qc.media || [] },
+            post_date: qc.created_at || null,
+        };
+    }
+    if (tweet.conversation_id) ctx.conversation_id = String(tweet.conversation_id);
+
+    const post = {
+        tweet_id: `x:keyword:${tweet.id}`,
+        text: tweet.text || '',
+        url: tweet.url || `https://x.com/${tweet.author_handle}/status/${tweet.id}`,
+        created_at: tweet.created_at,
+        author: {
+            handle: tweet.author_handle || 'x_user',
+            display_name: tweet.author || tweet.author_handle || 'X User',
+            profile_image_url: tweet.author_avatar || '',
+            is_verified: tweet.verified || false,
+            follower_count: 0
+        },
+        media: tweet.media || [],
+        engagement: {
+            likes: parseInt(tweet.metrics?.like) || 0,
+            retweets: parseInt(tweet.metrics?.retweet) || 0,
+            replies: parseInt(tweet.metrics?.reply) || 0,
+            views: parseInt(tweet.metrics?.views) || 0,
+            quotes: parseInt(tweet.metrics?.quote) || 0
+        },
+        context: Object.keys(ctx).length > 0 ? ctx : undefined,
+    };
+    return createGrievanceFromPost(post, 'x', kw.keyword.trim(), null, { vertical: kw.vertical, analyzeLater: true });
+};
+
+/** What to ask X for a keyword: the hashtag, the exact words, or the single word. */
+const xQuery = (keyword) => {
+    const base = String(keyword || '').replace(/^[@#]+/, '').trim();
+    if (!base) return '';
+    if (String(keyword).trim().startsWith('#')) return `#${base}`;
+    return /\s/.test(base) ? `"${base}"` : base;
+};
+
+/**
+ * Search X once per keyword, newest posts first, page after page back to the
+ * keyword's last complete search (the first time: KEYWORD_X_LOOKBACK_DAYS).
+ *
+ * Posts are saved at once and labelled afterwards, so a round takes minutes. The
+ * keyword searched longest ago goes first and the time is saved on the keyword,
+ * so a restart continues down the list. A search that broke off keeps its old
+ * time and is read again.
+ */
+const searchXKeywords = async (keywords, { keepOrder = false } = {}) => {
+    const lookbackMs = Number(process.env.KEYWORD_X_LOOKBACK_DAYS || 7) * 24 * 60 * 60 * 1000;
+    const intervalMs = Number(process.env.KEYWORD_X_INTERVAL_MINUTES || 60) * 60 * 1000;
+    const pages = Number(process.env.KEYWORD_X_MAX_PAGES || 40);
+    const overlapMs = 60 * 60 * 1000;   // X lists some posts late
+    const searchedAt = (kw) => (kw.x_searched_at ? new Date(kw.x_searched_at).getTime() : 0);
+    const queue = keepOrder
+        ? keywords
+        : keywords.filter((kw) => Date.now() - searchedAt(kw) >= intervalMs).sort((a, b) => searchedAt(a) - searchedAt(b));
+
+    let count = 0;
+    let searched = 0;
+    const seen = new Set();
+    for (const kw of queue) {
+        const query = xQuery(kw.keyword);
+        if (!query) continue;
+        const startedAt = new Date();
+        const from = new Date(Math.max(startedAt.getTime() - lookbackMs, searchedAt(kw) - overlapMs));
+        let failed = null;
+        const savePage = async (tweets) => {
+            for (const tweet of tweets) {
+                if (!tweet.id || seen.has(tweet.id)) continue;
+                seen.add(tweet.id);
+                if (!passesKeywordGate(tweet.text, tweet.author_handle || tweet.author || '', kw.keyword, kw.vertical)) continue;
+                try {
+                    if (await saveXPost(tweet, kw)) count++;
+                } catch (err) {
+                    failed = err;
+                    console.error(`[KeywordFetch][X] Could not save ${tweet.id}: ${err.message}`);
+                }
+            }
+        };
+        const tweets = await rapidApiXService.searchTweetsPaged(query, { since: from.toISOString().split('T')[0], stopBefore: from, pages, onPage: savePage });
+        failed = tweets.error || failed;
+        if (!failed) {
+            searched++;
+            await Keyword.updateOne({ _id: kw._id }, { $set: { x_searched_at: startedAt } });
+            if (tweets.capped) console.warn(`[KeywordFetch][X] "${query}": more than ${pages} pages, older posts not read`);
+        } else if ([401, 403, 429].includes(failed.response?.status) || failed.code === 'BLUGATE_NOT_CONFIGURED') {
+            console.warn(`[KeywordFetch][X] Stopping this round after ${searched} of ${queue.length} keywords; the rest go first next time`);
+            break;
+        }
+    }
+    console.log(`[KeywordFetch][X] ${searched} of ${queue.length} keywords searched, ${count} new posts`);
+    return count;
+};
+
 /**
  * Fetch content from Facebook, Instagram, and YouTube
  * matching keywords from the Keyword model.
@@ -2257,6 +2330,7 @@ const searchYoutubeKeywords = async (keywords, { keepOrder = false } = {}) => {
  * @param {object}  [opts]
  * @param {string[]} [opts.only]  - run ONLY these keywords (case-insensitive)
  * @param {string[]} [opts.first] - run these keywords before the rest
+ * @param {boolean} [opts.skipX]  - every platform except X (the scheduler runs X on its own)
  */
 const fetchKeywordGrievances = async (platformFilter = null, opts = {}) => {
     try {
@@ -2300,16 +2374,17 @@ const fetchKeywordGrievances = async (platformFilter = null, opts = {}) => {
         const runFB = !platformFilter || platformFilter === 'facebook';
         const runIG = !platformFilter || platformFilter === 'instagram';
         const runYT = !platformFilter || platformFilter === 'youtube';
-        const runX = !platformFilter || platformFilter === 'x' || platformFilter === 'twitter';
+        const runX = (!platformFilter && !opts.skipX) || platformFilter === 'x' || platformFilter === 'twitter';
         console.log(`[KeywordFetch] Platforms: FB=${runFB} IG=${runIG} YT=${runYT} X=${runX}`);
 
         let totalNew = 0;
         let keywordsSearched = 0;
         const seenTweetIds = new Set();
 
-        // YouTube runs beside this loop, so its long rate-limit waits don't hold up the other platforms.
+        // YouTube and X run beside this loop, so neither holds up the other platforms.
         const keepOrder = Boolean((opts.only && opts.only.length) || (opts.first && opts.first.length));
         const youtubeRun = runYT ? searchYoutubeKeywords(keywords, { keepOrder }) : Promise.resolve(0);
+        const xRun = runX ? searchXKeywords(keywords, { keepOrder }) : Promise.resolve(0);
 
         for (const kw of keywords) {
             const rawKeyword = (kw.keyword || '').trim();
@@ -2374,93 +2449,6 @@ const fetchKeywordGrievances = async (platformFilter = null, opts = {}) => {
                     return count;
                 })(),
 
-                // ── X / Twitter (all 3 variants) ──
-                (async () => {
-                    if (!runX) return 0;
-                    let count = 0;
-                    for (const variant of variants) {
-                        try {
-                            console.log(`[KeywordFetch][X] Searching: "${variant}"`);
-                            const xTweets = await rapidApiXService.searchTweets(variant);
-                            console.log(`[KeywordFetch][X] Found ${xTweets.length} for "${variant}"`);
-
-                            for (const tweet of xTweets) {
-                                const canonicalId = `x:keyword:${tweet.id}`;
-                                if (seenTweetIds.has(canonicalId)) continue;
-                                seenTweetIds.add(canonicalId);
-
-                                if (!passesKeywordGate(tweet.text, tweet.author_handle || tweet.author || '', rawKeyword, kw.vertical)) {
-                                    console.log(`[KeywordFetch][X] Skipping tweet ${tweet.id}: returned by API but text does not contain "${rawKeyword}"`);
-                                    continue;
-                                }
-
-                                // Build a thread/quote context object so the
-                                // grievance popup can render the parent tweet
-                                // and any quoted snapshot the search response
-                                // already carries. The reply parent is a stub
-                                // here (only id + handle) — the UI may resolve
-                                // its full body lazily; ingestion stays cheap.
-                                const ctx = {};
-                                if (tweet.in_reply_to_id) {
-                                    ctx.in_reply_to = {
-                                        tweet_id: String(tweet.in_reply_to_id),
-                                        tweet_url: tweet.in_reply_to_handle
-                                            ? `https://x.com/${tweet.in_reply_to_handle}/status/${tweet.in_reply_to_id}`
-                                            : `https://x.com/i/web/status/${tweet.in_reply_to_id}`,
-                                        posted_by: { handle: tweet.in_reply_to_handle || undefined },
-                                        content: {},
-                                        post_date: null,
-                                    };
-                                }
-                                if (tweet.quoted_content) {
-                                    const qc = tweet.quoted_content;
-                                    ctx.quoted = {
-                                        tweet_id: qc.tweet_id || null,
-                                        tweet_url: qc.url || (qc.author_handle && qc.tweet_id
-                                            ? `https://x.com/${qc.author_handle}/status/${qc.tweet_id}` : null),
-                                        posted_by: {
-                                            handle: qc.author_handle || null,
-                                            display_name: qc.author_name || null,
-                                            profile_image_url: qc.profile_image_url || null,
-                                        },
-                                        content: { text: qc.text || '', media: qc.media || [] },
-                                        post_date: qc.created_at || null,
-                                    };
-                                }
-                                if (tweet.conversation_id) ctx.conversation_id = String(tweet.conversation_id);
-
-                                const post = {
-                                    tweet_id: canonicalId,
-                                    text: tweet.text || '',
-                                    url: tweet.url || `https://x.com/${tweet.author_handle}/status/${tweet.id}`,
-                                    created_at: tweet.created_at,
-                                    author: {
-                                        handle: tweet.author_handle || 'x_user',
-                                        display_name: tweet.author || tweet.author_handle || 'X User',
-                                        profile_image_url: tweet.author_avatar || '',
-                                        is_verified: tweet.verified || false,
-                                        follower_count: 0
-                                    },
-                                    media: tweet.media || [],
-                                    engagement: {
-                                        likes: parseInt(tweet.metrics?.like) || 0,
-                                        retweets: parseInt(tweet.metrics?.retweet) || 0,
-                                        replies: parseInt(tweet.metrics?.reply) || 0,
-                                        views: parseInt(tweet.metrics?.views) || 0,
-                                        quotes: parseInt(tweet.metrics?.quote) || 0
-                                    },
-                                    context: Object.keys(ctx).length > 0 ? ctx : undefined,
-                                };
-                                const created = await createGrievanceFromPost(post, 'x', rawKeyword, null, { vertical: kw.vertical });
-                                if (created) count++;
-                            }
-                        } catch (err) {
-                            console.error(`[KeywordFetch][X] Error for "${variant}": ${err.message}`);
-                        }
-                    }
-                    return count;
-                })(),
-
                 // ── Instagram (username-based — API only fetches by exact IG username) ──
                 (async () => {
                     if (!runIG) return 0;
@@ -2518,7 +2506,7 @@ const fetchKeywordGrievances = async (platformFilter = null, opts = {}) => {
             }
         }
 
-        totalNew += await youtubeRun;
+        totalNew += (await youtubeRun) + (await xRun);
         console.log(`[KeywordFetch] Complete: ${totalNew} new posts from ${keywordsSearched} keywords`);
         return { newGrievances: totalNew, keywordsSearched };
     } catch (error) {
@@ -2539,7 +2527,6 @@ module.exports = {
     retryPendingGrievanceAnalyses,
     extractAndSaveLocation,
     fetchKeywordGrievances,
-    fetchYoutubeChannelVideos,
     createGrievanceFromPost,
     textMatchesAnyKeyword,
     buildGrievanceAnalysisUpdate,
@@ -2550,6 +2537,8 @@ module.exports = {
     __private: {
         archiveMentionMediaForStorage,
         upsertXGrievancesForSource,
+        saveXPost,
+        xQuery,
         catchUpStart
     }
 };

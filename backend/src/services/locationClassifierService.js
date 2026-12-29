@@ -26,6 +26,7 @@ const MLA_ROSTER = require('../data/state_mlas.json');
 const LS_TO_AC = require('../data/state_ls_to_ac.json');
 const masterService = require('./constituencyMasterService');
 const { STATE_NAME } = require('../config/deployment');
+const { isPlaceIn } = require('../utils/everydayPlaceNames');
 
 
 /* ─── canonical lists ─────────────────────────────────────────────── */
@@ -98,7 +99,7 @@ const heuristicLookup = (text) => {
     if (!text) return null;
     const hay = toWords(text);
     for (const n of HEURISTIC_NEEDLES) {
-        if (hay.includes(n.words)) return n.ac;
+        if (hay.includes(n.words) && isPlaceIn(hay, n.words)) return n.ac;
     }
     return null;
 };

@@ -47,7 +47,7 @@ const Settings = require('../src/models/Settings');
 const { withManualReview } = require('../src/services/llmProvider');
 const { performFullAnalysis, upsertAlertForContent } = require('../src/services/monitorService');
 const { checkVelocity } = require('../src/services/velocityAlertService');
-const { analyzeGrievanceContent } = require('../src/services/grievanceService');
+const { analyzeGrievanceContent, extractAndSaveLocation } = require('../src/services/grievanceService');
 const { CAMPAIGN_TOPICS } = require('../src/services/campaignTaxonomy');
 const { findAliasMatches, POLITICAL_ENTITIES } = require('../src/config/politicalEntities');
 
@@ -198,6 +198,8 @@ async function main() {
                 await withManualReview(buildAnswer(L, text), () => analyzeGrievanceContent(L.id, text, g.platform || 'x'));
                 const after = await Grievance.findOne({ id: L.id }).lean();
                 if (after.analysis_status !== 'complete' && !after.analysis_completed_at) throw new Error(`analysis not complete (${after.analysis_error || '?'})`);
+                // X mentions are saved before their analysis, so they have no location yet.
+                if (!after.detected_location?.location_found && !after.detected_location?.source) await extractAndSaveLocation(L.id, text, g.posted_by || {}, { tagged_account: g.tagged_account });
                 await markReviewed('grievances', L.id, file);
                 stance = after.analysis && after.analysis.stance;
             }
