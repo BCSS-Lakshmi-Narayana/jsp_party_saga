@@ -779,7 +779,7 @@ export default function CMDashboard() {
               {/* From the API, not the build-time brand: the same deployment
                   serves two clients and the state differs per login. */}
               {data?.scope?.kind === 'cm'
-                ? <>Every figure covers posts, articles and alerts that name Chief Minister{' '}
+                ? <>Every figure covers posts, articles and alerts that name {data.scope.title}{' '}
                     <span className="font-semibold text-slate-700">{data.scope.leader}</span> or his constituency{' '}
                     <span className="font-semibold text-slate-700">{data.scope.seat}</span>.
                     Every link opens exactly those rows.</>
@@ -881,7 +881,7 @@ export default function CMDashboard() {
               about THEM, so labelling it "Chief Minister" named the wrong
               person while every other panel had narrowed. */}
           <Spotlight Icon={Landmark} accent="#2563eb"
-            eyebrow={leader ? (p?.role || 'Leader') : 'Chief Minister'}
+            eyebrow={data?.scope?.title || (p?.role || 'Leader').split(/[(;]/)[0].trim()}
             title={p?.name || '—'}
             pill={verdict(p?.net, p?.confident)} pillTone={verdictTone(p?.net, p?.confident)}
             figure={n(p?.mentions)} unit="mentions naming them"
