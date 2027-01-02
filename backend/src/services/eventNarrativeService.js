@@ -12,6 +12,9 @@
  *
  * Event.narrative (optional, written after a hand review) holds the reading of the event: subjects,
  * findings, known facts and next steps. Without it the report is built from the posts alone.
+ * `live` / `about_live` is the wording with placeholders; `text` / `about` the same with the figures of that day,
+ * for app versions that do not know the placeholder. The reading is dated. Its figures are filled in live, a sentence whose `when` no longer holds is dropped,
+ * and everything that came after it is reported separately (`since`), so an old reading never passes for today's.
  * Page layout: utils/eventNarrativeHtml.js.
  */
 const mongoose = require('mongoose');
@@ -25,6 +28,7 @@ const { claimOf, isClean, isStatement } = require('./narrativeClaims');
 const { matchAllRules, matchesAllWords } = require('./eventMonitorService');
 const { textMatchesAnyKeyword } = require('./grievanceService');
 const { voiceOf } = require('./politicalReportService');
+const { placeBySimilarity } = require('./eventSubjects');
 
 const MAX_POS = 8; const MAX_NEG = 8;
 const DAY = 86400000;
@@ -85,11 +89,11 @@ const load = async (event) => {
     const until = event.end_date ? new Date(event.end_date) : null;
     const window = { ...(since ? { $gte: since } : {}), ...(until ? { $lte: until } : {}) };
     const posts = await Content.find({ event_ids: event.id, ...(since || until ? { published_at: window } : {}) })
-        .select('-raw_data -media -embedding').lean();
+        .select('id platform content_url author author_handle text published_at engagement manual_review event_subjects').lean();
     const ids = posts.map((p) => p.id);
     const [analyses, replies, news] = await Promise.all([
-        Analysis.find({ content_id: { $in: ids } }).select('content_id llm_analysis explanation').lean(),
-        Comment.find({ content_id: { $in: ids } }).lean(),
+        Analysis.find({ content_id: { $in: ids } }).select('content_id explanation llm_analysis.political_stance llm_analysis.stance llm_analysis.campaign_topic llm_analysis.grievance_type llm_analysis.political_reasoning llm_analysis.reasoning llm_analysis.english_translation llm_analysis.target_entity').lean(),
+        Comment.find({ content_id: { $in: ids } }).select('id content_id comment_id text published_at author_channel_id author_display_name like_count manual_review event_subjects analysis.political_stance analysis.stance analysis.topic analysis.political_reasoning analysis.explanation analysis.target_entity analysis.llm_analysis.english_translation').lean(),
         since ? scopedCollection(mongoose.connection.db, 'newsarticles').find({ published_date: window }, {
             projection: { published_date: 1, source_name: 1, source_url: 1, title: 1, title_english: 1, summary: 1, political_stance: 1, sentiment_reasoning: 1, campaign_topic: 1, manual_review: 1, event_subjects: 1 },
         }).toArray() : [],
@@ -112,11 +116,12 @@ const normalise = (event, { posts, replies, analyses, news }) => {
             named: !!known[String(x.handle || '').replace(/^@/, '').toLowerCase()] || voiceOf({ posted_by: { handle: x.handle, display_name: x.name } }) !== 'organic' });
     };
     const subjectOf = (d) => d.event_subjects?.[event.id] || null;
+    const savedAt = (d) => d._id?.getTimestamp?.() || null; // when the app collected it
     for (const p of posts) {
         const a = analyses.get(p.id)?.llm_analysis || {}; const e = p.engagement || {};
         add({ id: p.id, kind: 'post', day: istDay(p.published_at), at: new Date(p.published_at), platform: PLATFORM[p.platform] || 'Social', url: cleanUrl(p.content_url), handle: p.author_handle || '', name: p.author || '',
             text: squash(p.text), stance: a.political_stance || a.stance, topic: a.campaign_topic || a.grievance_type || '', reading: a.political_reasoning || a.reasoning || '', why: analyses.get(p.id)?.explanation, english: a.english_translation || '', target: a.target_entity || '',
-            eng: num(e.likes) + num(e.retweets) + num(e.comments), views: num(e.views), reviewed: !!p.manual_review, subject: subjectOf(p) });
+            eng: num(e.likes) + num(e.retweets) + num(e.comments), views: num(e.views), reviewed: !!p.manual_review, subject: subjectOf(p), saved: savedAt(p) });
     }
     const byId = new Map(posts.map((p) => [p.id, p]));
     for (const r of replies) {
@@ -124,7 +129,7 @@ const normalise = (event, { posts, replies, analyses, news }) => {
         add({ id: r.id, kind: 'reply', day: istDay(r.published_at), at: new Date(r.published_at), platform: PLATFORM[parent?.platform] || 'Social',
             url: parent?.platform === 'x' ? `https://x.com/i/status/${r.comment_id}` : cleanUrl(parent?.content_url), handle: r.author_channel_id || '', name: r.author_display_name || '',
             text: squash(r.text), stance: a.political_stance || a.stance, topic: a.topic || '', reading: a.political_reasoning || '', why: a.explanation, english: a.llm_analysis?.english_translation || '', target: a.target_entity || '',
-            eng: num(r.like_count), views: 0, reviewed: !!r.manual_review, subject: subjectOf(r) });
+            eng: num(r.like_count), views: 0, reviewed: !!r.manual_review, subject: subjectOf(r), parent: r.content_id, saved: savedAt(r) });
     }
     for (const n of news) {
         const title = squash(n.title_english || n.title);
@@ -334,7 +339,7 @@ const buildInstance = ({ topic, list }, side, used, neutral) => {
         speakers: Object.fromEntries(countBy(list, (x) => x.speaker)), public_n: list.filter((x) => x.speaker === 'public').length,
         span: spanOf(list), peak: days.length > 2 && days[0][1] >= 3 ? { day: days[0][0], n: days[0][1] } : null, focus: focus ? { name: focus.name, n: focus.n } : null,
         neutral: { items: quiet.length, views: quiet.reduce((n, x) => n + x.views, 0) },
-        about: topic.about || describe(list, examples, topic),
+        about: topic.about_live || topic.about || describe(list, examples, topic),
         examples: examples.map((x) => ({ day: x.day, who: whoLabel(x), text: exampleText(x), url: x.url, eng: x.eng })),
         ids: list.map((x) => x.id), topic, list,
     };
@@ -425,15 +430,45 @@ const numberFindings = ({ sup, crit, trend, negative, positive }) => {
     return out;
 };
 
+/* ── what the reading does not know yet ───────────────────────────────── */
+/** Wording shared by the most posts of a list: how many posts and how many accounts carry it. */
+const copiedText = (list) => {
+    const groups = new Map();
+    for (const x of list) { const k = cleanPost(x.text).replace(/[^\p{L}\p{N}]/gu, '').toLowerCase().slice(0, 40); if (k.length >= 20) groups.set(k, [...(groups.get(k) || []), x]); }
+    const most = [...groups.values()].sort((a, b) => b.length - a.length)[0] || [];
+    return { posts: most.length, accounts: new Set(most.map((x) => (x.handle || x.name).toLowerCase())).size };
+};
+
+/** Posts that arrived, or were published, after the reading was written. */
+const sinceReading = (reviewedAt, items, instances) => {
+    if (!reviewedAt) return null;
+    const at = new Date(reviewedAt); const list = items.filter((x) => x.at > at || x.saved > at || !x.reviewed);
+    if (!list.length) return null;
+    const ids = new Set(list.map((x) => x.id));
+    return {
+        n: list.length, pos: list.filter((x) => x.stance === 'pro_target').length, neg: list.filter((x) => x.stance === 'anti_target').length, neutral: list.filter((x) => x.stance === 'neutral').length,
+        grew: instances.map((i) => ({ code: i.code, short: i.short, side: i.side, n: i.ids.filter((id) => ids.has(id)).length })).filter((g) => g.n).sort((a, b) => b.n - a.n).slice(0, 4),
+        posts: list.filter((x) => x.url && x.line && !COARSE.test(x.line)).sort((a, b) => b.views - a.views || b.eng - a.eng).slice(0, 4)
+            .map((x) => ({ day: x.day, who: whoLabel(x), text: exampleText(x), url: x.url, side: x.stance === 'pro_target' ? 'for' : x.stance === 'anti_target' ? 'against' : 'no side', read: x.reviewed })),
+    };
+};
+
 /* ── the report ───────────────────────────────────────────────────────── */
-const buildEventNarrative = (event) => runWithVerticals([event.data_vertical || event.vertical || 'cg'], async () => {
-    const { items, waiting } = normalise(event, await load(event));
+const buildEventNarrative = (event) => runWithVerticals([event.data_vertical || event.vertical || 'cg'], async () => compose(event, await load(event)));
+
+/** The report from loaded rows. Kept apart from the database so that it can be tested with any set of posts. */
+const compose = (event, rows, now = new Date()) => {
+    const { items, waiting } = normalise(event, rows);
     const sup = items.filter((x) => x.stance === 'pro_target'); const crit = items.filter((x) => x.stance === 'anti_target');
     const neutral = items.filter((x) => x.stance === 'neutral');
     if (sup.length + crit.length < 5) throw badRequest('This event has too few labelled posts that take a side. Collect more posts first.');
 
     const subjects = (event.narrative?.subjects || []).map((s) => ({ ...s, rx: s.match ? new RegExp(s.match, 'i') : null }));
     for (const x of items) if (!x.subject) x.subject = subjects.find((s) => s.rx && s.rx.test(`${x.text} ${x.line} ${x.english}`))?.key || null;
+    placeBySimilarity(items, (key, stance) => {
+        const s = subjects.find((y) => y.key === key);
+        return !!s && (stance === 'pro_target' ? !!(s.pos && (s.title || s.pos.title)) : stance === 'anti_target' ? !!(s.neg && (s.title || s.neg.title)) : stance === 'neutral');
+    });
     const floor = sup.length + crit.length >= 120 ? 3 : 2;
     const used = new Set(); // one post is quoted once in the report
     const strongest = (pool, max, side) => {
@@ -453,24 +488,44 @@ const buildEventNarrative = (event) => runWithVerticals([event.data_vertical || 
     const byKey = Object.fromEntries([...positive, ...negative].map((i) => [`${i.key}:${i.side}`, i]));
     /**
      * In the reviewed text "{prasadam:neg}" becomes that instance's code, and "{prasadam:neg.items}",
-     * ".views", ".neutral" (reports that take no side) or ".reach" (views of both) its current figure.
+     * ".views", ".accounts", ".neutral" (reports that take no side) or ".reach" (views of both) its current figure.
+     * "{prasadam:neg.copies}" and ".copiers": posts that carry one same text, and their accounts.
+     * "{day:2027-01-01}" becomes "87 items for and 15 against".
      */
-    const coded = (t) => String(t || '').replace(/\{total\.(\w+)\}/g, (_, k) => commas(totals[k] ?? 0)).replace(/\{([\w-]+:(?:pos|neg))(?:\.(items|views|neutral|reach))?\}/g, (_, k, f) => {
-        const i = byKey[k];
-        if (!i) return f ? '0' : '';
-        return f ? commas({ items: i.items, views: i.views, neutral: i.neutral.items, reach: i.views + i.neutral.views }[f]) : i.code;
+    const figure = (k, f) => {
+        if (k === 'total') return totals[f] ?? 0;
+        const i = byKey[k]; if (!i) return 0;
+        if (f === 'copies' || f === 'copiers') { const c = copiedText(i.list); return f === 'copies' ? c.posts : c.accounts; }
+        return { items: i.items, views: i.views, accounts: i.accounts, neutral: i.neutral.items, reach: i.views + i.neutral.views }[f] ?? 0;
+    };
+    const onDay = (d) => `${sup.filter((x) => x.day === d).length} items for and ${crit.filter((x) => x.day === d).length} against`;
+    const coded = (t) => String(t || '').replace(/\{day:(\d{4}-\d\d-\d\d)\}/g, (_, d) => onDay(d)).replace(/\{total\.(\w+)\}/g, (_, k) => commas(figure('total', k))).replace(/\{([\w-]+:(?:pos|neg))(?:\.(\w+))?\}/g, (_, k, f) => {
+        if (!byKey[k]) return f ? '0' : '';
+        return f ? commas(figure(k, f)) : byKey[k].code;
     }).replace(/(, )?\(\)/g, '').replace(/^, |, $/g, '');
+    /** A sentence with `when: ['total.support_views', '>', 'total.critic_views']` stays only while that is true. */
+    const holds = (r) => {
+        if (!r.when) return true;
+        const value = (v) => (typeof v === 'number' ? v : figure(...[v.slice(0, v.lastIndexOf('.')), v.slice(v.lastIndexOf('.') + 1)]));
+        const [a, op, b] = r.when; return op === '>' ? value(a) > value(b) : op === '<' ? value(a) < value(b) : value(a) >= value(b);
+    };
     const share = (list, ...sp) => pct(list.filter((x) => sp.includes(x.speaker)).length, list.length);
     const text = (rx) => items.some((x) => rx.test(x.text));
     const strip = ({ ids, topic, list, ...i }) => i;
     const trend = trendOf(sup, crit); const days = items.map((x) => x.day).sort();
     const n = event.narrative || {};
-    const map = (list, ...keys) => (list || []).map((r) => ({ ...r, ...Object.fromEntries(keys.map((k) => [k, coded(r[k])])) }));
+    const map = (list, ...keys) => (list || []).filter(holds).map((r) => ({ ...r, ...Object.fromEntries(keys.map((k) => [k, coded(k === 'text' && r.live ? r.live : r[k])])) }));
+    for (const i of [...positive, ...negative]) for (const k of ['about', 'message', 'how', 'turn', 'reply', 'avoid']) if (i[k]) i[k] = coded(i[k]);
+    const today = istDay(now); const last = trend.rows[trend.rows.length - 1];
+    const standing = [`${commas(sup.length)} items support ${OUR_PARTY.full_name.replace(/ Party$/, '')} and ${commas(crit.length)} criticise it.`,
+        negative[0] && `The biggest complaint is ${negative[0].short} (${negative[0].code}), with ${negative[0].items} items.`,
+        trend.size === 1 && trend.rows.length > 1 && `The latest day, ${shortDay(last.from)}, had ${last.pos} for and ${last.neg} against.`].filter(Boolean).join(' ');
+    const unread = items.filter((x) => !x.reviewed).length;
     return {
         event: { name: event.name, title: n.title || event.name, insight: n.insight || '', location: event.location || '' },
         party: { name: OUR_PARTY.full_name, short: OUR_PARTY.name },
         period: { from: days[0], to: days[days.length - 1] },
-        generated_at: new Date().toISOString(),
+        generated_at: now.toISOString(),
         totals: {
             posts: items.filter((x) => x.kind === 'post').length, replies: items.filter((x) => x.kind === 'reply').length, headlines: items.filter((x) => x.kind === 'news').length,
             languages: [text(/[\u0C00-\u0C7F]/) && 'Telugu', text(/[\u0900-\u097F]/) && 'Hindi', text(/[a-z]{4}/i) && 'English'].filter(Boolean),
@@ -480,13 +535,16 @@ const buildEventNarrative = (event) => runWithVerticals([event.data_vertical || 
             support_share: { party: share(sup, 'jsp', 'gov'), public: share(sup, 'public'), media: share(sup, 'media') },
         },
         positive: positive.map(strip), negative: negative.map(strip),
+        // Counted in the totals, but on no card: too few on their subject.
+        loose: { pos: sup.length - positive.reduce((k, i) => k + i.items, 0), neg: crit.length - negative.reduce((k, i) => k + i.items, 0) },
         voices: ['media', 'public', 'jsp', 'gov', 'opp'].map((k) => ({ key: k, pos: sup.filter((x) => x.speaker === k).length, neg: crit.filter((x) => x.speaker === k).length })).filter((v) => v.pos + v.neg),
         trend, platforms: sidesBy(sup, crit, (x) => x.platform), leaders: leaderTable(event, sup, crit), seen: mostSeen(items),
         verdict: coded(n.verdict), findings: [...map(n.findings, 'text'), ...(n.findings ? [] : numberFindings({ sup, crit, trend, negative, positive }))],
-        timeline: n.timeline || [], facts: map(n.facts, 'text'), actions: map(n.actions, 'what', 'code'), watch: n.watch || [],
-        confirm: n.confirm || [], checked: n.checked || '', reviewed_at: n.reviewed_at || null,
-        review: { unchecked: items.filter((x) => !x.reviewed).length, waiting },
+        timeline: n.timeline || [], facts: map(n.facts, 'text'), actions: map(n.actions, 'what', 'code').map((a) => ({ ...a, passed: !!a.due && a.due < today })), watch: n.watch || [],
+        confirm: n.confirm || [], checked: n.checked || '', reviewed_at: n.reviewed_at || null, standing, since: sinceReading(n.reviewed_at, items, [...positive, ...negative]),
+        // A draft until four items in five have been reviewed.
+        review: { unchecked: unread, waiting, of: items.length, draft: unread > items.length * 0.2 },
     };
-});
+};
 
-module.exports = { buildEventNarrative };
+module.exports = { buildEventNarrative, compose, load };
