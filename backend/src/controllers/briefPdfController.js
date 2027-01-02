@@ -148,7 +148,7 @@ const renderPdf = async (html, options) => {
     try {
         return await renderOnce(html, options);
     } catch (err) {
-        if (!/time(d )?out|closed|crash|disconnected/i.test(err.message)) throw err;
+        if (!/time(d )?out|closed|crash|disconnected|printing failed/i.test(err.message)) throw err;
         console.warn(`[BriefPdf] ${err.message}; trying again with a new browser`);
         return renderOnce(html, options);
     }

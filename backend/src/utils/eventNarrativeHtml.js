@@ -104,7 +104,7 @@ table{border-collapse:collapse;width:100%}th{font-size:5.9pt;letter-spacing:.08e
 .vd{margin:0 0 4mm;font-size:9.4pt;line-height:1.5;color:#1e293b}.fd{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 5mm}.fd>div{border-top:1.6px solid ${OR};padding-top:1.5mm;break-inside:avoid}.fd h4{margin:0 0 .6mm;font-size:8.8pt;line-height:1.3}.fd p{margin:0;font-size:7.5pt;line-height:1.45}
 .sec{margin:5mm 0 1.6mm}.sm{display:grid;gap:0;margin:0;padding:0;list-style:none}.sm li{display:grid;grid-template-columns:21mm 1fr;gap:3mm;padding:1.25mm 0;border-bottom:1px solid #e3e8ef;font-size:7.5pt;line-height:1.42}.sm li:last-child{border:0}.sm b{color:${NV}}.sm a{color:#1d4a8a;text-decoration:none}
 .wt2{margin:0;padding-left:4mm;font-size:7.5pt;line-height:1.5}.wt2 li{margin-bottom:.6mm}.ok{color:${GT};font-weight:700}.no{color:${RD};font-weight:700}
-.ab{background:#f2f5fa;border-left:3px solid ${OR};padding:2.2mm 3.4mm;font-size:6.9pt;margin-top:5mm}.gsvg{width:100%;display:block}`;
+.now{margin:0 0 4mm;padding:2mm 3mm;background:#fff6ef;border-left:3px solid ${OR};font-size:7.6pt;line-height:1.5;color:#1e293b}.wr{margin:-1mm 0 2.4mm;font-size:6.9pt;color:#64748b}.nw{margin-bottom:3mm}.late{color:${RD};font-size:6.4pt}.ab{background:#f2f5fa;border-left:3px solid ${OR};padding:2.2mm 3.4mm;font-size:6.9pt;margin-top:5mm}.gsvg{width:100%;display:block}`;
 
 /* ── pieces ───────────────────────────────────────────────────────────── */
 const voiceBar = (sp, n) => VOICES.filter(([k]) => sp[k]).map(([k, , c]) => `<i style="width:${((100 * sp[k]) / n).toFixed(1)}%;background:${c}"></i>`).join('');
@@ -167,6 +167,11 @@ const buildEventNarrativeHtml = (d) => {
     const range = from === to ? dmy(to) : `${dmy(from)} – ${dmy(to)}`;
     const P = d.positive; const N = d.negative; const party = d.party.name.replace(/ Party$/, '');
     const hasNews = T.headlines > 0;
+    /** "2 Jan 2027, 9:32 pm" in Indian time. */
+    const clock = (iso) => { const t = new Date(new Date(iso).getTime() + 5.5 * 3600 * 1000); const h = t.getUTCHours(); return `${dmy(t.toISOString().slice(0, 10))}, ${h % 12 || 12}:${String(t.getUTCMinutes()).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+    const loose = (k) => (k > 0 ? `; ${fmt(k)} more ${plural(k, 'fits', 'fit')} no card` : '');
+    const unread = d.review.unchecked; const waiting = d.review.waiting;
+    const readNote = (unread ? `${fmt(unread)} of ${fmt(d.review.of)} items have not been reviewed yet; they carry the automatic label, which is often wrong.` : 'Every item counted here has been reviewed one by one.') + (waiting ? ` ${fmt(waiting)} more ${plural(waiting, 'has', 'have')} no label yet and ${plural(waiting, 'is', 'are')} not counted.` : '');
     const pages = [];
     const page = (body, top, cls = '') => pages.push({ body, top, cls });
     const coming = (n, one) => `${NUMBER[n] || n} ${plural(n, one)}`;
@@ -181,13 +186,14 @@ const buildEventNarrativeHtml = (d) => {
     const all = T.posts + T.replies + T.headlines;
     const rivalOnly = all - T.supporting - T.criticising - T.neutral;
     page(`<div class="hero"><div class="hr"><div class="lg">${img('app-logo.png')}<span>${esc(APP_NAME).replace(/ (\S+ \S+)$/, '<br>$1')}</span></div><div class="lg"><div class="cf">NARRATIVE BRIEF · CONFIDENTIAL<br><b>${month.toUpperCase()}</b></div><div class="chip">${img('company-logo.png')}</div></div></div>
-<div class="otag">${esc(APP_NAME)} · PREPARED FOR THE PARTY</div><h1>${say(d.event.title)}: <em>positive and negative instances</em></h1>
+<div class="otag">${esc(APP_NAME)} · ${d.review.draft ? `DRAFT · ${fmt(unread)} ITEMS NOT REVIEWED YET` : 'PREPARED FOR THE PARTY'}</div><h1>${say(d.event.title)}: <em>positive and negative instances</em></h1>
 <p class="sub">${esc(d.party.name)}${d.event.location ? ` — ${say(d.event.location)}` : ''} · ${range} · ${fmt(T.posts)} posts, ${fmt(T.replies)} replies${hasNews ? ` and ${fmt(T.headlines)} ${plural(T.headlines, 'headline')}` : ''} in ${joinList(T.languages)}</p>
 <div class="kpi"><div><b>${fmt(all)}</b><span>Posts and replies on this topic</span><small>${fmt(T.neutral)} take no side${rivalOnly ? `; ${fmt(rivalOnly)} only about a rival` : ''}</small></div><div><b>${fmt(T.supporting)}</b><span>Support ${party}</span><small>${kilo(T.support_views)} views</small></div><div><b>${fmt(T.criticising)}</b><span>Criticise ${party}</span><small>${kilo(T.critic_views)} views</small></div><div><b>${kilo(T.neutral_views)}</b><span>Views on neutral reports</span><small>news that states the facts without a side</small></div></div></div>
 ${heading('AT A GLANCE', P.length ? `${coming(P.length, 'positive instance')} to use` : 'What people are saying', N.length ? `and ${coming(N.length, 'issue').toLowerCase()} to turn around` : '')}
 ${d.verdict ? `<p class="vd">${say(d.verdict)}</p>` : ''}
-${P.length ? `<div class="card pg"><div class="ph"><h3 style="color:${GT}">Positive instances</h3><small>Posts and replies that directly support ${party}</small></div>${instanceGrid(P, true)}</div>` : ''}
-${N.length ? `<div class="card pg ng"><div class="ph"><h3 style="color:${RD}">Negative instances, and what to turn them into</h3><small>${fmt(T.criticising)} items${T.negative_rival_share ? `, ${T.negative_rival_share}% from the YSRCP side` : ''}</small></div>${instanceGrid(N, false)}</div>` : ''}
+<p class="now"><b>Count on ${clock(d.generated_at)}.</b> ${say(d.standing)} ${readNote}</p>
+${P.length ? `<div class="card pg"><div class="ph"><h3 style="color:${GT}">Positive instances</h3><small>Posts and replies that directly support ${party}${loose(d.loose.pos)}</small></div>${instanceGrid(P, true)}</div>` : ''}
+${N.length ? `<div class="card pg ng"><div class="ph"><h3 style="color:${RD}">Negative instances, and what to turn them into</h3><small>${fmt(T.criticising)} items${T.negative_rival_share ? `, ${T.negative_rival_share}% from the YSRCP side` : ''}${loose(d.loose.neg)}</small></div>${instanceGrid(N, false)}</div>` : ''}
 ${d.verdict ? '' : `<div class="row b3">${boxes.map(([h, p]) => `<div><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>`}`);
 
     /* 2 — what it means */
@@ -197,7 +203,10 @@ ${d.verdict ? '' : `<div class="row b3">${boxes.map(([h, p]) => `<div><h4>${h}</
     const facts = d.facts.length ? `<h4 class="sec">What is known, and what is only claimed</h4><table class="airy"><tr><th style="width:44mm">Point</th><th style="width:20mm">Status</th><th>Position</th></tr>${d.facts.map((f) => `<tr><td><b>${say(f.point)}</b></td><td class="${f.ok ? 'ok' : f.ok === false ? 'no' : ''}">${say(f.status)}</td><td>${say(f.text)}${f.url ? ` <a href="${esc(f.url)}">${say(f.source || 'Source')}</a>` : ''}</td></tr>`).join('')}</table>` : '';
     const ground = d.confirm.length ? `<h4 class="sec">To confirm on the ground</h4><table class="airy"><tr><th style="width:64mm">Question</th><th>Who can answer it</th></tr>${d.confirm.map((c) => `<tr><td><b>${say(c.ask)}</b></td><td>${say(c.who)}</td></tr>`).join('')}</table>${d.checked ? `<div class="ab"><b>How this report was checked.</b> ${say(d.checked)}</div>` : ''}` : '';
     const rich = d.timeline.length > 0;
-    if (rich) page(`${heading('THE INSIGHT', 'What this topic tells us', d.event.insight || 'the story behind the numbers')}${findings}${story}${ground ? '' : facts}`, ['INSIGHT', 'WHAT LIES BEHIND THE NUMBERS']);
+    const written = d.reviewed_at ? `<p class="wr">Written after reading the posts up to ${clock(d.reviewed_at)}. The figures in it are today’s.</p>` : '';
+    const S = d.since;
+    const fresh = S ? `<div class="card cream nw"><h3>New since this was written: ${fmt(S.n)} ${plural(S.n, 'item')}</h3><small>${fmt(S.pos)} for, ${fmt(S.neg)} against, ${fmt(S.neutral)} without a side${S.grew.length ? `. Added to: ${joinList(S.grew.map((g) => `${say(g.short)} (${g.code}) +${g.n}`))}` : ''}</small><ul class="ex">${S.posts.map((x) => `<li><span><a href="${esc(x.url)}"><b>${dm(x.day)} · ${say(x.who)}</b></a> ${say(x.text)}</span><em>${x.side}${x.read ? '' : ', not reviewed'}</em></li>`).join('')}</ul></div>` : '';
+    if (rich) page(`${heading('THE INSIGHT', 'What this topic tells us', d.event.insight || 'the story behind the numbers')}${written}${fresh}${findings}${story}${ground ? '' : facts}`, ['INSIGHT', 'WHAT LIES BEHIND THE NUMBERS']);
     if (ground) page(`${heading('GROUND CHECK', 'How far this can be trusted', 'what is confirmed, and what still needs a person on the spot')}${facts}${ground}`, ['GROUND CHECK', 'WHAT IS CONFIRMED AND WHAT IS NOT']);
 
     /* the cards, four to a page */
@@ -226,13 +235,13 @@ ${d.verdict ? '' : `<div class="row b3">${boxes.map(([h, p]) => `<div><h4>${h}</
         d.seen.length >= 2 && `<div class="card cream"><h3>Most seen accounts</h3><small>By views of their posts on this topic, all sides</small><table><tr><th>Account</th><th class="n">Posts</th><th class="n">Views</th><th class="n">For</th><th class="n">Against</th></tr>${d.seen.map((o) => `<tr><td><b>${say(o.name.length > 27 ? `${o.name.slice(0, 26).trim()}…` : o.name)}</b></td><td class="n">${o.all}</td><td class="n">${fmt(o.views)}</td><td class="n" style="color:${GT}">${o.pos}</td><td class="n" style="color:${RD}">${o.neg}</td></tr>`).join('')}</table></div>`,
     ].filter(Boolean);
     const talk = [panels.slice(0, 2), panels.slice(2)].filter((r) => r.length).map((r) => `<div class="row">${r.join('')}</div>`).join('');
-    if (!d.actions.length) page(`${heading('THE CONVERSATION', 'Who is talking about it', 'who supports, who criticises and when')}${talk}${rich ? '' : `<h4 class="sec">What the numbers say</h4>${findings}`}`, ['OVERVIEW', 'WHO IS SPEAKING']);
+    if (!d.actions.length) page(`${heading('THE CONVERSATION', 'Who is talking about it', 'who supports, who criticises and when')}${rich ? '' : fresh}${talk}${rich ? '' : `<h4 class="sec">What the numbers say</h4>${findings}`}`, ['OVERVIEW', 'WHO IS SPEAKING']);
 
     /* last — what to do, and method */
-    const method = `<div class="ab"><b>How the evidence was counted.</b> One evidence item is one public post, one reply${hasNews ? ' or one news headline' : ''} collected on this topic, dated ${from === to ? dLong(to) : `${dLong(from, from.slice(0, 4) !== to.slice(0, 4))} to ${dLong(to)}`}. Views are shown where the platform gives them; Facebook does not. The counts show how often a subject was raised in what we collected. They are not a survey of public opinion.</div>`;
+    const method = `<div class="ab"><b>How the evidence was counted.</b> One evidence item is one public post, one reply${hasNews ? ' or one news headline' : ''} collected on this topic, dated ${from === to ? dLong(to) : `${dLong(from, from.slice(0, 4) !== to.slice(0, 4))} to ${dLong(to)}`}. Views are shown where the platform gives them; Facebook does not. The counts show how often a subject was raised in what we collected. They are not a survey of public opinion. Made on ${clock(d.generated_at)} from the posts collected by then. ${readNote}</div>`;
     if (d.actions.length) {
         page(`${heading('NEXT STEPS', 'What to do now', 'who should act, and by when')}
-<div class="card" style="padding:3.2mm 3.8mm"><table class="airy"><tr><th style="width:36mm">Who</th><th>What to do</th><th style="width:20mm">By</th><th style="width:16mm">Answers</th></tr>${d.actions.map((a) => `<tr><td><b>${say(a.who)}</b></td><td>${say(a.what)}</td><td style="white-space:nowrap">${say(a.when)}</td><td>${say(a.code)}</td></tr>`).join('')}</table></div>
+<div class="card" style="padding:3.2mm 3.8mm"><table class="airy"><tr><th style="width:36mm">Who</th><th>What to do</th><th style="width:20mm">By</th><th style="width:16mm">Answers</th></tr>${d.actions.map((a) => `<tr><td><b>${say(a.who)}</b></td><td>${say(a.what)}</td><td style="white-space:nowrap">${say(a.when)}${a.passed ? '<br><i class="late">date passed</i>' : ''}</td><td>${say(a.code)}</td></tr>`).join('')}</table></div>
 ${d.watch.length ? `<h4 class="sec">Signs that it is growing</h4><ul class="wt2">${d.watch.map((w) => `<li>${say(w)}</li>`).join('')}</ul>` : ''}<h4 class="sec">Who is talking about it</h4>${talk}${method}`, ['NEXT STEPS', 'WHO ACTS, AND WHEN']);
     } else pages[pages.length - 1].body += method;
 
