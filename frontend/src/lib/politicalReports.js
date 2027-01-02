@@ -391,7 +391,7 @@ const headline = (data) => {
 
 /* ═══════════════════════════ EXECUTIVE BRIEF ═══════════════════════════ */
 /*
- * The CM perception brief: landscape slides in the layout the client
+ * The Deputy CM perception brief: landscape slides in the layout the client
  * approved (navy title band, cards, one implication bar per page).
  *
  *   1 cover: mood gauge, key findings, decisions, headline tiles
@@ -479,7 +479,7 @@ table.t tr{break-inside:avoid}
 
 const deckFoot = (data, i) => {
     const s = data?.subject; const w = data?.window || {};
-    return `<div class="foot"><span>CM Brief · ${esc(s ? `Shri ${s.name}` : data?.state || '')} · ${esc(dm(w.from))} – ${esc(fmtDate(w.to))} · Confidential · ${esc(reportIdOf(data, 'EB'))}</span><span>JSP Political Watch · ${i}</span></div>`;
+    return `<div class="foot"><span>Deputy CM Brief · ${esc(s ? `Shri ${s.name}` : data?.state || '')} · ${esc(dm(w.from))} – ${esc(fmtDate(w.to))} · Confidential · ${esc(reportIdOf(data, 'EB'))}</span><span>JSP Political Watch · ${i}</span></div>`;
 };
 const BRANDMARK = `<div class="brandmark"><img src="${BCSS_MARK}" alt=""/><span>JSP Political Watch</span></div>`;
 const slide = (data, i, { kick, title, sub, body, imp, flow }) => `<section class="pg${flow ? ' flow' : ''}">${kick ? BRANDMARK : ''}
@@ -699,9 +699,9 @@ const planRows = (data, F, asOfIso, decisions) => {
         ...(watch.length ? [{ action: `Brief the ${andList(watch.map((x) => x.name))} district teams on what is raised there (mood ${watch.map((x) => signed(x.net)).join(', ')}; main issue ${andList([...new Set(watch.map((x) => x.issue?.name || 'politics'))])})`, area: 'Districts', owner: `Collectors, ${andList(watch.map((x) => x.name))}`, by: addDays(asOfIso, 7), pri: 'WITHIN 7 DAYS' }] : []),
         ...(SF.fix[0] ? [{ action: `Answer the ${shortScheme(SF.fix[0].name)} criticism with figures (public mood ${signed(SF.fix[0].net)})`, area: 'Schemes', owner: SF.fix[0].owner || 'Department concerned', by: addDays(asOfIso, 7), pri: 'WITHIN 7 DAYS' }] : []),
         ...(h && comp ? [{ action: `Respond to the home complaint in the news: “${clipT(comp.title, 62)}”`, area: 'Home ground', owner: `Collector, ${h.district}`, by: addDays(asOfIso, 4), pri: 'WITHIN 7 DAYS' }] : []),
-        ...(hot ? [{ action: `One-page ground note on ${hot.name} (${n(hot.anti)} of ${n(hot.sided)} public posts naming the CM critical)`, area: 'District', owner: `Collector, ${hot.name}`, by: addDays(asOfIso, 7), pri: 'WITHIN 7 DAYS' }] : []),
+        ...(hot ? [{ action: `One-page ground note on ${hot.name} (${n(hot.anti)} of ${n(hot.sided)} public posts naming the Deputy CM critical)`, area: 'District', owner: `Collector, ${hot.name}`, by: addDays(asOfIso, 7), pri: 'WITHIN 7 DAYS' }] : []),
         ...(data?.flagged?.critical ? [{ action: `Check by hand the ${n(data.flagged.critical)} posts the classifier flagged this month for threats; report confirmed ones`, area: 'Safety', owner: 'Social media cell, with police cyber cell', by: addDays(asOfIso, 1), pri: 'DECIDE TODAY' }] : []),
-        ...(SF.amp.length || praised.length ? [{ action: [SF.amp.length ? `Amplify ${andList(SF.amp.map((x) => shortScheme(x.name)))}` : '', praised.length ? `${SF.amp.length ? 'keep' : 'Keep'} messaging on ${andList(praised.slice(0, 3).map((x) => x.label.split(' /')[0].toLowerCase()))}` : ''].filter(Boolean).join('; '), area: 'Messaging', owner: 'CMO media, DPR', by: 'Ongoing', pri: 'OPPORTUNITY' }] : []),
+        ...(SF.amp.length || praised.length ? [{ action: [SF.amp.length ? `Amplify ${andList(SF.amp.map((x) => shortScheme(x.name)))}` : '', praised.length ? `${SF.amp.length ? 'keep' : 'Keep'} messaging on ${andList(praised.slice(0, 3).map((x) => x.label.split(' /')[0].toLowerCase()))}` : ''].filter(Boolean).join('; '), area: 'Messaging', owner: 'Deputy CM media team, DPR', by: 'Ongoing', pri: 'OPPORTUNITY' }] : []),
     ];
 };
 
@@ -759,13 +759,13 @@ const schemeFacts = (data) => {
     return { rated, unrated, amp: rated.filter((x) => x.call === 'AMPLIFY'), fix: rated.filter((x) => x.call === 'FIX').sort((a, b) => b.n - a.n), overall };
 };
 const shortScheme = (nm) => String(nm).replace(/^Deendayal Upadhyay /, '').replace(/^Shri /, '');
-const PRINT_OFFER = 'Next step on offer: add the print editions (district e-paper pages) of Dainik Bhaskar, Patrika, Haribhoomi, Nai Dunia and Deshbandhu. Their RSS feeds already bring in the online stories; the district print pages reach the rural and older readers that social media misses (the pages the CMO and Police read by hand every day).';
+const PRINT_OFFER = 'Next step on offer: add the print editions (district e-paper pages) of the main Telugu dailies. Their RSS feeds already bring in the online stories; the district print pages reach the rural and older readers that social media misses.';
 /** The five main papers, from their RSS feeds this month: articles, and headlines naming the leader. */
 const papersTable = (data, cls = 't', { tight = false } = {}) => {
     const src = data?.news?.sources; const ps = arr(src?.papers);
     if (!ps.length) return '';
     const td = tight ? ' style="padding:2px 4px"' : '';
-    return `<table class="${cls}"><thead><tr><th>Paper (RSS feed)</th><th class="r">Articles</th><th class="r">Naming the CM</th><th class="r">Fav : crit</th></tr></thead><tbody>
+    return `<table class="${cls}"><thead><tr><th>Paper (RSS feed)</th><th class="r">Articles</th><th class="r">Naming the Deputy CM</th><th class="r">Fav : crit</th></tr></thead><tbody>
 ${ps.map((x) => `<tr><td${td}><b>${esc(x.name)}</b></td><td class="r"${td}>${n(x.articles)}</td><td class="r"${td}>${n(x.naming)}</td><td class="r" style="white-space:nowrap${tight ? ';padding:2px 4px' : ''}">${x.naming ? `${n(x.pro)} : ${n(x.anti)}` : '—'}</td></tr>`).join('')}</tbody></table>`;
 };
 const planNoteShort = (data, F, asOfIso) => {
@@ -783,7 +783,7 @@ const planNote = (data, F, asOfIso) => {
     ].filter(Boolean);
 };
 
-/** The decisions asked of the CM: the sharpest grievance, the rising topic, the next workforce item. */
+/** The decisions asked of the Deputy CM: the sharpest grievance, the rising topic, the next workforce item. */
 const deckDecisions = (data, F) => {
     const asOf = data?.data_as_of || data?.generated_at;
     const out = [];
@@ -818,7 +818,7 @@ export const buildExecutiveBriefHtml = (data, opts = {}) => {
     const F = deckFacts(data);
     const { t, v, st } = F;
     const s = data?.subject || {}; const w = data?.window || {};
-    const who = s.name ? `the CM` : 'the government';
+    const who = s.name ? `the Deputy CM` : 'the government';
     const asOf = data?.data_as_of || data?.generated_at;
     const decisions = deckDecisions(data, F);
     const specs = [];
@@ -835,7 +835,7 @@ export const buildExecutiveBriefHtml = (data, opts = {}) => {
         F.slide ? ['But the last days slipped.', `Mood fell to ${signed(F.last.net)} on ${rangeTxt(F.last.from, F.last.to)}, from ${signed(F.peakEarlier)} earlier; ${n(F.last.anti)} of the ${n(t.anti)} critical public posts came in those ${v.trend.bucket_days} days${F.lastIssue ? `, led by ${lc1(F.lastIssue.issue)} (${n(F.lastIssue.weekly[F.lastIssue.weekly.length - 1])})` : ''}.`] : null,
         F.dip ? ['A mid-month dip, then recovery.', `Mood fell to ${signed(F.dip.net)} on ${rangeTxt(F.dip.from, F.dip.to)} and recovered to ${signed(F.last.net)} by ${rangeTxt(F.last.from, F.last.to)}. ${n(F.dip.anti)} of the ${n(t.anti)} critical public posts came in the dip${F.dipIssue && F.dipIssue.at ? `, led by ${lc1(F.dipIssue.issue)} (${n(F.dipIssue.at)})` : ''}.`] : null,
         F.g0 ? [`${F.g0.issue} draws the sharpest criticism.`, `${n(F.g0.critical)} of ${n(t.anti)} critical public posts${F.g0.concentrated ? `, ${n(F.g0.top3_posts)} of them from 3 accounts` : ''}.${F.work.length ? ` Offline, the news carries ${F.work.slice(0, 3).map((x) => `${lc1(x.label)} (${n(x.n)} headlines)`).join(', ')}.` : ''}`] : null,
-        F.rising ? [`${F.rising.topic} is rising.`, `${pctTxt(F.rising.share_prev)} → ${pctTxt(F.rising.share_now)} of posts naming the CM (all accounts); ordinary people are favourable on ${farmMood(st)}${arr(F.rising.attack_lines)[0] ? `, but ${esc(F.rising.attack_lines[0].account)} is already questioning it` : ''}.`] : null,
+        F.rising ? [`${F.rising.topic} is rising.`, `${pctTxt(F.rising.share_prev)} → ${pctTxt(F.rising.share_now)} of posts naming the Deputy CM (all accounts); ordinary people are favourable on ${farmMood(st)}${arr(F.rising.attack_lines)[0] ? `, but ${esc(F.rising.attack_lines[0].account)} is already questioning it` : ''}.`] : null,
     ].filter(Boolean).slice(0, 4);
     const sharp = F.g0;
     const tiles = [
@@ -844,14 +844,14 @@ export const buildExecutiveBriefHtml = (data, opts = {}) => {
             : { l: 'Critical share of public posts that took a side', big: pctTxt(sc.negative?.cur), s: sc.negative?.prev !== null && sc.negative?.prev !== undefined ? `${sc.negative.delta <= 0 ? '▼' : '▲'} from ${pctTxt(sc.negative.prev)} last month` : '', sc: sc.negative?.delta <= 0 ? D.green : D.red },
         GW ? { l: 'Goodwill Index (0–100)', big: `${n(GW.cur.index)} <span style="font-size:15px;color:${D.slate}">/ 100</span>`, s: GW.delta === null ? '' : `${GW.delta >= 0 ? '▲' : '▼'} from ${n(GW.prev.index)} last month${GW.first && GW.first !== GW.prev && GW.first.index !== null ? `, ${n(GW.first.index)} the month before` : ''}`, sc: GW.delta !== null && GW.delta < 0 ? D.red : D.green }
             : data?.news ? { l: 'News headlines, favourable vs critical', big: `${n(data.news.pro)} <span style="font-size:15px;color:${D.slate}">vs</span> ${n(data.news.anti)}`, s: data.news.pro >= 5 * Math.max(1, data.news.anti) ? 'Media is friendly' : 'Mixed coverage', sc: D.green } : null,
-        sc.sov ? { l: `CM's share of voice vs ${arr(data?.peers).join(', ')}`, big: pctTxt(sc.sov.cur), s: sc.sov.prev !== null ? `${sc.sov.delta >= 0 ? '▲' : '▼'} from ${pctTxt(sc.sov.prev)}` : '', sc: sc.sov.delta >= 0 ? D.green : D.red } : null,
+        sc.sov ? { l: `Deputy CM's share of voice vs ${arr(data?.peers).join(', ')}`, big: pctTxt(sc.sov.cur), s: sc.sov.prev !== null ? `${sc.sov.delta >= 0 ? '▲' : '▼'} from ${pctTxt(sc.sov.prev)}` : '', sc: sc.sov.delta >= 0 ? D.green : D.red } : null,
         sharp ? { l: `Sharpest issue: ${lc1(sharp.issue)}`, big: `${n(sharp.critical)} : ${n(sharp.supportive)}`, c: D.red, s: 'critical : supportive public posts', sc: D.slate } : null,
     ].filter(Boolean);
     const cover = `<div style="background:${D.navy};color:#fff;padding:12px 18px 12px;border-bottom:4px solid ${D.gold};border-radius:3px;display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:9px">
 <div><div class="kick" style="color:#e0b456;border-color:#e0b456">Prepared for the ${esc(preparedFor(data))} · Confidential</div>
 <div style="font-size:25px;font-weight:800;margin:5px 0 3px">Monthly Public Perception Brief</div>
 <div style="font-size:11.5px;color:#cbd5e1">${esc(s.name ? `Shri ${s.name}, ${s.role || ''}` : data?.state || '')} · ${esc(fmtDate(w.from))} – ${esc(fmtDate(w.to))} · Social media and news analysis</div></div>
-<div style="display:flex;align-items:center;gap:14px"><div style="background:#fff;border-radius:4px;padding:5px 9px;text-align:center"><img src="${BCSS_MARK}" alt="" style="height:30px;display:block;margin:0 auto"/><div style="font-size:7px;font-weight:800;color:${D.navy};white-space:nowrap">JSP Political Watch</div><div style="font-size:6.5px;color:${D.gold};font-weight:700">Think Big | AI-First</div></div><div style="text-align:right;font-size:9px;color:#cbd5e1;line-height:1.6;white-space:nowrap">Prepared for the CMO · ${esc(fmtDate(asOf))}<br/>Data as of ${esc(fmtIst(asOf))}<br/>Report ID ${esc(reportIdOf(data, 'EB'))}</div></div></div>
+<div style="display:flex;align-items:center;gap:14px"><div style="background:#fff;border-radius:4px;padding:5px 9px;text-align:center"><img src="${BCSS_MARK}" alt="" style="height:30px;display:block;margin:0 auto"/><div style="font-size:7px;font-weight:800;color:${D.navy};white-space:nowrap">JSP Political Watch</div><div style="font-size:6.5px;color:${D.gold};font-weight:700">Think Big | AI-First</div></div><div style="text-align:right;font-size:9px;color:#cbd5e1;line-height:1.6;white-space:nowrap">Prepared for the Deputy CM's office · ${esc(fmtDate(asOf))}<br/>Data as of ${esc(fmtIst(asOf))}<br/>Report ID ${esc(reportIdOf(data, 'EB'))}</div></div></div>
 <div class="g" style="grid-template-columns:0.95fr 1.25fr 1.15fr">
 <div class="card" style="text-align:center"><h3>Public mood towards ${who}</h3><div class="cs">Public posts that took a side, −100 to +100</div>${gauge(t.public_net, t.prev_public_net)}
 <div style="margin:5px 0 7px">${statusChip}</div>
@@ -866,7 +866,7 @@ export const buildExecutiveBriefHtml = (data, opts = {}) => {
     const c = data?.collection || {};
     const funnel = [
         { v: c.cur, label: 'Political posts collected in these 30 days', s: `all of ${data?.state || 'the state'}, ${fmtDate(w.from)} – ${fmtDate(w.to)}`, color: '#6b7a99' },
-        { v: t.mentions, label: `Posts naming ${s.name ? 'the CM' : 'leaders'}`, s: data?.news ? `plus ${n(data.news.n)} news headlines from RSS feeds, read separately` : '', color: '#2f4b7c' },
+        { v: t.mentions, label: `Posts naming ${s.name ? 'the Deputy CM' : 'leaders'}`, s: data?.news ? `plus ${n(data.news.n)} news headlines from RSS feeds, read separately` : '', color: '#2f4b7c' },
         { v: t.public, label: 'Written by ordinary people', s: 'party, government, opposition and media removed', color: D.teal },
         { v: t.public_sided, label: 'Took a clear side', s: `for or against ${who}`, color: '#26877f' },
     ];
@@ -956,7 +956,7 @@ ${data?.news ? `<div class="card"><h3>News tone</h3><div class="cs">${n(data.new
     P({ kick: '04 · Comparison', title: F.slide ? `Better than last month overall, but the last ${v.trend.bucket_days} days slipped to ${signed(F.last.net)}` : F.dip && C.exitBelow ? 'Up on the month, but it ended below last month’s close' : F.dip ? `Better than last month; a mid-month dip to ${signed(F.dip.net)} has recovered to ${signed(F.last.net)}` : `${mv !== null && mv >= 0 ? 'Better' : 'Weaker'} than last month, and ahead of the opposition`,
         sub: `This month against last month, and against ${esc(arr(data?.peers).join(', '))}.`, body: comp,
         imp: F.slide ? `The month's average hides a late slide: mood fell from ${signed(F.peakEarlier)} to ${signed(F.last.net)} in ${rangeTxt(F.last.from, F.last.to)}${F.lastIssue ? `, as ${lc1(F.lastIssue.issue)} posts surged (${n(F.lastIssue.weekly[F.lastIssue.weekly.length - 1])} in those days)` : ''}. Watch the next two weeks before calling the month a gain.`
-            : F.dip && C.exitBelow ? `Mood is up on last month's average (${signed(t.prev_public_net)} → ${signed(t.public_net)}), but last month ended higher (${C.exitList} in its last two blocks) than this month did (${signed(F.last.net)}).${C.sameBlockPrev !== null && C.sameBlockPrev - F.dip.net >= 10 ? ` The ${rangeTxt(F.dip.from, F.dip.to)} block was ${n(C.sameBlockPrev - F.dip.net)} points below the same block last month.` : ''}${C.allRose ? ` Opposition leaders rose ${C.more ? 'more than the CM did' : 'too'} (${C.peerTxt})${C.lead ? `; the CM's lead over ${C.lead.name} narrowed from ${n(C.lead.was)} to ${n(C.lead.now)} points` : ''}${nv ? `, and ${n(nv)} new accounts joined` : ''}, so part of the lift is a wider baseline shift.` : ''} Read it as direction, not as a precise gain.`
+            : F.dip && C.exitBelow ? `Mood is up on last month's average (${signed(t.prev_public_net)} → ${signed(t.public_net)}), but last month ended higher (${C.exitList} in its last two blocks) than this month did (${signed(F.last.net)}).${C.sameBlockPrev !== null && C.sameBlockPrev - F.dip.net >= 10 ? ` The ${rangeTxt(F.dip.from, F.dip.to)} block was ${n(C.sameBlockPrev - F.dip.net)} points below the same block last month.` : ''}${C.allRose ? ` Opposition leaders rose ${C.more ? 'more than the Deputy CM did' : 'too'} (${C.peerTxt})${C.lead ? `; the Deputy CM's lead over ${C.lead.name} narrowed from ${n(C.lead.was)} to ${n(C.lead.now)} points` : ''}${nv ? `, and ${n(nv)} new accounts joined` : ''}, so part of the lift is a wider baseline shift.` : ''} Read it as direction, not as a precise gain.`
             : F.dip ? `Mood dipped to ${signed(F.dip.net)} on ${rangeTxt(F.dip.from, F.dip.to)}${F.dipIssue && F.dipIssue.at ? `, when ${lc1(F.dipIssue.issue)} posts peaked (${n(F.dipIssue.at)} in those days)` : ''}, and recovered to ${signed(F.last.net)}. The issue behind the dip is not settled: answer it before it returns.`
             : 'Every quality measure is compared like with like; volumes are not.' });
 
@@ -965,13 +965,13 @@ ${data?.news ? `<div class="card"><h3>News tone</h3><div class="cs">${n(data.new
         const cols = GW.ps;
         const partRow = (label, key, base) => `<tr><td><b>${label}</b></td>${cols.map((p, i) => `<td class="r"${i === cols.length - 1 ? ' style="font-weight:800"' : ''}>${p.parts[key] === null ? '—' : n(p.parts[key])}</td>`).join('')}<td class="small">${base}</td></tr>`;
         const cb = GW.cur.base;
-        const gwCard = `<div class="card"><h3>Goodwill Index</h3><div class="cs">One 0–100 score for the CM's standing: three measures, equal weight</div>
+        const gwCard = `<div class="card"><h3>Goodwill Index</h3><div class="cs">One 0–100 score for the Deputy CM's standing: three measures, equal weight</div>
 <div style="display:grid;grid-template-columns:190px 1fr;gap:10px;align-items:center"><div style="text-align:center">${gwGauge(GW.cur.index, GW.prev?.index, { w: 190 })}
 ${GW.delta !== null ? `<div style="font-size:10px;font-weight:800;color:${GW.delta >= 0 ? D.green : D.red}">${GW.delta >= 0 ? '▲' : '▼'} ${Math.abs(GW.delta)} on last month</div>` : ''}<div style="font-size:8.6px;font-weight:700;color:${D.navy}">${esc(gwBandNote(GW))}</div></div>
 <div><div style="font-size:9px;font-weight:700;color:${D.slate};margin-bottom:2px">3-month trend</div>${gwLine(cols, { color: D.navy })}</div></div>${gwLegend()}
 <table class="t" style="margin-top:6px"><thead><tr><th>Measure (0–100)</th>${cols.map((p) => `<th class="r">${esc(rangeTxt(p.from, p.to))}</th>`).join('')}<th>This month's base</th></tr></thead><tbody>
 ${partRow('Public mood', 'mood', `net ${signed(cb.net)} from ${n(cb.sided)} public posts that took a side`)}
-${partRow('Favourable press', 'press', `${n(cb.favourable)} of ${n(cb.headlines)} headlines naming the CM`)}
+${partRow('Favourable press', 'press', `${n(cb.favourable)} of ${n(cb.headlines)} headlines naming the Deputy CM`)}
 ${partRow('Share of voice', 'sov', `${n(cb.sov_n)} of ${n(cb.sov_total)} posts naming him or ${esc(arr(data.goodwill.peers).join(', '))}`)}
 <tr style="background:${D.light}"><td><b>Goodwill Index</b></td>${cols.map((p) => `<td class="r"><b>${p.index === null ? '—' : n(p.index)}</b></td>`).join('')}<td class="small">average of the three measures</td></tr></tbody></table>
 <div class="small" style="margin-top:4px">Public mood rescaled from −100…+100 to 0…100. Each measure is a ratio, so months compare fairly whatever the volume.</div></div>`;
@@ -983,15 +983,15 @@ ${partRow('Share of voice', 'sov', `${n(cb.sov_n)} of ${n(cb.sov_total)} posts n
 <td style="width:34%"><span style="position:relative;display:block;height:13px"><i style="position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#94a3b8"></i><i style="position:absolute;${x.net >= 0 ? 'left:50%' : `left:${50 - wv}%`};width:${wv}%;top:1px;bottom:1px;background:${x.call === 'FIX' ? D.amber : x.net >= 0 ? D.green : D.red};border-radius:2px"></i></span></td>
 <td class="r"><b>${signed(x.net)}</b> <span class="small">(${n(x.pro)} : ${n(x.anti)})</span></td><td class="r small">${x.news.n ? `${n(x.news.pro)} : ${n(x.news.anti)}` : '—'}</td><td>${callChip(x.call)}</td></tr>`;
         }).join('');
-        const schCard = SF.rated.length ? `<div class="card"><h3>Scheme goodwill: what to amplify, what to fix</h3><div class="cs">Flagship schemes by public mood (ordinary people who took a side), against the CM's overall ${signed(SF.overall)} · all posts on the scheme, not only those naming the CM</div>
+        const schCard = SF.rated.length ? `<div class="card"><h3>Scheme goodwill: what to amplify, what to fix</h3><div class="cs">Flagship schemes by public mood (ordinary people who took a side), against the Deputy CM's overall ${signed(SF.overall)} · all posts on the scheme, not only those naming the Deputy CM</div>
 <table class="t"><thead><tr><th>Scheme</th><th>Public mood</th><th class="r">For : against</th><th class="r">News fav : crit</th><th>Call</th></tr></thead><tbody>${schRows}</tbody></table>
 ${SF.unrated.length ? `<div class="small" style="margin-top:4px">Too few public posts to rate: ${SF.unrated.map((x) => `${esc(shortScheme(x.name))} (${n(x.sided)} public posts took a side)`).join(', ')}. A scheme is rated when 10 or more did.</div>` : ''}
 ${fx ? `<div class="hi" style="margin-top:6px;border-left:3px solid ${D.amber};padding-left:7px"><b>${esc(shortScheme(fx.name))}</b> ${fx.news.n >= Math.max(...arr(data?.schemes).map((x) => x.news.n)) ? 'is the most-discussed scheme in the news' : 'is in the news'} (${n(fx.news.n)} headlines, ${n(fx.news.pro)} favourable) but the public is cooler (${signed(fx.net)}: ${n(fx.anti)} of ${n(fx.sided)} public posts that took a side are critical).${fx.news.critical_latest ? ` Latest critical headline: “${esc(clipT(fx.news.critical_latest.title, 110))}” (${esc(fx.news.critical_latest.source || '')}, ${esc(dm(fx.news.critical_latest.date))}).` : ''}</div>` : ''}
-<div class="legend"><span>AMPLIFY: 15+ points above the CM's overall mood</span><span>FIX: 15+ points below</span><span>HOLD: in between</span></div></div>` : '';
+<div class="legend"><span>AMPLIFY: 15+ points above the Deputy CM's overall mood</span><span>FIX: 15+ points below</span><span>HOLD: in between</span></div></div>` : '';
         P({ kick: '05 · Goodwill', title: `Goodwill Index ${n(GW.cur.index)} / 100${GW.delta !== null ? `, ${GW.delta >= 0 ? 'up' : 'down'} from ${n(GW.prev.index)} last month` : ''}${GW.first && GW.first !== GW.prev && GW.first.index !== null ? ` and ${n(GW.first.index)} the month before` : ''}`,
-            sub: 'One score for the CM\'s standing over three months, and the flagship schemes ranked by public goodwill: what to amplify, not only what to fix.',
+            sub: 'One score for the Deputy CM\'s standing over three months, and the flagship schemes ranked by public goodwill: what to amplify, not only what to fix.',
             body: `<div class="g" style="grid-template-columns:1fr 1.15fr">${gwCard}${schCard}</div>`,
-            imp: `${SF.amp.length ? `Amplify ${SF.amp.map((x) => `${esc(shortScheme(x.name))} (${signed(x.net)})`).join(' and ')}: the public already rates ${SF.amp.length > 1 ? 'them' : 'it'} well above the CM's overall mood. ` : ''}${fx ? `${esc(shortScheme(fx.name))}${fx.owner ? ` (${esc(fx.owner)})` : ''}: answer the specific claims in the critical coverage with figures.` : ''}` });
+            imp: `${SF.amp.length ? `Amplify ${SF.amp.map((x) => `${esc(shortScheme(x.name))} (${signed(x.net)})`).join(' and ')}: the public already rates ${SF.amp.length > 1 ? 'them' : 'it'} well above the Deputy CM's overall mood. ` : ''}${fx ? `${esc(shortScheme(fx.name))}${fx.owner ? ` (${esc(fx.owner)})` : ''}: answer the specific claims in the critical coverage with figures.` : ''}` });
     }
 
     /* ── 6. issues ── */
@@ -1065,17 +1065,17 @@ ${praised.length ? `<div class="card"><h3>What the public rewards</h3><div class
 <div><div class="big" style="font-size:24px;color:${h.net >= 20 ? D.green : h.net <= -20 ? D.red : D.amber}">${signed(h.net)}</div><div class="lbl">mood, all posts located to ${esc(h.district)} (${n(h.pro)} : ${n(h.anti)})${h.prev_net !== null ? `, was ${signed(h.prev_net)}` : ''}</div></div></div></div>
 <div class="card"><h3>${esc(h.district)} constituencies</h3><div class="cs">Posts located to each seat · colour = mood</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center">${choro(h.map, arr(h.map?.acs).map((a) => ({ ...a, name: String(a.name).toUpperCase() })), (nm) => acsBy[nm]?.net ?? null, (nm) => `${titleCase(nm)} ${n(acsBy[nm]?.n || 0)}`, { highlight: own })}
-<div>${arr(h.acs).map((a) => `<div style="font-size:9.5px;margin:4px 0"><b${a.name === own ? ` style="color:${D.gold}"` : ''}>${esc(titleCase(a.name))}</b>${a.name === own ? ' (CM)' : ''}<br/><span class="small">${n(a.n)} posts · ${a.net === null ? 'too few took a side' : `mood ${signed(a.net)} (${n(a.pro)} : ${n(a.anti)})`}</span></div>`).join('')}${h.n > arr(h.acs).reduce((a2, a) => a2 + a.n, 0) ? `<div class="small">${n(h.n - arr(h.acs).reduce((a2, a) => a2 + a.n, 0))} more posts located to the district, not to a seat</div>` : ''}</div></div></div></div>
+<div>${arr(h.acs).map((a) => `<div style="font-size:9.5px;margin:4px 0"><b${a.name === own ? ` style="color:${D.gold}"` : ''}>${esc(titleCase(a.name))}</b>${a.name === own ? ' (Deputy CM)' : ''}<br/><span class="small">${n(a.n)} posts · ${a.net === null ? 'too few took a side' : `mood ${signed(a.net)} (${n(a.pro)} : ${n(a.anti)})`}</span></div>`).join('')}${h.n > arr(h.acs).reduce((a2, a) => a2 + a.n, 0) ? `<div class="small">${n(h.n - arr(h.acs).reduce((a2, a) => a2 + a.n, 0))} more posts located to the district, not to a seat</div>` : ''}</div></div></div></div>
 <div class="card"><h3>What happened at home</h3><div class="cs">${n(h.news?.n || 0)} headlines naming ${esc(titleCase(h.constituency || h.district))}: ${n(h.news?.pro || 0)} favourable, ${n(h.news?.anti || 0)} critical · amounts as each outlet published them</div>
 ${happened.map((x) => `<div style="border-bottom:1px solid ${D.line};padding:5px 0"><div style="display:flex;justify-content:space-between;gap:6px"><b style="font-size:9.5px">${esc(dm(x.date))} · ${esc(x.source || '')}</b>${x.side === 'anti' ? chip('Complaint', 'red') : x.side === 'pro' ? chip('Positive', 'green') : chip('News', 'grey')}</div><div style="font-size:9.3px;line-height:1.45">${esc(clipT(x.title, 130))}</div></div>`).join('')}
 ${arr(h.top_posts)[0] ? `<div class="small" style="margin-top:5px">Most-engaged post from ${esc(h.district)}: ${esc(h.top_posts[0].account)}, ${n(h.top_posts[0].engagement)} engagements.</div>` : ''}</div>
-<div class="card"><h3>Districts with the most posts naming ${who}</h3><div class="cs">Posts naming the CM only (the home card counts all located posts) · bar = posts · colour = mood · faded = fewer than 15 posts took a side</div>
+<div class="card"><h3>Districts with the most posts naming ${who}</h3><div class="cs">Posts naming the Deputy CM only (the home card counts all located posts) · bar = posts · colour = mood · faded = fewer than 15 posts took a side</div>
 ${hbars(geoD.map((d) => ({ label: d.name === h.district ? `<b>${esc(d.name)} (home)</b>` : esc(d.name), v: d.n, txt: `${n(d.n)} · ${d.net === null ? '—' : signed(d.net)}`, color: d.net === null ? D.grey : d.net >= 20 ? D.green : d.net <= -20 ? D.red : D.amber, faded: d.sided < 15 })), { lw: 112 })}
 ${hot.map((x) => `<div style="border-top:1px solid ${D.line};margin-top:6px;padding-top:5px"><div style="display:flex;justify-content:space-between"><b style="font-size:10px">${esc(x.name)} · ${n(x.anti)} of ${n(x.sided)} public posts critical</b>${chip('Check', 'red')}</div>
 <div class="small" style="font-size:9px">From ${n(x.accounts)} accounts${x.top_account && x.top_account.n >= 2 ? `, ${n(x.top_account.n)} by ${esc(x.top_account.name)}` : ''}; a small sample. Ask the Collector for a one-page note.</div></div>`).join('')}</div></div>`;
         const comp2 = homeNews.find((x) => x.side === 'anti');
         P({ kick: `08 · Home ground: ${titleCase(h.constituency || h.district)} and the districts`, title: `${esc(h.district)} is ${leaningOf(h.net) || 'mixed'} (${signed(h.net)})${hot[0] ? `; ${esc(hot[0].name)} is the district to check` : ''}`,
-            sub: `${esc(s.name ? 'The CM' : 'The leader')}’s constituency, ${esc(titleCase(h.constituency || ''))} (${esc(h.district)} district), and district-wise sentiment about ${who}.`, body: homeBody,
+            sub: `${esc(s.name ? 'The Deputy CM' : 'The leader')}’s constituency, ${esc(titleCase(h.constituency || ''))} (${esc(h.district)} district), and district-wise sentiment about ${who}.`, body: homeBody,
             imp: `${esc(h.district)} is secure online (district mood ${signed(h.net)}${h.prev_net !== null ? `, up from ${signed(h.prev_net)}` : ''}); ${esc(titleCase(h.constituency || ''))} itself is favourable on a small base (${(() => { const k = arr(h.acs).find((a) => a.name === String(h.constituency || '').toUpperCase()); return k ? `${signed(k.net)}, ${n(k.pro)} : ${n(k.anti)}` : '—'; })()}).${comp2 ? ` The home complaint in the news: “${esc(clipT(comp2.title, 80))}” — have the Collector respond by ${esc(addDays(asOf, 4))}.` : ''}` });
     }
 
@@ -1087,7 +1087,7 @@ ${hot.map((x) => `<div style="border-top:1px solid ${D.line};margin-top:6px;padd
         const watch = watchAll.slice(0, 7);
         const topN = new Set(arr(dv.board).slice(0, 6).map((x) => x.name).concat(watch.map((x) => x.name)));
         P({ kick: '09 · Where the issues are', title: watch.length ? `${n(watchAll.length)} districts are below +30; the worst: ${andList(watch.slice(0, 3).map((x) => esc(x.name)))}` : 'No district leans critical',
-            sub: `Mood towards the government in every district, from all ${n(dv.tagged)} located posts (not only those naming the CM).`,
+            sub: `Mood towards the government in every district, from all ${n(dv.tagged)} located posts (not only those naming the Deputy CM).`,
             body: `<div class="g" style="grid-template-columns:0.82fr 1.18fr"><div class="card" style="height:113mm"><h3>Public mood by district</h3><div class="cs">Ordinary people who took a side · colours as on the SAGA dashboard</div>
 <div style="height:88mm">${choro(dv.map, arr(dv.map.districts), (nm) => (byD[nm] && byD[nm].sided >= 5 ? byD[nm].net : null), (nm) => (topN.has(nm) ? nm.split('-')[0] : null))}</div>${moodLegend()}</div>
 <div class="card"><h3>Areas to watch</h3><div class="cs">The worst ${n(watch.length)} of ${n(watchAll.length)} districts with 10+ public posts that took a side and mood below +30 · issue counts are critical posts</div>
@@ -1153,7 +1153,7 @@ ${arr(fl.evidence).map((e, i) => `<tr><td>${i + 1}</td><td style="white-space:no
     return `<!doctype html><html lang="en"><head><meta charset="utf-8"/><title>${esc(`${reportNameOf(data, opts)}: Executive Brief — ${fmtDate(w.to)}`)}</title><style>${DECK_CSS}</style></head><body>${pages.join('\n')}</body></html>`;
 };
 
-/* ═════════════════════ CM BRIEF (3 pages, portrait) ═════════════════════ */
+/* ═════════════════════ Deputy CM BRIEF (3 pages, portrait) ═════════════════════ */
 /*
  * The CMO's 3-page brief, in the house report style (Brand
  * Intelligence Report: navy and orange, two-line headlines, thin-rule tables).
@@ -1163,7 +1163,7 @@ ${arr(fl.evidence).map((e, i) => `<tr><td>${i + 1}</td><td style="white-space:no
  *     gauge, mood week by week against last month, findings, decisions
  *   2 what drives the mood: issue tracker (support vs criticism, trend,
  *     who, where, severity), who is behind the criticism, workforce disputes
- *     in the news, the CM against opposition leaders, what people praise
+ *     in the news, the Deputy CM against opposition leaders, what people praise
  *   3 home ground and the state: Pithapuram / Kakinada map and figures, home
  *     issues and headlines, the district map, areas to watch, action plan
  *
@@ -1246,12 +1246,12 @@ export const buildCmBrief3Html = (data, opts = {}) => {
 
     /* ── page 1: the month at a glance ── */
     const tiles = [
-        [signed(t.public_net), 'Public mood towards the CM', mv !== null ? `${delta(mv, ' pts')} on last month's average (${signed(t.prev_public_net)}).${C3.exitLo !== null && F.last ? ` Ended at ${signed(F.last.net)}; last month's last two blocks were ${C3.exitList}.` : ''}` : ''],
+        [signed(t.public_net), 'Public mood towards the Deputy CM', mv !== null ? `${delta(mv, ' pts')} on last month's average (${signed(t.prev_public_net)}).${C3.exitLo !== null && F.last ? ` Ended at ${signed(F.last.net)}; last month's last two blocks were ${C3.exitList}.` : ''}` : ''],
         F.slide ? [signed(F.last.net), `Last ${v.trend.bucket_days} days (${rangeTxt(F.last.from, F.last.to)})`, `<span style="color:#ff9b8a;font-weight:700">▼ from ${signed(F.peakEarlier)}</span> earlier in the month`]
             : F.dip ? [signed(F.last.net), `Last ${v.trend.bucket_days} days (${rangeTxt(F.last.from, F.last.to)}${data?.data_as_of && new Date(new Date(data.data_as_of).getTime() + IST_OFFSET_MS).toISOString().slice(0, 10) === F.last.to ? `; ${fmtDay(F.last.to)} a part day` : ''})`, `<span style="color:#5fd3a0;font-weight:700">▲ recovered</span> from ${signed(F.dip.net)} mid-month`]
             : [pctTxt(sc.negative?.cur), 'Critical share of public posts', delta(sc.negative?.delta, ' pts', 'down')],
         GW ? [`${n(GW.cur.index)}<span style="font-size:13px;color:#9fb1c9"> /100</span>`, 'Goodwill Index', GW.delta === null ? '' : `${delta(GW.delta, ' pts')} on last month (${n(GW.prev.index)})`]
-            : [`${pct0(t.pro, t.public_sided)}%`, 'Of people who took a side support the CM', `${n(t.pro)} of ${n(t.public_sided)} public posts`],
+            : [`${pct0(t.pro, t.public_sided)}%`, 'Of people who took a side support the Deputy CM', `${n(t.pro)} of ${n(t.public_sided)} public posts`],
         data?.news ? [`${pct0(data.news.pro, data.news.n)}%`, 'News headlines favourable (RSS feeds)', `${n(data.news.pro)} of ${n(data.news.n)}; ${n(data.news.anti)} critical`] : null,
         sc.sov ? [pctTxt(sc.sov.cur), `Share of voice vs ${arr(data?.peers).length} opposition leaders`, `${delta(sc.sov.delta, ' pts')} on last month`] : null,
     ].filter(Boolean).slice(0, 4);
@@ -1260,7 +1260,7 @@ export const buildCmBrief3Html = (data, opts = {}) => {
 <div style="display:flex;align-items:center;gap:8px"><div style="width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><img src="${BCSS_MARK}" alt="" style="height:23px"/></div>
 <div style="font-size:9px;line-height:1.3;color:#dbe4f0">JSP<br/>Political Watch</div></div>
 <div style="text-align:right;font-size:7.6px;letter-spacing:.22em;line-height:1.8"><span style="color:#c7d2e2">LEADER PERCEPTION BRIEF · CONFIDENTIAL</span><br/><b style="color:${B3.orange}">${esc(month.toUpperCase())}</b></div></div>
-<div style="display:inline-block;background:${B3.orange};color:#fff;font-weight:800;font-size:9px;letter-spacing:.08em;padding:1.6mm 3mm;margin:6mm 0 3mm">JSP Political Watch · PREPARED FOR THE DEPUTY CM</div>
+<div style="display:inline-block;background:${B3.orange};color:#fff;font-weight:800;font-size:9px;letter-spacing:.08em;padding:1.6mm 3mm;margin:6mm 0 3mm">JSP Political Watch · PREPARED FOR THE DEPUTY Deputy CM</div>
 <div style="font-size:29px;line-height:1.03;font-weight:800;letter-spacing:-.9px">How Andhra Pradesh sees its <span style="color:${B3.orange}">Deputy Chief Minister.</span></div>
 <div style="font-size:9.6px;color:#c7d2e2;margin:2.5mm 0 5mm">${esc(name)} · ${esc(period)} (${n(w.days)} days, data up to ${esc(fmtIst(data?.data_as_of))}) · ${n(t.mentions)} posts and ${n(data?.news?.n || 0)} news headlines naming the Deputy CM</div>
 <div style="display:grid;grid-template-columns:repeat(${tiles.length},1fr);border:1px solid #3a5784;border-radius:3px">${tiles.map((x, i) => `<div style="padding:3mm 3.2mm;${i < tiles.length - 1 ? 'border-right:1px solid #3a5784' : ''}"><div class="kpi"${i === 1 && F.slide ? ' style="color:#ff9b6b"' : ''}>${x[0]}</div><div class="kl" style="color:#dbe4f0;margin-top:1mm">${esc(x[1])}</div><div class="kl" style="color:#9fb1c9;margin-top:.6mm">${x[2]}</div></div>`).join('')}</div></div>`;
@@ -1270,14 +1270,14 @@ export const buildCmBrief3Html = (data, opts = {}) => {
         F.dip ? [`A dip to ${signed(F.dip.net)}, then recovery to ${signed(F.last.net)}`, `${n(F.dip.anti)} of the month's ${n(t.anti)} critical public posts came in ${rangeTxt(F.dip.from, F.dip.to)}${F.dipIssue && F.dipIssue.at ? `, led by ${inSent(F.dipIssue)} (${n(F.dipIssue.at)})` : ''}.`] : null,
         g0 ? [`${g0.issue}: the sharpest criticism`, `${n(g0.critical)} critical vs ${n(g0.supportive)} supportive${g0.concentrated ? `; 3 accounts wrote ${n(g0.top3_posts)}` : ''}${g0.hashtag ? `; ${n(g0.hashtag.n)} of the ${n(g0.critical)} carry ${g0.hashtag.tag}` : ''}.`] : null,
         F.work.length ? ['Labour and recruitment disputes in the news', (() => { const t2 = `${F.work.filter((x) => x.critical >= 5).slice(0, 3).map((x) => `${lc1(x.label)} (${n(x.n)} headlines)`).join(', ')} are in the news.`; return t2.charAt(0).toUpperCase() + t2.slice(1); })()] : null,
-        r ? [paddyMonth ? 'Paddy is the next test' : `${r.topic} is rising`, `Farm talk ${pctTxt(r.share_prev)} → ${pctTxt(r.share_now)} of posts naming the CM; ordinary people favourable on ${farmMood(st)}${arr(r.attack_lines)[0] ? `, but ${r.attack_lines[0].account} is questioning readiness` : ''}.`] : null,
+        r ? [paddyMonth ? 'Paddy is the next test' : `${r.topic} is rising`, `Farm talk ${pctTxt(r.share_prev)} → ${pctTxt(r.share_now)} of posts naming the Deputy CM; ordinary people favourable on ${farmMood(st)}${arr(r.attack_lines)[0] ? `, but ${r.attack_lines[0].account} is questioning readiness` : ''}.`] : null,
         h ? ['Home ground is secure', `${h.district} ${signed(h.net)} (was ${signed(h.prev_net)}); ${titleCase(h.constituency || '')} ${n(h.constituency_n)} posts, ${arr(h.acs).find((a) => a.name === String(h.constituency || '').toUpperCase())?.anti ? 'some' : 'none'} critical.`] : null,
     ].filter(Boolean).slice(0, 4);
     const p1 = `<section class="p">${band}
 <div class="eyebrow">The month in brief</div>
 <h1 class="hd">${leaningOf(t.public_net) === 'favourable' ? 'Favourable overall.' : 'A mixed month.'}<em>${F.slide ? 'Slipping in the last week.' : F.dip ? 'Recovered from a mid-month dip.' : 'Holding steady.'}</em></h1>
 <div class="g" style="grid-template-columns:62mm 1fr">
-<div class="card dark" style="text-align:center"><h3>Public mood towards the CM</h3><div class="cs">Public posts that took a side, −100 to +100</div>
+<div class="card dark" style="text-align:center"><h3>Public mood towards the Deputy CM</h3><div class="cs">Public posts that took a side, −100 to +100</div>
 <div style="background:#fff;border-radius:3px;padding:2mm 1mm 1mm">${gauge(t.public_net, t.prev_public_net)}</div>
 <div style="margin:2.5mm 0 2mm">${statusChip}</div>
 <div style="display:flex;justify-content:space-around"><div><div style="font-size:19px;font-weight:800;color:#5fd3a0">${n(t.pro)}</div><div class="kl" style="color:#9fb1c9">support</div></div><div><div style="font-size:19px;font-weight:800;color:#ff8a7a">${n(t.anti)}</div><div class="kl" style="color:#9fb1c9">criticise</div></div></div></div>
@@ -1285,7 +1285,7 @@ export const buildCmBrief3Html = (data, opts = {}) => {
 ${F.slide ? `<div class="note" style="margin-top:1.5mm">The month's average (${signed(t.public_net)}) hides the end: block by block, mood ran ${F.tr.map((x) => signed(x.net)).join(' → ')}.</div>`
         : F.dip ? `<div class="note" style="margin-top:1.5mm">Compare direction, not exact points: coverage differed between the months, and last month's ${signed(t.prev_public_net)} leans to its busier first blocks.${C3.allRose ? ` Opposition leaders rose ${C3.more ? 'more' : 'too'} (${C3.peerTxt}): part of the lift is a wider shift.` : ''}</div>` : ''}</div></div>
 <div class="g" style="grid-template-columns:1.05fr 1fr;margin-top:3mm">
-<div><h3 style="font-size:11px;font-weight:800;color:${B3.navy};margin:0 0 1mm">What the CM should know</h3>${know.map(([b, x], i) => `<div class="fc"><div class="n">0${i + 1}</div><div><b>${esc(b)}</b><span>${esc(x)}</span></div></div>`).join('')}</div>
+<div><h3 style="font-size:11px;font-weight:800;color:${B3.navy};margin:0 0 1mm">What the Deputy CM should know</h3>${know.map(([b, x], i) => `<div class="fc"><div class="n">0${i + 1}</div><div><b>${esc(b)}</b><span>${esc(x)}</span></div></div>`).join('')}</div>
 <div><h3 style="font-size:11px;font-weight:800;color:${B3.navy};margin:0 0 2mm">Decisions sought</h3><div class="g" style="gap:1.6mm">${decisions.map((d, i) => `<div class="nb"><b>${i + 1} · ${esc(d.title)}</b>${esc(d.action)}<i>${esc(d.owner)} · by ${esc(d.by)}</i></div>`).join('')}</div></div></div>
 ${footer(1)}</section>`;
 
@@ -1314,20 +1314,20 @@ ${footer(1)}</section>`;
 ${g0 && g0.concentrated ? `<div style="margin-bottom:2.5mm"><span class="sev c">CONCENTRATED</span> <b>${esc(g0.issue)}</b>: ${arr(g0.top_accounts).map((a) => `${esc(a.name)} (${n(a.n)})`).join(', ')} wrote ${n(g0.top3_posts)} of ${n(g0.critical)} critical posts.</div>` : ''}
 ${indiv ? `<div style="margin-bottom:2.5mm"><span class="sev l">INDIVIDUAL</span> <b>${esc(indiv.name)}</b>: ${n(indiv.posts)} critical posts, ${n(indiv.engagement)} engagements${indiv.issue ? `, ${n(indiv.issue_n)} on ${esc(lc1(indiv.issue))}` : ''}.</div>` : ''}
 ${op ? `<div style="margin-bottom:2.5mm"><span class="sev h">OPPOSITION</span> ${n(op.posts)} attack posts from ${n(op.accounts)} accounts${arr(v.attackers)[0] ? `; ${esc(arr(v.attackers)[0].name)} led (${n(arr(v.attackers)[0].posts)} posts, ${n(arr(v.attackers)[0].engagement)} engagements)` : ''}.</div>` : ''}
-${data?.news ? `<div><span class="sev l">MEDIA</span> ${n(data.news.anti)} critical headlines naming the CM: ${arr(data.news.critical_outlets).slice(0, 3).map((o) => `${esc(o.name)} (${n(o.anti)})`).join(', ')}.</div>` : ''}</div>
+${data?.news ? `<div><span class="sev l">MEDIA</span> ${n(data.news.anti)} critical headlines naming the Deputy CM: ${arr(data.news.critical_outlets).slice(0, 3).map((o) => `${esc(o.name)} (${n(o.anti)})`).join(', ')}.</div>` : ''}</div>
 <div class="card" style="background:#fdf7ee;border-color:#ecd9b5"><h3>Offline: what the news shows</h3><div class="cs">Labour and recruitment disputes in statewide headlines this month</div>
 <table class="bt"><thead><tr><th>Dispute</th><th class="r">Headlines</th><th class="r">Critical</th><th class="r">In the news</th></tr></thead><tbody>
 ${F.work.map((x) => `<tr><td><b>${esc(x.label)}</b></td><td class="r">${n(x.n)}</td><td class="r" style="color:${B3.red};font-weight:700">${n(x.critical)}</td><td class="r">${esc(rangeTxt(x.first, x.last))}</td></tr>`).join('')}</tbody></table>
 ${F.cal.length ? `<div style="margin-top:2.5mm"><b>Coming up:</b> ${andList(F.cal.map((x) => `${esc(x.label)} (${n(x.n)} headlines)`))}.</div>` : ''}
-${data?.news?.sources ? `<div style="margin-top:2mm;font-size:8.6px;border-top:1px solid #ecd9b5;padding-top:1.6mm"><b>Main papers, from their RSS feeds:</b> ${arr(data.news.sources.papers).map((x) => `${esc(x.name)} ${n(x.naming)}${x.naming ? ` (${n(x.pro)} fav : ${n(x.anti)} crit)` : ''}`).join(', ')} headlines naming the CM this month.</div>` : ''}</div></div>
+${data?.news?.sources ? `<div style="margin-top:2mm;font-size:8.6px;border-top:1px solid #ecd9b5;padding-top:1.6mm"><b>Main papers, from their RSS feeds:</b> ${arr(data.news.sources.papers).map((x) => `${esc(x.name)} ${n(x.naming)}${x.naming ? ` (${n(x.pro)} fav : ${n(x.anti)} crit)` : ''}`).join(', ')} headlines naming the Deputy CM this month.</div>` : ''}</div></div>
 <div class="g" style="grid-template-columns:0.92fr 1.08fr;margin-top:2.5mm">
 ${GW ? `<div class="card"><h3>Goodwill Index</h3><div class="cs">0–100 · three measures, equal weight</div>
 <div style="display:grid;grid-template-columns:36mm 1fr;gap:2mm;align-items:center"><div style="text-align:center">${gwGauge(GW.cur.index, GW.prev?.index, { w: 136 })}${GW.delta !== null ? `<div style="font-size:8.4px;font-weight:800;color:${GW.delta >= 0 ? B3.green : B3.red}">${GW.delta >= 0 ? '▲' : '▼'} ${Math.abs(GW.delta)} on last month</div>` : ''}</div>
 <div><div style="font-size:8px;font-weight:700;color:${B3.grey}">3-month trend</div>${gwLine(GW.ps, { color: B3.navy, w: 220, h: 70 })}</div></div>
 <div style="font-size:8.3px;line-height:1.45;margin-top:1mm"><div><b>${esc(gwBandNote(GW))}</b></div>
 ${GW.prev ? `<div><b>What moved it:</b> ${esc(gwMoved(GW))}.</div>` : ''}
-<div><b>To raise it:</b>${g0 && g0.kind === 'demand' ? ` settle ${esc(inSent(g0))};` : ''}${SF.amp.length ? ' amplify the schemes on the right.' : ''} Share of voice (${pctTxt(GW.cur.base.sov)}) counts all posts naming the four leaders, and ${pctTxt(arr(v.voice_mix?.cur).find((x) => x.voice === 'Party / official')?.share)} of posts naming the CM are party or government; on ordinary people's posts only, it is ${pctTxt(GW.cur.sov_public)}.</div></div></div>` : ''}
-${SF.rated.length ? `<div class="card"><h3>Scheme goodwill</h3><div class="cs">Public mood on all posts about each scheme (rated at 10+ public posts that took a side), against the CM's overall ${signed(SF.overall)}</div>
+<div><b>To raise it:</b>${g0 && g0.kind === 'demand' ? ` settle ${esc(inSent(g0))};` : ''}${SF.amp.length ? ' amplify the schemes on the right.' : ''} Share of voice (${pctTxt(GW.cur.base.sov)}) counts all posts naming the four leaders, and ${pctTxt(arr(v.voice_mix?.cur).find((x) => x.voice === 'Party / official')?.share)} of posts naming the Deputy CM are party or government; on ordinary people's posts only, it is ${pctTxt(GW.cur.sov_public)}.</div></div></div>` : ''}
+${SF.rated.length ? `<div class="card"><h3>Scheme goodwill</h3><div class="cs">Public mood on all posts about each scheme (rated at 10+ public posts that took a side), against the Deputy CM's overall ${signed(SF.overall)}</div>
 <table class="bt tight"><thead><tr><th>Scheme</th><th class="r">Mood</th><th class="r">For : against</th><th class="r">News</th><th>Call</th></tr></thead><tbody>
 ${SF.rated.map((x) => `<tr><td><b>${esc(shortScheme(x.name))}</b></td><td class="r"><b style="color:${x.call === 'FIX' ? B3.amber : B3.green}">${signed(x.net)}</b></td><td class="r">${n(x.pro)} : ${n(x.anti)}</td><td class="r" style="color:${B3.grey}">${x.news.n ? `${n(x.news.pro)} : ${n(x.news.anti)}` : '—'}</td><td><span class="sev ${x.call === 'AMPLIFY' ? 'g' : x.call === 'FIX' ? 'h' : 'l'}">${esc(x.call)}</span></td></tr>`).join('')}</tbody></table>
 ${SF.fix[0] ? `<div style="margin-top:1.5mm;font-size:8.4px"><b>${esc(shortScheme(SF.fix[0].name))}:</b> press ${n(SF.fix[0].news.pro)} of ${n(SF.fix[0].news.n)} favourable, but ${n(SF.fix[0].anti)} of ${n(SF.fix[0].sided)} public posts that took a side are critical${SF.fix[0].news.critical_latest ? `; latest critical headline: “${esc(clipT(SF.fix[0].news.critical_latest.title, 70))}”` : ''}.</div>` : ''}</div>` : ''}</div>
@@ -1350,14 +1350,14 @@ ${footer(2)}</section>`;
     const p3 = `<section class="p">${top('03 · Ground', 'Home ground, the state, and the plan')}
 <div class="eyebrow">Pithapuram, Kakinada and the districts</div>
 <h1 class="hd">${h ? `${esc(h.district)} is secure.` : 'Home ground.'}<em>${watch.length ? `${watch.slice(0, 2).map((x) => esc(x.name)).join(' and ')} need a look.` : 'No district leans critical.'}</em></h1>
-${h ? `<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Home ground: ${esc(titleCase(h.constituency || ''))} and ${esc(h.district)} district</h3><span style="font-size:7.8px;color:${B3.grey}">${esc(h.mla ? `MLA ${h.mla}` : '')}${h.lok_sabha ? ` · ${esc(h.lok_sabha)} Lok Sabha` : ''}</span></div><div class="cs">Every monitored post located to the district, not only those naming the CM</div>
+${h ? `<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Home ground: ${esc(titleCase(h.constituency || ''))} and ${esc(h.district)} district</h3><span style="font-size:7.8px;color:${B3.grey}">${esc(h.mla ? `MLA ${h.mla}` : '')}${h.lok_sabha ? ` · ${esc(h.lok_sabha)} Lok Sabha` : ''}</span></div><div class="cs">Every monitored post located to the district, not only those naming the Deputy CM</div>
 <div class="g" style="grid-template-columns:52mm 1fr 1fr;gap:4mm;align-items:start">
 <div>${choro(h.map, arr(h.map?.acs).map((a) => ({ ...a, name: String(a.name).toUpperCase() })), (nm) => acsBy[nm]?.net ?? null, (nm) => titleCase(nm), { highlight: own })}
 <div style="font-size:7.4px;color:${B3.grey};text-align:center">Seat outlined: ${esc(titleCase(own))} · colour = mood</div></div>
 <div><div class="g" style="grid-template-columns:1fr 1fr;gap:2mm">
 <div style="background:${B3.soft};padding:2mm 2.5mm;border-radius:2px"><div style="font-size:18px;font-weight:800;color:${B3.navy}">${n(h.n)}</div><div class="kl" style="color:${B3.grey}">all posts located to ${esc(h.district)}${rank ? ` (${rank}${rank === 1 ? 'st' : rank === 2 ? 'nd' : rank === 3 ? 'rd' : 'th'} of ${n(board.length)} districts)` : ''}</div></div>
 <div style="background:${B3.soft};padding:2mm 2.5mm;border-radius:2px"><div style="font-size:18px;font-weight:800;color:${h.net >= 20 ? B3.green : B3.amber}">${signed(h.net)}</div><div class="kl" style="color:${B3.grey}">mood, all located posts (${n(h.pro)} : ${n(h.anti)}), was ${signed(h.prev_net)}</div></div></div>
-<table class="bt" style="margin-top:2.5mm"><thead><tr><th>Seat</th><th class="r">Posts</th><th class="r">Mood</th></tr></thead><tbody>${arr(h.acs).map((a) => `<tr><td>${a.name === own ? `<b style="color:${B3.orange}">${esc(titleCase(a.name))} (CM)</b>` : esc(titleCase(a.name))}</td><td class="r">${n(a.n)}</td><td class="r">${a.net === null ? '<span style="color:#94a3b8">too few</span>' : `<b>${signed(a.net)}</b> <span style="color:${B3.grey}">(${n(a.pro)}:${n(a.anti)})</span>`}</td></tr>`).join('')}${h.n > arr(h.acs).reduce((a2, a) => a2 + a.n, 0) ? `<tr><td style="color:${B3.grey}">Not placed in a seat</td><td class="r" style="color:${B3.grey}">${n(h.n - arr(h.acs).reduce((a2, a) => a2 + a.n, 0))}</td><td></td></tr>` : ''}</tbody></table>
+<table class="bt" style="margin-top:2.5mm"><thead><tr><th>Seat</th><th class="r">Posts</th><th class="r">Mood</th></tr></thead><tbody>${arr(h.acs).map((a) => `<tr><td>${a.name === own ? `<b style="color:${B3.orange}">${esc(titleCase(a.name))} (Deputy CM)</b>` : esc(titleCase(a.name))}</td><td class="r">${n(a.n)}</td><td class="r">${a.net === null ? '<span style="color:#94a3b8">too few</span>' : `<b>${signed(a.net)}</b> <span style="color:${B3.grey}">(${n(a.pro)}:${n(a.anti)})</span>`}</td></tr>`).join('')}${h.n > arr(h.acs).reduce((a2, a) => a2 + a.n, 0) ? `<tr><td style="color:${B3.grey}">Not placed in a seat</td><td class="r" style="color:${B3.grey}">${n(h.n - arr(h.acs).reduce((a2, a) => a2 + a.n, 0))}</td><td></td></tr>` : ''}</tbody></table>
 <div style="margin-top:2mm"><b>Talked about at home:</b> ${arr(h.topics).slice(0, 3).map((x) => `${esc(x.name)} (${n(x.n)})`).join(', ')}.</div></div>
 <div><div style="font-size:9.8px;font-weight:800;color:${B3.navy}">In the news at home</div><div style="font-size:8.6px;color:${B3.grey};margin-bottom:1mm">${n(h.news?.n || 0)} headlines naming ${esc(titleCase(h.constituency || ''))}: ${n(h.news?.pro || 0)} favourable, ${n(h.news?.anti || 0)} critical</div>
 ${happened.map((x) => `<div style="border-top:1px solid ${B3.rule};padding:1.6mm 0"><div style="display:flex;justify-content:space-between;gap:4px;font-size:8.2px;color:${B3.grey}"><span>${esc(dm(x.date))} · ${esc(x.source || '')}</span>${x.side === 'anti' ? '<span class="sev c">COMPLAINT</span>' : x.side === 'pro' ? '<span class="sev g">POSITIVE</span>' : ''}</div><div style="font-size:9.2px;line-height:1.45">${esc(clipT(x.title, 95))}</div></div>`).join('')}</div></div></div>` : ''}
@@ -1367,7 +1367,7 @@ ${happened.map((x) => `<div style="border-top:1px solid ${B3.rule};padding:1.6mm
 <div class="card"><h3>Areas to watch</h3><div class="cs">The worst ${n(watch.length)} of ${n(watchAll.length)} districts with 10+ public posts that took a side and mood below +30 · issue counts are critical posts</div>
 <table class="bt"><thead><tr><th>District</th><th class="r">Mood</th><th class="r">Critical</th><th>Main issue</th><th>Most active critic</th></tr></thead><tbody>
 ${watch.map((x) => `<tr><td><b>${esc(x.name)}</b></td><td class="r"><b style="color:${x.net < 0 ? B3.red : B3.amber}">${signed(x.net)}</b> <span style="color:${B3.grey};font-size:7.4px">${n(x.pro)}:${n(x.anti)}</span></td><td class="r">${n(x.critical)}</td><td>${x.issue ? `${esc(x.issue.name)} (${n(x.issue.n)})` : '—'}</td><td>${x.critic ? `${esc(x.critic.name)} (${n(x.critic.n)})` : '—'}</td></tr>`).join('')}</tbody></table>
-${hot ? `<div class="note" style="margin-top:2.5mm">Among posts naming the CM, <b>${esc(hot.name)}</b> is the district flagged: ${n(hot.anti)} of ${n(hot.sided)} public posts critical, ${n(hot.top_account?.n || 0)} by ${esc(hot.top_account?.name || '')}.</div>` : ''}</div></div>
+${hot ? `<div class="note" style="margin-top:2.5mm">Among posts naming the Deputy CM, <b>${esc(hot.name)}</b> is the district flagged: ${n(hot.anti)} of ${n(hot.sided)} public posts critical, ${n(hot.top_account?.n || 0)} by ${esc(hot.top_account?.name || '')}.</div>` : ''}</div></div>
 <h3 style="font-size:11px;font-weight:800;color:${B3.navy};margin:4mm 0 1mm">Action plan</h3>
 <div style="background:#eef3fb;border-left:3px solid #2563eb;padding:1.6mm 3mm;margin-bottom:1.5mm;font-size:8.2px;line-height:1.45"><b style="color:#2563eb">How to read this plan.</b> ${esc(planNoteShort(data, F, todayIso))}</div>
 <table class="bt"><thead><tr><th style="width:5mm">#</th><th>Action</th><th>Owner</th><th class="r">By</th><th>Priority</th></tr></thead><tbody>

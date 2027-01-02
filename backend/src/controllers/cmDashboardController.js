@@ -45,6 +45,12 @@ const {
 } = require('../config/politicalData');
 const { adviseAll } = require('../services/recommendationAdviceService');
 const { CLIENT_LEADER, CLIENT_LEADER_TITLE } = require('../config/deployment');
+const { POLITICAL_ENTITIES } = require('../config/politicalEntities');
+
+/** Canonical names of the coalition partners (TDP, BJP): their leaders, parties and governments. */
+const COALITION_NAMES = new Set(Object.values(POLITICAL_ENTITIES)
+  .filter((e) => e.alignment === 'ally' && e.party && e.party !== 'jsp')
+  .map((e) => String(e.canonical).toLowerCase()));
 const { ourPartyFor, profileFor } = require('../config/verticalProfiles');
 const mhMatch = require('../utils/mhLeaderMatch');
 
@@ -324,7 +330,9 @@ const getCMBrief = async (req, res) => {
       const seen = new Map();
       if (vProfile) for (const l of mhMatch.TERMS) seen.set(l.name, 0);
       for (const d of curM) for (const nm of namedIn(d)) seen.set(nm, (seen.get(nm) || 0) + 1);
+      // No reports on coalition partners: TDP and BJP names stay off the picker.
       return [...seen.entries()]
+        .filter(([name]) => vProfile || !COALITION_NAMES.has(name.toLowerCase()))
         .map(([name, n]) => ({ name, mentions: n }))
         .sort((a, b) => b.mentions - a.mentions);
     })();
@@ -1097,7 +1105,7 @@ const getCMBrief = async (req, res) => {
       }
       return m;
     };
-    const OUR_INDEX = buildLeaderIndex(CABINET_MINISTERS);
+    const OUR_INDEX = buildLeaderIndex(CABINET_MINISTERS.filter((l) => l.party === OUR_PARTY.name));
     const OPP_INDEX = buildLeaderIndex(OPPOSITION_LEADERS);
 
     const blankLeader = (l) => ({

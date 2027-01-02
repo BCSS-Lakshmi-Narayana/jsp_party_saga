@@ -49,7 +49,7 @@ const TIMEOUT_MS = num('CM_ADVICE_TIMEOUT_MS', 45000);
  * decides how fast the brief loads.
  */
 const BUDGET_MS = num('CM_ADVICE_BUDGET_MS', 12000);
-/** Only the findings a Chief Minister will actually read get a model call. */
+/** Only the findings the Deputy Chief Minister will actually read get a model call. */
 const MAX_FINDINGS = num('CM_ADVICE_MAX', 8);
 /** Lower is steadier wording run to run; higher reads less like a template. */
 const TEMPERATURE = Number.isFinite(Number(process.env.CM_ADVICE_TEMPERATURE))
@@ -108,7 +108,7 @@ const writeCache = (k, value) => {
 const snippet = (t, n = 220) => String(t || '').replace(/\s+/g, ' ').slice(0, n);
 
 /**
- * The brief is read by a Chief Minister, so the prompt asks for an instruction
+ * The brief is read by the Deputy Chief Minister, so the prompt asks for an instruction
  * an office can act on this week — not analysis, which the card already shows
  * above the action line.
  */
@@ -117,7 +117,7 @@ const buildPrompt = (r, ctx) => {
   const themes = (r.themes || []).map((t) => `${t.term} (in ${t.posts} posts)`).join(', ');
   const quotes = (r.quotes || []).map((q, i) => `${i + 1}. "${snippet(q)}"`).join('\n');
 
-  return `The Chief Minister of ${ctx.state} is reading this. Our party is ${ctx.party}.
+  return `The Deputy Chief Minister of ${ctx.state} is reading this. Our party is ${ctx.party}.
 You are his chief of staff writing the single line of advice under a finding.
 
 A monitoring system found this in the last ${ctx.days} days. Every figure is measured, not estimated.
@@ -130,10 +130,10 @@ ${ev.opposition !== undefined ? `OPPOSITION POSTED: ${ev.opposition}   WE POSTED
 ${ctx.districts ? `CONCENTRATED IN: ${ctx.districts}` : ''}
 ${quotes ? `WHAT PEOPLE ACTUALLY WROTE:\n${quotes}` : ''}
 
-Write the single action the CM's office should take this week.
+Write the single action the Deputy CM's office should take this week.
 
 Rules:
-- The CM is the reader. NEVER say "brief the CM", "inform the CM" or "advise the CM" — he already knows, he is looking at it. Write what HE should order.
+- The Deputy CM is the reader. NEVER say "brief the Deputy CM", "inform the Deputy CM" or "advise the Deputy CM" — he already knows, he is looking at it. Write what HE should order.
 - Name the actual grievance from the quotes above, not the topic label. If a post names a scheme, a machine, a scandal or an amount, use it.
 - One or two sentences, under 40 words. Plain English. Start with a verb.
 - Do not repeat the numbers; they are on screen directly above your sentence.

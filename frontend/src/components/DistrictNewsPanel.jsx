@@ -10,7 +10,7 @@ import { canManageRestrictedGrievanceUi } from '../lib/grievanceUiPermissions';
  * DistrictNewsPanel
  * ─────────────────────────────────────────────────────────────────────
  * Newspaper coverage for the district a constituency belongs to
- * (Pithapuram → Kakinada, Tenali → Guntur, Kuppam → Chittoor …). Shows a per-outlet breakdown
+ * (Pithapuram → Kakinada, Tenali → Guntur …). Shows a per-outlet breakdown
  * — which paper is covering the area and how much — and clicking an outlet
  * reveals exactly its articles as proof of what they're publishing.
  * AC → district mapping + fetch happen on the backend.
