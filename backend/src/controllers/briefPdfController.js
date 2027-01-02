@@ -31,6 +31,8 @@
  *     and has no need of it;
  *   · the page gets a hard timeout and the browser is always closed.
  */
+const path = require('path');
+const { fork } = require('child_process');
 const puppeteer = require('puppeteer');
 const { embedFonts } = require('../utils/pdfFonts');
 
@@ -46,26 +48,9 @@ const MAX_HTML_BYTES = 8 * 1024 * 1024;
  * Chrome that IS installed; unset, puppeteer uses its own.
  */
 const CHROME_PATH = process.env.BRIEF_PDF_CHROME_PATH || '';
-const RENDER_TIMEOUT_MS = 45000;
+const RENDER_TIMEOUT_MS = 25000;
 
-/**
- * @route POST /api/cm-dashboard/brief/pdf
- * @body  { html: string, filename?: string, footer?: 'page', chrome?: object, layout?: 'deck' }
- *
- * layout 'deck': landscape A4 slides that draw their own header and footer
- * (the CM perception brief); layout 'brief': the same for portrait A4 pages
- * (the 3-page CM brief). No margins and no running header from here.
- */
-const renderBriefPdf = async (req, res) => {
-    const { html, filename, footer, chrome, layout } = req.body || {};
-
-    if (typeof html !== 'string' || !html.trim()) {
-        return res.status(400).json({ message: 'html is required' });
-    }
-    if (Buffer.byteLength(html, 'utf8') > MAX_HTML_BYTES) {
-        return res.status(413).json({ message: 'Report too large to render' });
-    }
-
+const renderOnce = async (html, { footer, chrome, layout, fit } = {}) => {
     let browser;
     try {
         browser = await puppeteer.launch({
@@ -89,7 +74,23 @@ const renderBriefPdf = async (req, res) => {
 
         // Fonts are embedded rather than fetched, so Hindi always renders in
         // Noto Sans Devanagari, Telugu in Noto Sans Telugu and Latin in Inter (see utils/pdfFonts).
-        await page.setContent(embedFonts(html), { waitUntil: 'networkidle0', timeout: RENDER_TIMEOUT_MS });
+        // Not 'networkidle0': everything is inside the document, and now and then Chrome never
+        // sends that signal although the page finished loading, so the export timed out.
+        await page.setContent(embedFonts(html), { waitUntil: 'load', timeout: RENDER_TIMEOUT_MS });
+        await page.evaluate(() => document.fonts.ready.then(() => true));
+
+        // Fixed-height pages: a page whose text runs a little long is scaled to end
+        // above its footer, so nothing is ever printed over it or cut off.
+        if (fit) {
+            await page.evaluate(() => {
+                for (const s of document.querySelectorAll('section')) {
+                    const box = s.querySelector('.fit'); const foot = s.querySelector('footer');
+                    if (!box || !foot) continue;
+                    const room = foot.getBoundingClientRect().top - box.getBoundingClientRect().top - 6;
+                    for (let z = 1; z > 0.8 && box.getBoundingClientRect().height > room; z -= 0.01) box.style.zoom = z;
+                }
+            });
+        }
 
         // chrome = { headerLeft, headerRight, footerLeft }: a running header and a
         // "… · Page N of M" footer on every page (the company brief template).
@@ -134,15 +135,7 @@ const renderBriefPdf = async (req, res) => {
         if (!body.length || body.subarray(0, 4).toString() !== '%PDF') {
             throw new Error('renderer produced something that is not a PDF');
         }
-
-        const safe = String(filename || 'brief').replace(/[^A-Za-z0-9._-]+/g, '-');
-        res.setHeader('Content-Type', 'application/pdf');
-        res.setHeader('Content-Disposition', `attachment; filename="${safe}.pdf"`);
-        res.setHeader('Content-Length', body.length);
-        return res.end(body);
-    } catch (err) {
-        console.error(`[BriefPdf] render failed: ${err.message}`);
-        return res.status(500).json({ message: `PDF render failed: ${err.message}` });
+        return body;
     } finally {
         // Always, including on the timeout path — a leaked Chrome holds
         // hundreds of megabytes and this box runs several other apps.
@@ -150,4 +143,62 @@ const renderBriefPdf = async (req, res) => {
     }
 };
 
-module.exports = { renderBriefPdf };
+/** Render one HTML document to a PDF Buffer, in this process. A browser that hangs is replaced once. */
+const renderPdf = async (html, options) => {
+    try {
+        return await renderOnce(html, options);
+    } catch (err) {
+        if (!/time(d )?out|closed|crash|disconnected/i.test(err.message)) throw err;
+        console.warn(`[BriefPdf] ${err.message}; trying again with a new browser`);
+        return renderOnce(html, options);
+    }
+};
+
+/** The same in a process of its own (utils/pdfWorker), so a busy backend cannot stall it. */
+const htmlToPdf = (html, options = {}) => new Promise((resolve, reject) => {
+    const worker = fork(path.join(__dirname, '../utils/pdfWorker.js'), [], { serialization: 'advanced', execArgv: [] });
+    let timer;
+    const done = (err, pdf) => { clearTimeout(timer); if (err) reject(err); else resolve(pdf); };
+    timer = setTimeout(() => { done(new Error('PDF renderer took too long')); worker.disconnect(); }, 4 * RENDER_TIMEOUT_MS + 15000);
+    worker.once('message', (m) => done(m.error ? new Error(m.error) : null, m.pdf && Buffer.from(m.pdf)));
+    worker.once('error', done);
+    worker.once('exit', (code) => done(new Error(`PDF renderer stopped (${code})`)));
+    worker.send({ html, options }, (e) => e && done(e));
+});
+
+/** Send a PDF Buffer as a download. */
+const sendPdf = (res, body, filename) => {
+    const safe = String(filename || 'brief').replace(/[^A-Za-z0-9._-]+/g, '-');
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="${safe}.pdf"`);
+    res.setHeader('Content-Length', body.length);
+    return res.end(body);
+};
+
+/**
+ * @route POST /api/cm-dashboard/brief/pdf
+ * @body  { html: string, filename?: string, footer?: 'page', chrome?: object, layout?: 'deck' }
+ *
+ * layout 'deck': landscape A4 slides that draw their own header and footer
+ * (the CM perception brief); layout 'brief': the same for portrait A4 pages
+ * (the 3-page CM brief). No margins and no running header from here.
+ */
+const renderBriefPdf = async (req, res) => {
+    const { html, filename, footer, chrome, layout } = req.body || {};
+
+    if (typeof html !== 'string' || !html.trim()) {
+        return res.status(400).json({ message: 'html is required' });
+    }
+    if (Buffer.byteLength(html, 'utf8') > MAX_HTML_BYTES) {
+        return res.status(413).json({ message: 'Report too large to render' });
+    }
+
+    try {
+        return sendPdf(res, await htmlToPdf(html, { footer, chrome, layout }), filename);
+    } catch (err) {
+        console.error(`[BriefPdf] render failed: ${err.message}`);
+        return res.status(500).json({ message: `PDF render failed: ${err.message}` });
+    }
+};
+
+module.exports = { renderBriefPdf, renderPdf, htmlToPdf, sendPdf };

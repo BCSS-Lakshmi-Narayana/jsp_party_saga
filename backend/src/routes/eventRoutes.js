@@ -16,7 +16,8 @@ const {
   getMonitoringInterval,
   updateMonitoringInterval,
   getEventsReport,
-  generateEventReportPdf
+  generateEventReportPdf,
+  getEventNarrativeBrief
 } = require('../controllers/eventController');
 
 const { protect, authorize } = require('../middleware/authMiddleware');
@@ -28,6 +29,7 @@ router.get('/', listEvents);
 router.get('/report', getEventsReport);
 router.get('/:id', getEvent);
 router.get('/:id/dashboard', getEventDashboard);
+router.get('/:id/narrative-brief', getEventNarrativeBrief);
 
 router.post('/', authorize('superadmin', 'analyst', 'level-1'), createEvent);
 router.get('/monitoring-interval', getMonitoringInterval);

@@ -79,6 +79,7 @@ const Layout = () => {
     location.pathname === '/sources' ||
     location.pathname === '/telegram' ||
     location.pathname === '/settings' ||
+    location.pathname === '/events' ||
     location.pathname === '/cm-dashboard';
 
   return (

@@ -169,6 +169,8 @@ const contentSchema = new mongoose.Schema({
     type: [String],
     default: []
   },
+  /** { [event id]: what the post is about }; 'off' = collected by the event but not about it. */
+  event_subjects: { type: mongoose.Schema.Types.Mixed, default: undefined },
   // Video Metadata
   duration: { type: String }, // ISO 8601 duration
   thumbnails: {

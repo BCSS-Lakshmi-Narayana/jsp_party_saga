@@ -40,9 +40,12 @@ const Source = require('../src/models/Source');
 const NewsArticle = require('../src/models/NewsArticle');
 const { analyzeArticle, textForArticle } = require('../src/services/rssAnalysisService');
 // kind 'article' = an RSS/news article (newsarticles, keyed by _id).
-const findDoc = (L) => (L.kind === 'content' ? Content.findOne({ id: L.id }).lean() : L.kind === 'article' ? NewsArticle.findById(L.id).lean() : Grievance.findOne({ id: L.id }).lean());
-const textOf = (L, doc) => (L.kind === 'content' ? `${doc.text || ''} ${doc.scraped_content || ''}` : L.kind === 'article' ? textForArticle(doc) : (doc.content && (doc.content.full_text || doc.content.text)) || '');
+// kind 'comment' = a reply under an event post.
+const findDoc = (L) => (L.kind === 'comment' ? Comment.findOne({ id: L.id }).lean() : L.kind === 'content' ? Content.findOne({ id: L.id }).lean() : L.kind === 'article' ? NewsArticle.findById(L.id).lean() : Grievance.findOne({ id: L.id }).lean());
+const textOf = (L, doc) => (L.kind === 'comment' ? doc.text || '' : L.kind === 'content' ? `${doc.text || ''} ${doc.scraped_content || ''}` : L.kind === 'article' ? textForArticle(doc) : (doc.content && (doc.content.full_text || doc.content.text)) || '');
 const Keyword = require('../src/models/Keyword');
+const Comment = require('../src/models/Comment');
+const { analyzeReply } = require('../src/services/eventAnalysisService');
 const Settings = require('../src/models/Settings');
 const { withManualReview } = require('../src/services/llmProvider');
 const { performFullAnalysis, upsertAlertForContent } = require('../src/services/monitorService');
@@ -118,7 +121,7 @@ const buildAnswer = (L, text) => {
 
 const validate = (L) => {
     const e = [];
-    if (!['content', 'grievance', 'article'].includes(L.kind)) e.push('kind');
+    if (!['content', 'comment', 'grievance', 'article'].includes(L.kind)) e.push('kind');
     if (!L.id) e.push('id');
     if (!TONES.includes(L.tone)) e.push(`tone=${L.tone}`);
     if (!TONES.includes(L.gen)) e.push(`gen=${L.gen}`);
@@ -175,6 +178,12 @@ async function main() {
                 if (!res) throw new Error('article analysis did not complete');
                 await mongoose.connection.db.collection('newsarticles').updateOne({ _id: art._id }, { $set: { manual_review: { reviewer: 'claude-manual-review', reviewed_at: new Date(), labels_file: path.basename(file) } } });
                 stance = res.update.political_stance;
+            } else if (L.kind === 'comment') {
+                const reply = await Comment.findOne({ id: L.id }).lean();
+                const parent = await Content.findOne({ id: reply.content_id }).select('text platform').lean();
+                if (!await withManualReview(buildAnswer(L, reply.text), () => analyzeReply(reply, parent))) throw new Error('analysis did not complete');
+                await markReviewed('comments', L.id, file);
+                stance = (await Comment.findOne({ id: L.id }).lean()).analysis?.stance;
             } else if (L.kind === 'content') {
                 const content = await Content.findOne({ id: L.id });
                 const text = `${content.text || ''} ${content.scraped_content || ''}`;

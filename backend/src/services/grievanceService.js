@@ -29,6 +29,7 @@ const { hasStateSignal } = require('../utils/stateSignal');
 const { buildPoliticalContext } = require('./politicalContextService');
 const { resolveRouting, resolvePersonToConstituency, resolveAllPersonsToConstituencies } = require('./constituencyMasterService');
 const ManualReviewQueue = require('../models/ManualReviewQueue');
+const { isEmptyPost } = require('../utils/noisePost');
 
 // Confidence threshold for auto-assigning a classified location. Below
 // this, the grievance is enqueued for human review instead of being
@@ -406,6 +407,26 @@ const markGrievancePending = async (grievanceId, reason) => {
     }
 };
 
+/** A post with nothing in it for the client is marked unrelated and hidden before the model sees it. A reviewed post is left alone. */
+const hideEmptyPost = async (grievanceId, text, platform, doc) => {
+    const empty = isEmptyPost({ text, platform: platform || 'x', quoted: doc?.context?.quoted?.content?.text, replyTo: doc?.context?.in_reply_to?.content?.text });
+    if (!empty || doc?.manual_review) return false;
+    await Grievance.updateOne({ id: grievanceId }, {
+        $set: {
+            is_active: false,
+            'analysis.stance': 'unrelated',
+            'analysis.political_stance': 'unrelated',
+            'analysis.sentiment': 'neutral',
+            'analysis.explanation': 'Hidden: only handles, links or emojis',
+            'analysis.analyzed_at': new Date(),
+            analysis_status: 'complete',
+            analysis_error: null,
+            analysis_completed_at: new Date(),
+        },
+    });
+    return true;
+};
+
 const analyzeGrievanceContent = async (grievanceId, text, platform) => {
     try {
         if (!text || !text.trim()) return;
@@ -425,9 +446,10 @@ const analyzeGrievanceContent = async (grievanceId, text, platform) => {
             // was producing.
             const grievanceDoc = await Grievance.findOne(
                 { id: grievanceId },
-                'content.media posted_by.handle tagged_account vertical'
+                'content.media posted_by.handle tagged_account vertical context.in_reply_to.content.text context.quoted.content.text manual_review'
             ).lean();
             grievanceCtx = grievanceDoc;
+            if (await hideEmptyPost(grievanceId, text, platform, grievanceDoc)) return;
             const videoItems = (grievanceDoc?.content?.media || [])
                 .filter(m => m.type === 'video' || m.type === 'animated_gif')
                 .slice(0, 3);

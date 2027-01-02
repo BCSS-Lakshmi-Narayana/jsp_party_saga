@@ -282,7 +282,7 @@ const MediaGrid = ({ media, platformTheme, platform, contentUrl, contentId }) =>
         extractYouTubeId(url);
 
       return (
-        <div key={idx} className={`relative rounded-xl overflow-hidden ${platformTheme.border} border group ${validItems.length > 1 ? 'aspect-square' : 'aspect-video'} bg-zinc-900`}>
+        <div key={idx} className={`relative rounded-xl overflow-hidden ${platformTheme.border} border group ${validItems.length > 1 ? 'aspect-square' : 'aspect-video max-h-[280px] w-full'} bg-zinc-900`}>
           {isYouTube && youtubeId ? (
             <iframe
               src={`https://www.youtube.com/embed/${youtubeId}?rel=0&modestbranding=1`}
@@ -402,9 +402,21 @@ const URLCard = ({ card, platformTheme }) => {
    ══════════════════════════════════════════════════════════ */
 // topRight / footer / className are optional slots (e.g. the incident analysis
 // on event cards); every other caller passes none and sees the card unchanged.
+/** YouTube descriptions often open with the title again: say it once. */
+const withoutRepeatedTitle = (value) => {
+  const [title, ...rest] = String(value || '').split('\n');
+  const body = rest.join('\n').trimStart();
+  const same = (t) => t.replace(/\s+/g, ' ').trim();
+  const first = body.split('\n')[0];
+  return title && same(first) === same(title) ? `${title}\n${body.slice(first.length).trim()}`.trim() : String(value || '');
+};
+/** A YouTube channel id is not a name worth showing. */
+const isChannelId = (handle) => /^UC[\w-]{22}$/.test(String(handle || ''));
+
 const ContentCard = ({ item, index, onDownload, onAddSource, topRight = null, footer = null, className = '' }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const theme = PLATFORM_THEMES[item.platform] || DEFAULT_THEME;
+  const text = withoutRepeatedTitle(item.text);
 
   return (
     <div className={`rounded-2xl border ${theme.border} ${theme.bg} overflow-hidden shadow-sm hover:shadow-md transition-shadow ${className}`} data-testid={`content-item-${index}`}>
@@ -445,12 +457,12 @@ const ContentCard = ({ item, index, onDownload, onAddSource, topRight = null, fo
                   </div>
                 )}
               </div>
-              <p className={`text-xs ${theme.muted} truncate`}>@{item.author_handle}</p>
+              {!isChannelId(item.author_handle) && <p className={`text-xs ${theme.muted} truncate`}>@{item.author_handle}</p>}
             </div>
           </div>
           {onAddSource && (
-            <Button variant="outline" size="sm" onClick={() => onAddSource(item)}
-              className="h-8 px-3 gap-1.5 text-xs font-semibold shrink-0 hover:bg-primary/5 hover:border-primary/30 transition-all">
+            <Button variant="ghost" size="sm" onClick={() => onAddSource(item)}
+              className={`h-7 px-2 gap-1 text-[11px] shrink-0 ${theme.muted}`}>
               <UserPlus className="h-3.5 w-3.5" />
               Add to Sources
             </Button>
@@ -460,9 +472,9 @@ const ContentCard = ({ item, index, onDownload, onAddSource, topRight = null, fo
         {/* Text Content */}
         <div>
           <p className={`text-[14px] leading-[1.6] whitespace-pre-wrap break-words ${theme.text} ${isExpanded ? '' : 'line-clamp-4'} overflow-hidden`}>
-            {item.text}
+            {text}
           </p>
-          {item.text && (item.text.length > 200 || (item.text.match(/\n/g) || []).length > 3) && (
+          {text && (text.length > 200 || (text.match(/\n/g) || []).length > 3) && (
             <button onClick={() => setIsExpanded(!isExpanded)} className={`text-[12px] font-bold ${theme.accent} hover:underline mt-1.5`}>
               {isExpanded ? 'Show Less' : 'Read more...'}
             </button>

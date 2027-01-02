@@ -100,6 +100,8 @@ const eventSchema = new mongoose.Schema({
   archived_at: {
     type: Date
   },
+  /** Reading of the event written after a hand review; used by its Narrative Brief (eventNarrativeService). */
+  narrative: { type: mongoose.Schema.Types.Mixed, default: undefined },
   report_pdf_url: {
     type: String,
     default: null
