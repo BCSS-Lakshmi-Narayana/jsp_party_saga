@@ -33,6 +33,9 @@ const CHIEF_MINISTER = CABINET_MINISTERS.find((l) => /chief minister/i.test(l.ro
 const CLIENT_LEADER = CABINET_MINISTERS.find((l) => l.id === 'pawan-kalyan')
     || CABINET_MINISTERS.find((l) => /deputy chief minister/i.test(l.role || ''));
 
+/** That leader's office without the notes the roster adds: "Deputy Chief Minister". */
+const CLIENT_LEADER_TITLE = String(CLIENT_LEADER?.role || 'Leader').split(/[(;,]/)[0].trim();
+
 const CLIENT_DESCRIPTION =
     `the ${OUR_PARTY.full_name} (${OUR_PARTY.name})` +
     (CLIENT_LEADER ? ` and its president, Deputy Chief Minister ${CLIENT_LEADER.name}` : '') +
@@ -77,6 +80,7 @@ module.exports = {
     LANGUAGES_DESCRIPTION,
     CHIEF_MINISTER,
     CLIENT_LEADER,
+    CLIENT_LEADER_TITLE,
     CLIENT_DESCRIPTION,
     OUR_CAMP_SUMMARY,
     OUR_CAMP_LEADERS,

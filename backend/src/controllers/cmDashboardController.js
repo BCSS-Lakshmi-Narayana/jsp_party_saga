@@ -44,6 +44,7 @@ const {
   PARTY_ORG_LEADERS, PRESIDING_OFFICERS, NATIONAL_ALLY_LEADERS, ALLY_MLAS, ALLY_MPS,
 } = require('../config/politicalData');
 const { adviseAll } = require('../services/recommendationAdviceService');
+const { CLIENT_LEADER, CLIENT_LEADER_TITLE } = require('../config/deployment');
 const { ourPartyFor, profileFor } = require('../config/verticalProfiles');
 const mhMatch = require('../utils/mhLeaderMatch');
 
@@ -375,7 +376,9 @@ const getCMBrief = async (req, res) => {
      * — so every figure here and the list its link opens are the same rows.
      * `?scope=state` keeps the old statewide view for exports.
      */
-    const cmSeat = (CABINET_MINISTERS.find((m) => /chief minister/i.test(m.role || '')) || {}).constituency || null;
+    // The client's own leader, not the first "chief minister" in the cabinet:
+    // that is Chandrababu Naidu, and it scoped this page to Kuppam.
+    const cmSeat = CLIENT_LEADER?.constituency || null;
     const cmName = OUR_PARTY?.chief || null;
     const cmScoped = !leaderFilter && !handleFilter && !vProfile && cmSeat
       && String(req.query.scope || '').toLowerCase() !== 'state';
@@ -1275,7 +1278,7 @@ const getCMBrief = async (req, res) => {
         ? focusLeader.cur.net - focusLeader.prev.net : null,
     } : {
       name: OURS?.chief || null,
-      role: 'Chief Minister',
+      role: vProfile ? 'Chief Minister' : CLIENT_LEADER_TITLE,
       party: OURS?.name || null,
       party_full: OURS?.full_name || null,
       found: !!chiefCur,
@@ -1922,7 +1925,7 @@ const getCMBrief = async (req, res) => {
       leader: leaderFilter,
       // The CM scope applied to every figure; the page adds `leader=<seat>`
       // to every evidence link so the destination shows the same rows.
-      scope: cmScoped ? { kind: 'cm', leader: cmName, seat: cmSeat } : { kind: 'state' },
+      scope: cmScoped ? { kind: 'cm', leader: cmName, title: CLIENT_LEADER_TITLE, seat: cmSeat } : { kind: 'state' },
       /**
        * Who the report is about and where their area is.
        *
