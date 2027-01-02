@@ -5,7 +5,7 @@ import { CalendarDays, Loader2, ArrowRight } from 'lucide-react';
 import { Badge } from '../ui/badge';
 
 const MOCK_EVENTS = [
-  { id: 'm1', programName: 'CM Public Meeting at Town Hall', category: 'category1', zone: 'Central', time: '10:00 AM', expectedMembers: 5000 },
+  { id: 'm1', programName: 'Deputy CM Public Meeting at Town Hall', category: 'category1', zone: 'Central', time: '10:00 AM', expectedMembers: 5000 },
   { id: 'm2', programName: 'Protest at District Collectorate', category: 'category2', zone: 'North', time: '11:30 AM', expectedMembers: 200 },
   { id: 'm3', programName: 'Religious Procession - Main St.', category: 'category3', zone: 'South', time: '04:00 PM', expectedMembers: 1500 },
   { id: 'm4', programName: 'Tech Summit Inauguration', category: 'category2', zone: 'West', time: '09:00 AM', expectedMembers: 300 },

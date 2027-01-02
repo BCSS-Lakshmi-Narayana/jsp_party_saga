@@ -96,7 +96,7 @@ const TOPIC_OWNER = {
     'Roads & Transport': 'Public Works department',
     'Housing & Land': 'Revenue department',
     'Sanitation & Waste': 'Urban Administration department',
-    'Governance & Administration': 'CMO',
+    'Governance & Administration': 'Deputy CM\'s Office',
     'Elections & Politics': 'Party organisation and media team',
 };
 
@@ -800,7 +800,8 @@ const buildPoliticalReport = async ({ type = 'executive', from: qFrom, to: qTo, 
         const tallyByName = new Map();
         for (const d of curAll) for (const nm of d._leaders) tallyByName.set(nm, (tallyByName.get(nm) || 0) + 1);
         const counts = ROSTER
-            .filter((l) => l.name !== subject.name && ![...l.keys].some((k) => subject.keys.has(k)))
+            // TDP and BJP leaders are coalition partners, not rivals: never benchmarked.
+            .filter((l) => l.side !== 'ally' && l.name !== subject.name && ![...l.keys].some((k) => subject.keys.has(k)))
             .map((l) => ({ l, n: tallyByName.get(l.name) || 0 }))
             .filter((x) => x.n >= 10);
         const other = counts.filter((x) => x.l.side !== subject.side).sort((a, b) => b.n - a.n).slice(0, 3);

@@ -37,7 +37,7 @@ const REPORTS = {
     executive: { label: 'Perception brief', file: 'Perception-Brief', build: buildExecutiveBriefHtml,
         hint: 'About 11 landscape pages: mood, who drives and who criticises, comparison, issues, home ground, district map, timeline, actions.' },
     cmbrief: { label: 'Executive brief', file: 'Executive-Brief', build: buildCmBrief3Html,
-        hint: '3 pages for the CMO: cover, six findings with what needs attention, issues, places and actions.' },
+        hint: '3 pages for the Deputy CM\'s office: cover, six findings with what needs attention, issues, places and actions.' },
     politician: { label: 'Sentiment report', file: 'Sentiment-Report', build: buildPoliticianReportHtml,
         hint: '4–6 pages on one leader: sentiment, drivers, emotion, who is speaking, peer benchmark, recommendations.' },
     template: { label: 'Full brief', file: null, build: null,

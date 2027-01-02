@@ -110,8 +110,6 @@ export const KEY_CONSTITUENCIES = [
   { name: 'Pithapuram',  district: 'Kakinada' },       // Deputy CM Pawan Kalyan (JSP)
   { name: 'Tenali',      district: 'Guntur' },         // Minister Nadendla Manohar (JSP)
   { name: 'Nidadavole',  district: 'East Godavari' },  // Minister Kandula Durgesh (JSP)
-  { name: 'Kuppam',      district: 'Chittoor' },       // CM N. Chandrababu Naidu (TDP, ally)
-  { name: 'Mangalagiri', district: 'Guntur' },         // Minister Nara Lokesh (TDP, ally)
   { name: 'Pulivendla',  district: 'Kadapa' },         // Y. S. Jagan Mohan Reddy (YSRCP)
 ];
 

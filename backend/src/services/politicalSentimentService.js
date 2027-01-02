@@ -45,7 +45,7 @@ const {
     resolveEntityKey,
 } = require('../config/politicalEntities');
 const { OUR_PARTY, OPPOSITION_PARTIES, ALLY_PARTIES } = require('../config/politicalData');
-const { STATE_NAME, COUNTRY, LANGUAGES_DESCRIPTION } = require('../config/deployment');
+const { STATE_NAME, COUNTRY, LANGUAGES_DESCRIPTION, CLIENT_LEADER_TITLE } = require('../config/deployment');
 
 const LLM_TIMEOUT = parseInt(process.env.POLITICAL_SENTIMENT_TIMEOUT_MS || '60000', 10);
 
@@ -212,7 +212,7 @@ The mood of the WHOLE text, judged by the same rule: what the content says or re
 
 ── Political map (for identifying WHO, not for judging) ──────────────
 ${P.map || `  Governing alliance (NDA) : ${ALLY_SUMMARY}
-  Leadership               : ${PRIMARY ? PRIMARY.canonical : 'CM'} (Chief Minister)${SECONDARY ? `, ${SECONDARY.canonical} (${SECONDARY.role || 'party leader'})` : ''}
+  Leadership               : ${PRIMARY ? PRIMARY.canonical : 'Pawan Kalyan'} (${CLIENT_LEADER_TITLE})${SECONDARY ? `, ${SECONDARY.canonical} (${SECONDARY.role || 'party leader'})` : ''}
   Opposition               : ${OPPOSITION_SUMMARY}`}
 
 ── Deterministic pre-scan (evidence) ─────────────────────────────────

@@ -175,12 +175,12 @@ const SCENES = [
   },
   {
     n: 'Leader & constituency', d: 8500,
-    cap: 'Every post is mapped to the leader and constituency it names — starting with the Chief Minister, then every minister and MLA.',
+    cap: 'Every post is mapped to the leader and constituency it names — starting with the Deputy Chief Minister, then every minister and MLA.',
     render: () => {
       // Tags sit on the LEFT and RIGHT only, so none can land on the portrait
       // or on the name underneath it. [label, x offset, y offset, saffron?]
       const tags = [
-        ['Chief Minister', -320, -120, true], ['CM Office', -345, 0], ['Cabinet', -320, 120],
+        ['Deputy Chief Minister', -320, -120, true], ['Deputy CM Office', -345, 0], ['Cabinet', -320, 120],
         ['Party', 320, -120], ['Districts', 345, 0], ['Constituencies', 320, 120],
       ];
       return (
@@ -200,7 +200,7 @@ const SCENES = [
             </div>
           ))}
           <div className="kpw-a absolute bottom-0 text-center" style={d(3.9)}>
-            <div className="font-heading text-3xl font-bold">The Chief Minister</div>
+            <div className="font-heading text-3xl font-bold">The Deputy Chief Minister</div>
             <div className="text-xs tracking-[0.3em] uppercase text-white/60">then every minister &amp; MLA</div>
           </div>
         </div>
@@ -209,7 +209,7 @@ const SCENES = [
   },
   {
     n: 'Intelligence Brief', d: 10000,
-    cap: 'The Intelligence Brief turns it all into decisions for the CM — what is working, what needs attention, and the evidence behind every number.',
+    cap: 'The Intelligence Brief turns it all into decisions for the Deputy CM — what is working, what needs attention, and the evidence behind every number.',
     render: () => (
       <div className="w-full max-w-[1040px]">
         <Kinetic size="text-5xl" lines={['The <em>Intelligence Brief.</em>']} />
