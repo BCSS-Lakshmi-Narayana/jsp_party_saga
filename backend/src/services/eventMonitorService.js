@@ -99,6 +99,59 @@ const collectXReplies = async (event) => {
   return added;
 };
 
+/** The platform's own post id inside a Mentions id ("x:keyword:12", "youtube: keyword:ab ", "facebook:post:34"). */
+const barePostId = (id) => String(id || '').replace(/^(x|youtube|facebook|instagram):\s*(keyword|post):/, '').trim();
+
+/**
+ * Posts already in Mentions that fit the event join it, with no search call. They include
+ * platforms an event's own search could not reach (YouTube's daily quota).
+ */
+const adoptMentions = async ({ event, keepText }) => {
+  const Grievance = require('../models/Grievance');
+  const platforms = event.platforms?.length ? event.platforms : ['youtube', 'x', 'facebook'];
+  const needles = [...new Set([
+    ...(event.keywords || []).map((k) => k.keyword),
+    ...matchAllRules(event).map((words) => [...words].sort((a, b) => b.length - a.length)[0]),
+  ].filter(Boolean))].map((w) => String(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (!needles.length || !event.start_date) return 0;
+  const rows = await Grievance.find({
+    platform: { $in: platforms }, is_active: { $ne: false },
+    post_date: { $gte: event.start_date, ...(event.end_date ? { $lte: event.end_date } : {}) },
+    'content.text': { $regex: needles.join('|'), $options: 'i' },
+  }).select('tweet_id tweet_url platform posted_by content engagement post_date vertical context.quoted').lean();
+  let added = 0;
+  for (const g of rows) {
+    const text = g.content?.full_text || g.content?.text || '';
+    if (!keepText(text)) continue;
+    const contentId = barePostId(g.tweet_id);
+    if (await Content.exists({ platform: g.platform, content_id: contentId, event_ids: event.id })) continue;
+    const e = g.engagement || {};
+    const quoted = g.context?.quoted;
+    const { isNew } = await upsertEventContent({
+      eventId: event.id,
+      vertical: event.data_vertical || null,
+      platform: g.platform,
+      contentId,
+      payload: {
+        source_id: null,
+        content_url: g.tweet_url || g.posted_by?.handle || contentId,
+        text,
+        author: g.posted_by?.display_name || g.posted_by?.handle || 'Unknown',
+        author_handle: g.posted_by?.handle || 'unknown',
+        published_at: g.post_date,
+        engagement: { views: Number(e.views || 0), likes: Number(e.likes || 0), retweets: Number(e.retweets || 0), comments: Number(e.replies || 0) },
+        media: (g.content?.media || []).map((m) => ({
+          type: ['photo', 'video', 'animated_gif'].includes(m.type) ? m.type : 'photo',
+          url: m.original_url || m.url, video_url: m.original_video_url || m.video_url, preview_url: m.preview_url,
+        })),
+        ...(quoted?.content?.text ? { quoted_content: { text: quoted.content.text, author_name: quoted.posted_by?.display_name, author_handle: quoted.posted_by?.handle } } : {}),
+      },
+    });
+    if (isNew) added += 1;
+  }
+  return added;
+};
+
 const nowUtc = () => new Date();
 
 const getActiveEvents = async () => {
@@ -408,6 +461,14 @@ const scanEventOnce = async ({ event, settings }) => {
   const inWindow = (d) => !windowStart || !d || new Date(d) >= windowStart;
   let replies = 0;
 
+  try {
+    const adopted = await adoptMentions({ event, keepText: (t) => textMatchesAnyKeyword(t, keywordDocs) || matchesAllWords(t, allWordRules) });
+    if (adopted) console.log(`[EventScan] "${event.name}": ${adopted} posts taken from Mentions`);
+    ingested += adopted;
+  } catch (error) {
+    console.error(`[EventMonitor] Mentions for event ${event.name}: ${error.message}`);
+  }
+
   // X / Twitter — one search per keyword, post-fetch text-match + per-author cap
   if (platforms.includes('x')) {
     const xQueries = [...searchQueries, ...allWordRules.map((words) => words.join(' '))];
@@ -698,4 +759,6 @@ module.exports = {
   upsertEventContent,
   matchAllRules,
   matchesAllWords,
+  adoptMentions,
+  barePostId,
 };

@@ -21,10 +21,13 @@ import {
   CalendarDays, Loader2, Play, Download, RefreshCw, ExternalLink,
   Youtube, Facebook, Radio,Instagram, Pause, Trash2, Plus, MapPin, Clock,
   Search, ScanLine, UserPlus, Pencil, Settings, FileSpreadsheet,
-  FileText, BarChart3, Shield, Activity, Zap, Timer, ChevronRight,
+  FileText, Shield, Activity, Zap, Timer, ChevronRight,
   ChevronDown, X, AlertTriangle, Globe, ArrowUpRight
 } from 'lucide-react';
 import ContentCard from '../components/ContentCard';
+import { EventToolbar, StanceBadge, VerdictNote, ReplyCard } from '../components/events/EventSentiment';
+import { Masonry } from '../components/events/Masonry';
+import { getGrievanceStance } from '../lib/sentiment';
 import AddSourceModal from '../components/AddSourceModal';
 import EventMonthSidebar, { MONTH_THEMES } from '../components/EventMonthSidebar';
 import { QRCodeCanvas } from 'qrcode.react';
@@ -47,8 +50,14 @@ const splitKeywords = (value) => {
   return value.split(/\n|,|;/g).map((s) => s.trim()).filter(Boolean);
 };
 
-const openPrintableReport = ({ event, stats, content, alerts }) => {
+const openPrintableReport = ({ event, content, replies, counts }) => {
   const safe = (v) => (v === null || v === undefined ? '' : String(v));
+  // Post text is written by strangers: never let it become markup.
+  const esc = (v, max = 0) => {
+    const t = safe(v);
+    return (max && t.length > max ? `${t.slice(0, max)}...` : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  };
+  const stanceWord = (item) => (item.analysis ? getGrievanceStance(item).label.replace(/^./, (c) => c.toUpperCase()) : 'Not labelled');
   const companyLogoUrl = SANKET_MARK; // product mark, never the vendor's
   const partyLogoUrl = `${window.location.origin}/party-logo.png`;
 
@@ -97,36 +106,40 @@ const openPrintableReport = ({ event, stats, content, alerts }) => {
   <div class="stats-grid">
     <div class="stat-box"><div class="stat-label">Date Range</div><div style="font-size:13px;margin-top:6px;font-weight:600">${event?.start_date ? new Date(event.start_date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : ''} to ${event?.end_date ? new Date(event.end_date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : ''}</div></div>
     <div class="stat-box"><div class="stat-label">Location</div><div style="font-size:13px;margin-top:6px;font-weight:600">${safe(event?.location) || 'N/A'}</div></div>
-    <div class="stat-box"><div class="stat-label">Total Content</div><div class="stat-value">${safe(stats?.content_total)}</div></div>
-    <div class="stat-box"><div class="stat-label">Priority Alerts</div><div class="stat-value danger">${safe(stats?.alerts_priority)}</div></div>
+    <div class="stat-box"><div class="stat-label">Posts</div><div class="stat-value">${content.length}</div></div>
+    <div class="stat-box"><div class="stat-label">Replies</div><div class="stat-value">${replies.length}</div></div>
+    <div class="stat-box"><div class="stat-label">Supportive</div><div class="stat-value" style="color:#047857">${counts.supportive}</div></div>
+    <div class="stat-box"><div class="stat-label">Opposing</div><div class="stat-value danger">${counts.opposing}</div></div>
+    <div class="stat-box"><div class="stat-label">Neutral</div><div class="stat-value">${counts.neutral}</div></div>
+    <div class="stat-box"><div class="stat-label">Not labelled yet</div><div class="stat-value">${counts.pending}</div></div>
   </div>
-  ${alerts.filter(a => a.is_priority).length > 0 ? `
-  <div class="section-title">Priority Alerts</div>
+  <div class="section-title">Posts (${content.length})</div>
   <table>
-    <thead><tr><th>Time</th><th>Platform</th><th>Title</th><th>Reason</th><th>Link</th></tr></thead>
-    <tbody>${alerts.filter(a => a.is_priority).map(a => `
-      <tr>
-        <td>${safe(new Date(a.created_at).toLocaleString('en-IN'))}</td>
-        <td><strong>${safe((a.platform || '').toUpperCase())}</strong></td>
-        <td>${safe(a.title)}</td>
-        <td style="color:#dc2626">${safe(a.priority_reason)}</td>
-        <td><a href="${safe(a.content_url)}" target="_blank">Open</a></td>
-      </tr>`).join('')}
-    </tbody>
-  </table>` : ''}
-  <div class="section-title">Detected Content (${content.length})</div>
-  <table>
-    <thead><tr><th>Published</th><th>Platform</th><th>Author</th><th>Content</th><th>Link</th></tr></thead>
+    <thead><tr><th>Published</th><th>Platform</th><th>Author</th><th>Stance</th><th>Content</th><th>Link</th></tr></thead>
     <tbody>${content.map(c => `
       <tr>
         <td>${safe(new Date(c.published_at).toLocaleString('en-IN'))}</td>
         <td><strong>${safe((c.platform || '').toUpperCase())}</strong></td>
-        <td>${safe(c.author)}</td>
-        <td>${safe(c.text).slice(0, 200)}${(c.text || '').length > 200 ? '...' : ''}</td>
+        <td>${esc(c.author)}</td>
+        <td>${stanceWord(c)}</td>
+        <td>${esc(c.text, 200)}</td>
         <td><a href="${safe(c.content_url)}" target="_blank">Open</a></td>
       </tr>`).join('')}
     </tbody>
   </table>
+  ${replies.length ? `<div class="section-title">Replies (${replies.length})</div>
+  <table>
+    <thead><tr><th>Published</th><th>Author</th><th>Stance</th><th>Reply</th><th>Link</th></tr></thead>
+    <tbody>${replies.map(r => `
+      <tr>
+        <td>${safe(new Date(r.published_at).toLocaleString('en-IN'))}</td>
+        <td>${esc(r.author)}</td>
+        <td>${stanceWord(r)}</td>
+        <td>${esc(r.text, 200)}</td>
+        <td><a href="${safe(r.url)}" target="_blank">Open</a></td>
+      </tr>`).join('')}
+    </tbody>
+  </table>` : ''}
   <div class="footer">Confidential &mdash; Generated by Events Control Center &bull; ${new Date().toLocaleDateString('en-IN')}</div>
 </body>
 </html>`;
@@ -323,13 +336,16 @@ const EVENT_POLL_INTERVALS = [
 /* ══════════════════════════════════════════════════════
    Events Control Center
    ══════════════════════════════════════════════════════ */
+/** Posts or replies drawn at a time. */
+const PAGE_SIZE = 30;
+
 const Events = () => {
   const routeLocation = useLocation();
 
   // ── Core state ──
   const [events, setEvents] = useState([]);
   const [loadingEvents, setLoadingEvents] = useState(true);
-  const [sidebarWidth, setSidebarWidth] = useState(380);
+  const [sidebarWidth, setSidebarWidth] = useState(300);
   const [isResizing, setIsResizing] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
   const [dashboard, setDashboard] = useState(null);
@@ -337,6 +353,10 @@ const Events = () => {
   const [creating, setCreating] = useState(false);
   const [runningScan, setRunningScan] = useState(false);
   const [contentPlatform, setContentPlatform] = useState('all');
+  const [stanceFilter, setStanceFilter] = useState('all');
+  const [showKeywords, setShowKeywords] = useState(false);
+  const [contentKind, setContentKind] = useState('posts'); // 'posts' | 'replies'
+  const [shown, setShown] = useState(PAGE_SIZE);
   const [processingAction, setProcessingAction] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [originFilter, setOriginFilter] = useState('all'); // 'all' | 'recurring' | 'manual'
@@ -370,6 +390,7 @@ const Events = () => {
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
+  const [makingBrief, setMakingBrief] = useState(false);
 
   // ── HCP Master Calendar state ──
   const [hcpOpen, setHcpOpen] = useState(false);
@@ -732,7 +753,33 @@ const Events = () => {
     return contentPlatform === 'all' ? arr : arr.filter((c) => c.platform === contentPlatform);
   }, [dashboard, contentPlatform]);
 
-  const filteredRecentContent = platformContent;
+  const platformReplies = useMemo(() => {
+    const arr = dashboard?.recent_replies || [];
+    return contentPlatform === 'all' ? arr : arr.filter((r) => r.platform === contentPlatform);
+  }, [dashboard, contentPlatform]);
+
+  // Counted from the lists themselves, so a total always equals what its click shows.
+  const sentimentCounts = useMemo(() => {
+    const counts = { total: 0, supportive: 0, opposing: 0, neutral: 0, pending: 0 };
+    for (const item of [...platformContent, ...platformReplies]) {
+      const g = item.stance_group || 'pending';
+      counts.total += 1;
+      counts[g] = (counts[g] || 0) + 1;
+    }
+    if (contentPlatform === 'all') counts.unrelated = dashboard?.stats?.sentiment?.all?.unrelated || 0;
+    return counts;
+  }, [platformContent, platformReplies, contentPlatform, dashboard]);
+
+  const byStance = useCallback(
+    (list) => (stanceFilter === 'all' ? list : list.filter((i) => i.stance_group === stanceFilter)),
+    [stanceFilter],
+  );
+  const filteredRecentContent = useMemo(() => byStance(platformContent), [byStance, platformContent]);
+  const filteredReplies = useMemo(() => byStance(platformReplies), [byStance, platformReplies]);
+  const totalViews = useMemo(() => platformContent.reduce((sum, c) => sum + (c.engagement?.views || 0), 0), [platformContent]);
+
+  useEffect(() => { setShown(PAGE_SIZE); }, [selectedId, contentPlatform, stanceFilter, contentKind]);
+  useEffect(() => { setStanceFilter('all'); setContentKind('posts'); setShowKeywords(false); }, [selectedId]);
 
   const filteredRecentAlerts = useMemo(() => {
     const arr = dashboard?.recent_alerts || [];
@@ -905,9 +952,35 @@ const Events = () => {
     setExportMenuOpen(false);
   };
 
+  /** The server builds the Narrative Brief from the event's own posts, replies and headlines. */
+  const handleNarrativeBrief = async () => {
+    if (!selectedId || makingBrief) return;
+    setExportMenuOpen(false);
+    setMakingBrief(true);
+    const note = toast.loading('Making the Narrative Brief…');
+    try {
+      const res = await api.get(`/events/${selectedId}/narrative-brief`, { responseType: 'blob', timeout: 180000 });
+      const name = /filename="([^"]+)"/.exec(res.headers?.['content-disposition'] || '')?.[1];
+      const title = String(dashboard?.event?.name || 'event').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+      saveAs(new Blob([res.data], { type: 'application/pdf' }), name || `Narrative-Brief_${title}.pdf`);
+      const unchecked = Number(res.headers?.['x-unchecked-items']) || 0;
+      toast.success('Narrative Brief downloaded', {
+        id: note, description: unchecked ? `${unchecked} posts in it have AI labels that nobody has checked yet.` : undefined,
+      });
+    } catch (err) {
+      // The reason comes back as JSON inside the blob.
+      const text = await err?.response?.data?.text?.().catch(() => '');
+      let message = '';
+      try { message = JSON.parse(text).message; } catch { /* not JSON */ }
+      toast.error(message || 'The Narrative Brief could not be made. Please try again.', { id: note });
+    } finally {
+      setMakingBrief(false);
+    }
+  };
+
   const handleExportSelectedEventPdf = () => {
     if (!dashboard) return;
-    openPrintableReport({ event: dashboard.event, stats: dashboard.stats, content: filteredRecentContent, alerts: filteredRecentAlerts });
+    openPrintableReport({ event: dashboard.event, stats: dashboard.stats, content: filteredRecentContent, replies: filteredReplies, counts: sentimentCounts });
     setExportMenuOpen(false);
   };
 
@@ -1118,7 +1191,7 @@ const Events = () => {
   //  RENDER
   // ══════════════════════════════════════════════════════
   return (
-    <div className="flex flex-col h-[calc(100vh-64px)] bg-amber-50/30 dark:bg-slate-950" data-testid="events-page">
+    <div className="flex flex-col h-full bg-amber-50/30 dark:bg-slate-950" data-testid="events-page">
 
       {/* ── Top Header Bar ── */}
       <div className="shrink-0 bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-700 shadow-sm">
@@ -1217,7 +1290,7 @@ const Events = () => {
             ))}
           </div>
 
-          <ScrollArea className="flex-1">
+          <ScrollArea className="flex-1 [&>div>div]:!block">
             <div className="p-1.5 space-y-0.5">
               {loadingEvents ? (
                 <div className="py-16 flex items-center justify-center"><Loader2 className="h-5 w-5 animate-spin text-amber-500" /></div>
@@ -1322,22 +1395,10 @@ const Events = () => {
                 <div className="flex items-center gap-3 min-w-0 flex-1">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2.5 mb-0.5">
-                      <h2 className="font-bold text-[15px] leading-tight truncate text-gray-900 dark:text-white">{selectedEvent.name}</h2>
+                      <h2 className="font-bold text-[15px] leading-tight text-gray-900 dark:text-white">{selectedEvent.name}</h2>
                       <StatusBadge status={selectedEvent.status} />
-                      {selectedEvent.keywords?.length > 0 && (
-                        <div className="flex items-center gap-1 flex-wrap ml-1">
-                          {selectedEvent.keywords.slice(0, 6).map((kw, i) => (
-                            <span key={i} className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 whitespace-nowrap">
-                              {kw.keyword}
-                            </span>
-                          ))}
-                          {selectedEvent.keywords.length > 6 && (
-                            <span className="text-[10px] text-gray-400 dark:text-gray-500 font-medium">+{selectedEvent.keywords.length - 6}</span>
-                          )}
-                        </div>
-                      )}
                     </div>
-                    <div className="flex items-center gap-3 text-[11px] text-gray-400">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-gray-500 dark:text-gray-400">
                       {selectedEvent.location && (<span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{selectedEvent.location}</span>)}
                       {(selectedEvent.start_date || selectedEvent.end_date) ? (
                       <span className="flex items-center gap-1">
@@ -1356,7 +1417,19 @@ const Events = () => {
                           Last: {new Date(selectedEvent.last_polled_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
                         </span>
                       )}
+                      {selectedEvent.keywords?.length > 0 && (
+                        <button type="button" aria-expanded={showKeywords} onClick={() => setShowKeywords((v) => !v)}
+                          className="inline-flex items-center gap-1 font-medium text-indigo-700 hover:underline dark:text-indigo-300">
+                          {selectedEvent.keywords.length} keywords
+                          <ChevronDown className={cn('h-3 w-3 transition-transform', showKeywords && 'rotate-180')} />
+                        </button>
+                      )}
                     </div>
+                    {showKeywords && (
+                      <p className="mt-1.5 max-h-24 overflow-y-auto text-[12px] leading-relaxed text-gray-600 dark:text-gray-300">
+                        {selectedEvent.keywords.map((kw) => kw.keyword).join(', ')}
+                      </p>
+                    )}
                   </div>
                 </div>
                 <div className="flex items-center gap-1">
@@ -1394,8 +1467,12 @@ const Events = () => {
                         <div className="fixed inset-0 z-40" onClick={() => setExportMenuOpen(false)} />
                         <div className="absolute right-0 top-full mt-2 z-50 w-64 rounded-2xl border border-blue-100 bg-white p-2 shadow-xl">
                           <div className="px-2 pb-1 pt-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Selected Event</div>
+                          <button onClick={handleNarrativeBrief} disabled={!dashboard || makingBrief} className="flex items-start gap-2.5 w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-800 hover:bg-blue-50 transition-colors disabled:opacity-40">
+                            {makingBrief ? <Loader2 className="mt-0.5 h-4 w-4 animate-spin" /> : <FileText className="mt-0.5 h-4 w-4 text-orange-600" />}
+                            <span>Narrative Brief (PDF)<span className="block text-xs font-normal text-slate-500">Insights, positives, negatives and next steps</span></span>
+                          </button>
                           <button onClick={handleExportSelectedEventPdf} disabled={!dashboard} className="flex items-center gap-2.5 w-full rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-slate-900 transition-colors disabled:opacity-40">
-                            <FileText className="h-4 w-4 text-red-500" /> Export PDF
+                            <FileText className="h-4 w-4 text-red-500" /> List of posts (PDF)
                           </button>
                           <button onClick={handleExportSelectedEventExcel} disabled={!dashboard} className="flex items-center gap-2.5 w-full rounded-xl px-3 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-slate-900 transition-colors disabled:opacity-40">
                             <FileSpreadsheet className="h-4 w-4 text-emerald-600" /> Export Excel
@@ -1418,49 +1495,15 @@ const Events = () => {
             </div>
           )}
 
-          {/* Platform tabs */}
           {selectedEvent && dashboard && (
-            <div className="shrink-0 px-4 sm:px-6 py-2 border-b border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-              <div className="flex items-center gap-1 overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
-                {Object.entries(PLATFORM_CONFIG).map(([key, cfg]) => {
-                  const Icon = cfg.icon;
-                  const isActive = contentPlatform === key;
-                  return (
-                    <button key={key} onClick={() => setContentPlatform(key)}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all duration-200 ${isActive ? 'bg-gray-900 text-white shadow-sm dark:bg-white dark:text-gray-900' : 'text-gray-500 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-slate-800 dark:hover:text-gray-200'}`}>
-                      <Icon className={`h-3.5 w-3.5 ${isActive ? '' : cfg.color}`} />
-                      {cfg.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* Summary cards */}
-          {selectedEvent && dashboard && (
-            <div className="shrink-0 px-4 sm:px-6 py-3 border-b border-gray-100 dark:border-slate-800">
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                {[
-                  { label: 'Total Content', value: dashboard?.stats?.content_total || 0, bg: 'bg-white dark:bg-slate-900', borderColor: 'border-amber-200 dark:border-amber-800', iconBg: 'bg-amber-100 dark:bg-amber-950', iconColor: 'text-amber-600 dark:text-amber-400', valueColor: 'text-gray-900 dark:text-white', icon: BarChart3 },
-                  { label: 'Priority Alerts', value: dashboard?.stats?.alerts_priority || 0, bg: 'bg-white dark:bg-slate-900', borderColor: 'border-red-200 dark:border-red-800', iconBg: 'bg-red-50 dark:bg-red-950', iconColor: 'text-red-500 dark:text-red-400', valueColor: 'text-red-600 dark:text-red-400', icon: AlertTriangle },
-                  { label: 'Recent Alerts', value: filteredRecentAlerts.length, bg: 'bg-white dark:bg-slate-900', borderColor: 'border-amber-200 dark:border-amber-800', iconBg: 'bg-amber-50 dark:bg-amber-950', iconColor: 'text-amber-500 dark:text-amber-400', valueColor: 'text-gray-900 dark:text-white', icon: Activity },
-                  { label: 'Platforms', value: (selectedEvent.platforms || []).length, bg: 'bg-white dark:bg-slate-900', borderColor: 'border-emerald-200 dark:border-emerald-800', iconBg: 'bg-emerald-50 dark:bg-emerald-950', iconColor: 'text-emerald-600 dark:text-emerald-400', valueColor: 'text-gray-900 dark:text-white', icon: Globe }
-                ].map((card) => (
-                  <div key={card.label} className={`rounded-xl border ${card.borderColor} ${card.bg} p-4 shadow-sm`}>
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">{card.label}</p>
-                        <p className={`text-2xl font-bold mt-1 ${card.valueColor}`}>{card.value}</p>
-                      </div>
-                      <div className={`h-10 w-10 rounded-xl ${card.iconBg} flex items-center justify-center`}>
-                        <card.icon className={`h-5 w-5 ${card.iconColor}`} />
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <EventToolbar
+              counts={sentimentCounts} views={totalViews}
+              kind={contentKind} onKind={setContentKind}
+              postCount={filteredRecentContent.length} replyCount={filteredReplies.length}
+              stance={stanceFilter} onStance={setStanceFilter}
+              platform={contentPlatform} onPlatform={setContentPlatform}
+              platforms={Object.entries(PLATFORM_CONFIG).map(([key, cfg]) => [key, cfg.label])}
+            />
           )}
 
           {/* Content area */}
@@ -1481,8 +1524,8 @@ const Events = () => {
                 <p className="text-sm text-gray-400 mt-1 max-w-sm">Choose an event from the left panel or create a new one to start monitoring.</p>
               </div>
             ) : (
-              <ScrollArea className="h-full w-full">
-                <div className="px-4 sm:px-6 pt-4 pb-8 w-full max-w-full overflow-x-hidden">
+              <ScrollArea className="h-full w-full [&>div>div]:!block">
+                <div className="px-4 pt-3 pb-8 w-full">
 
                   {/* Priority alerts */}
                   {filteredRecentAlerts.filter(a => a.is_priority).length > 0 && (
@@ -1512,14 +1555,11 @@ const Events = () => {
                     </div>
                   )}
 
-                  {/* Content feed */}
-                  <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider">
-                      Detected Content ({filteredRecentContent.length})
-                    </h3>
-                  </div>
-
-                  {filteredRecentContent.length === 0 ? (
+                  {contentKind === 'replies' ? (
+                    filteredReplies.length === 0
+                      ? <p className="py-12 text-center text-sm text-gray-500 dark:text-gray-400">No replies here.</p>
+                      : <Masonry items={filteredReplies.slice(0, shown)} minColumn={340} render={(r) => <ReplyCard reply={r} />} />
+                  ) : filteredRecentContent.length === 0 ? (
                     <div className="py-16 text-center">
                       <div className="h-14 w-14 rounded-2xl bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 flex items-center justify-center mx-auto mb-3">
                         <ScanLine className="h-7 w-7 text-amber-400" />
@@ -1528,13 +1568,13 @@ const Events = () => {
                       <p className="text-xs text-gray-400 mt-1">Click "Fetch Now" to scan for new content.</p>
                     </div>
                   ) : (
-                    <div className="flex flex-col gap-3 max-w-3xl">
-                      {filteredRecentContent.map((c, idx) => (
-                        <div key={c.id || idx}>
-                          <ContentCard item={c} index={idx} onAddSource={handleOpenAddSource} />
-                        </div>
-                      ))}
-                    </div>
+                    <Masonry items={filteredRecentContent.slice(0, shown)} render={(c, idx) => (
+                      <ContentCard item={c} index={idx} onAddSource={handleOpenAddSource}
+                        topRight={<StanceBadge item={c} />} footer={<VerdictNote item={c} />} />
+                    )} />
+                  )}
+                  {(contentKind === 'replies' ? filteredReplies : filteredRecentContent).length > shown && (
+                    <Button type="button" variant="outline" size="sm" className="mt-4" onClick={() => setShown((v) => v + PAGE_SIZE)}>Show more</Button>
                   )}
                 </div>
               </ScrollArea>

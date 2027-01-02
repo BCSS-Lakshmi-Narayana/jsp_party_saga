@@ -1797,6 +1797,8 @@ const retryPendingAnalyses = async ({ limit = 25 } = {}) => {
   // 2026-12-09 that left 163 Alerts posts and 5 Mentions posts unanalysed for
   // hours. The 30-minute age keeps this off posts the live fetch is still on.
   const pending = await Content.find({
+    // Posts only an event collected are labelled by eventAnalysisService, without an alert.
+    $nor: [{ source_id: null, 'event_ids.0': { $exists: true } }],
     $or: [
       { analysis_status: 'pending', analysis_attempts: { $lt: MAX_ANALYSIS_ATTEMPTS } },
       {

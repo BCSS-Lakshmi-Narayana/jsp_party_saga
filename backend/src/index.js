@@ -442,6 +442,7 @@ const startAnalysisRetryScheduler = () => {
     try {
       const { retryPendingAnalyses } = require('./services/monitorService');
       const { retryPendingGrievanceAnalyses } = require('./services/grievanceService');
+      await require('./services/eventAnalysisService').analyzeActiveEvents();
       // New X mentions wait here too, so go on while whole batches are being completed.
       for (let more = true; more;) {
         const alerts = await retryPendingAnalyses({ limit: BATCH });

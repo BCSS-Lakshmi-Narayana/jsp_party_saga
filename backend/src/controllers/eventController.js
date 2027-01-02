@@ -4,6 +4,10 @@ const Alert = require('../models/Alert');
 const Settings = require('../models/Settings');
 const { createAuditLog } = require('../services/auditService');
 const { scanEventOnce } = require('../services/eventMonitorService');
+const { analyzeEvent, getEventSentiment, stanceGroup } = require('../services/eventAnalysisService');
+const { buildEventNarrative } = require('../services/eventNarrativeService');
+const { buildEventNarrativeHtml } = require('../utils/eventNarrativeHtml');
+const { htmlToPdf, sendPdf } = require('./briefPdfController');
 const { generateEventKeywords } = require('../services/keywordGenService');
 // An event may keep its content in another vertical (Event.data_vertical, e.g. 'ext'); its reads go there.
 const { runWithVerticals } = require('../config/verticals');
@@ -87,7 +91,7 @@ const listEvents = async (req, res) => {
       query.location = { $regex: allowed.map(esc).join('|'), $options: 'i' };
     }
 
-    const events = await Event.find(query).sort({ start_date: -1 });
+    const events = await Event.find(query).select('-narrative').sort({ start_date: -1 });
     res.status(200).json(events);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -315,7 +319,27 @@ module.exports = {
       const priorityAlerts = alerts.filter((a) => a.is_priority).length;
       const activeAlerts = alerts.filter((a) => a.status === 'active').length;
 
-      const recentContent = content.slice(0, 50);
+      // The same verdicts as Mentions; like there, unrelated posts are counted but not listed.
+      const { byPost, replies, sentiment } = await getEventSentiment(event, content);
+      const recentContent = content
+        .map((c) => {
+          const { raw_data, ...rest } = c.toObject();
+          return { ...rest, manual_review: !!c.get('manual_review'), analysis: byPost.get(c.id) || null, stance_group: c.event_subjects?.[event.id] === 'off' ? 'unrelated' : stanceGroup(byPost.get(c.id)) };
+        })
+        .filter((c) => c.stance_group !== 'unrelated');
+      const postById = new Map(content.map((c) => [c.id, c]));
+      const recentReplies = replies
+        .map((r) => {
+          const post = postById.get(r.content_id);
+          return {
+            id: r.id, text: r.text, author: r.author_display_name, author_handle: r.author_channel_id,
+            author_image: r.author_profile_image, likes: r.like_count || 0, published_at: r.published_at,
+            analysis: r.analysis || null, manual_review: !!r.manual_review, stance_group: r.event_subjects?.[event.id] === 'off' ? 'unrelated' : stanceGroup(r.analysis), platform: post?.platform,
+            url: post?.platform === 'x' ? `https://x.com/i/status/${r.comment_id}` : post?.content_url,
+            reply_to: { author: post?.author, text: String(post?.text || '').slice(0, 160), url: post?.content_url },
+          };
+        })
+        .filter((r) => r.stance_group !== 'unrelated');
 
       res.status(200).json({
         event,
@@ -324,9 +348,11 @@ module.exports = {
           alerts_total: alerts.length,
           alerts_active: activeAlerts,
           alerts_priority: priorityAlerts,
-          content_by_platform: byPlatform
+          content_by_platform: byPlatform,
+          sentiment
         },
         recent_content: recentContent,
+        recent_replies: recentReplies,
         recent_alerts: alerts.slice(0, 50)
       });
     } catch (error) {
@@ -340,6 +366,9 @@ module.exports = {
 
       const settings = await Settings.findOne({ id: 'global_settings' });
       const result = await scanEventOnce({ event, settings });
+
+      // Labelled in the background; the page shows each verdict as it arrives.
+      analyzeEvent(event, { limit: 200 }).catch((err) => console.warn(`[EventAnalysis] ${err.message}`));
 
       await createAuditLog(req.user, 'run', 'event', req.params.id, { action: 'manual_scan', result });
 
@@ -463,6 +492,24 @@ module.exports = {
       res.status(200).json(enriched);
     } catch (error) {
       res.status(500).json({ message: error.message });
+    }
+  },
+
+  // ── Narrative Brief (PDF) of one event ──
+  getEventNarrativeBrief: async (req, res) => {
+    try {
+      const event = await Event.findOne({ id: req.params.id }).lean();
+      if (!event) return res.status(404).json({ message: 'Event not found' });
+      const data = await buildEventNarrative(event);
+      const pdf = await htmlToPdf(buildEventNarrativeHtml(data), { layout: 'brief', fit: true });
+      const name = event.name.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+      // For the export button: posts in the report that nobody has checked by hand yet.
+      res.setHeader('X-Unchecked-Items', String(data.review.unchecked + data.review.waiting));
+      res.append('Access-Control-Expose-Headers', 'X-Unchecked-Items');
+      return sendPdf(res, pdf, `Narrative-Brief_${name}_${data.period.to}`);
+    } catch (err) {
+      if (err.status !== 400) console.error(`[EventNarrative] ${err.stack || err.message}`);
+      return res.status(err.status || 500).json({ message: err.status === 400 ? err.message : 'The report could not be made. Please try again.' });
     }
   },
 

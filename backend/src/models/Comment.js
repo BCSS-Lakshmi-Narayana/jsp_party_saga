@@ -63,6 +63,15 @@ const commentSchema = new mongoose.Schema({
         default: false
     },
 
+    // Verdict of an event reply, in the shape of Grievance.analysis (eventAnalysisService).
+    analysis: { type: mongoose.Schema.Types.Mixed, default: undefined },
+    /** { [event id]: what the reply is about }, as on Content. */
+    event_subjects: { type: mongoose.Schema.Types.Mixed, default: undefined },
+    analysis_status: { type: String, enum: ['pending', 'complete', 'failed'], default: undefined },
+    analysis_attempts: { type: Number, default: 0 },
+    analysis_error: { type: String, default: null },
+    analysis_last_attempt_at: { type: Date, default: null },
+
     // Structure
     parent_id: { // If reply, ID of parent comment
         type: String,
@@ -76,6 +85,7 @@ const commentSchema = new mongoose.Schema({
 });
 
 commentSchema.index({ video_id: 1, published_at: -1 });
+commentSchema.index({ content_id: 1 });
 
 // Two clients share this database. Every read made for a logged-in user is
 // filtered to their vertical; `cg` is the default — the key name is legacy (cloned codebase) and here

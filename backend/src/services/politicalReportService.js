@@ -1600,4 +1600,4 @@ const buildPoliticalReport = async ({ type = 'executive', from: qFrom, to: qTo, 
     };
 };
 
-module.exports = { buildPoliticalReport };
+module.exports = { buildPoliticalReport, voiceOf };
